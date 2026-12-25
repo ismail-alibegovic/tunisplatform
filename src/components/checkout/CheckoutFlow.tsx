@@ -10,8 +10,7 @@ import {
   CheckoutPlaceholder,
 } from "@/components/checkout/CheckoutFrame";
 import {
-  BOOKING_HASH,
-  bookingChoiceQuery,
+  bookingChoiceHref,
   getSavedCheckoutCustomerDraft,
   saveCheckoutCustomer,
   saveCheckoutCustomerDraft,
@@ -99,7 +98,7 @@ function CheckoutDetails({
     saveCheckoutCustomerDraft(JSON.parse(customerJson) as CheckoutCustomerInfo);
   }, [customerJson]);
 
-  const backToTrip = `/tours/${tour.slug}?${bookingChoiceQuery(draft, variant)}${BOOKING_HASH}`;
+  const backToTrip = bookingChoiceHref(draft, variant);
   const availability = localizeAvailabilityResult(
     isDateAvailableForTour(campNightOf(tour, variant.option), draft.date, departureOption.citySlug),
     locale,

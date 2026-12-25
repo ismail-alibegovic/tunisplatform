@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { getVipPath } from "@/lib/inclusions";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getBrandCopy } from "@/config/brand";
 import { useLocale } from "@/context/LocaleContext";
@@ -799,7 +800,7 @@ export function ManageBookingClient({
                     </h3>
                     {activeTour && (
                       <LocaleLink
-                        href={`/tours/${activeTour.slug}`}
+                        href={activeBooking?.vipOnly ? getVipPath(activeTour.slug) : `/tours/${activeTour.slug}`}
                         className="inline-flex items-center gap-1 text-sm font-medium text-petrol hover:text-accent"
                       >
                         {v.viewItinerary}

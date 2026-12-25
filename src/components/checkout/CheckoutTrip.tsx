@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { Clock } from "lucide-react";
-import { BOOKING_HASH, bookingChoiceQuery } from "@/components/checkout/checkoutSession";
+import { bookingChoiceHref } from "@/components/checkout/checkoutSession";
 import type { Checkout } from "@/components/checkout/useCheckout";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import { tx } from "@/lib/i18n/catalog";
@@ -13,6 +14,7 @@ import {
   formatPriceEur,
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
+import { tierOf } from "@/lib/inclusions";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { scheduleSpanText } from "@/lib/pickupTime";
 import { getExperienceTierLabel } from "@/lib/terminology";
@@ -65,7 +67,7 @@ export function CheckoutTrip({
           <div className="flex items-start justify-between gap-3">
             <h2 className="text-[1.05rem] font-bold leading-tight tracking-[-0.02em] sm:text-xl">{tour.title}</h2>
             <LocaleLink
-              href={`/tours/${tour.slug}?${bookingChoiceQuery(draft, variant)}${BOOKING_HASH}`}
+              href={bookingChoiceHref(draft, variant)}
               data-testid="checkout-edit"
               className="-my-2.5 inline-flex min-h-11 shrink-0 items-center text-[15px] font-semibold text-accent underline underline-offset-4"
             >
@@ -84,6 +86,13 @@ export function CheckoutTrip({
           </p>
         </div>
       </div>
+
+      <InclusionList
+        slug={tour.slug}
+        tier={tierOf(variant.tourType)}
+        locale={locale}
+        className="mt-3 border-t border-ink/15 pt-3"
+      />
 
       {pickup && (
         <p

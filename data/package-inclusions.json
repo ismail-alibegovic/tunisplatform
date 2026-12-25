@@ -1,0 +1,182 @@
+{
+  "about": "What each package includes. One rule, plus exceptions by excursion. Change it here and every page, the checkout, the voucher and the guide screens follow.",
+  "standard": {
+    "lunch": false,
+    "tickets": false
+  },
+  "vip": {
+    "lunch": true,
+    "tickets": true
+  },
+  "standardKeeps": {
+    "lunch": [
+      "kuriat-islands-sea-escape",
+      "sahel-pirate-boat-coastal-cruise",
+      "family-pirate-ship-calm-water-snorkeling",
+      "market-to-table-tunisian-home-cooking-class",
+      "bou-argoub-cap-bon-wine-barbecue-day"
+    ],
+    "tickets": [
+      "djerba-crocodile-park-heritage-museum",
+      "friguia-animal-park-family-safari"
+    ]
+  },
+  "noTicketedSites": [
+    "kuriat-islands-sea-escape",
+    "sahel-pirate-boat-coastal-cruise",
+    "family-pirate-ship-calm-water-snorkeling",
+    "market-to-table-tunisian-home-cooking-class",
+    "bou-argoub-cap-bon-wine-barbecue-day",
+    "two-day-private-desert-camp-starlight",
+    "three-day-sahara-camel-bivouac-trek",
+    "djerba-houmt-souk-night-walk-street-food"
+  ],
+  "namedInText": {
+    "lunch": [
+      "kuriat-islands-sea-escape",
+      "sahel-pirate-boat-coastal-cruise",
+      "family-pirate-ship-calm-water-snorkeling",
+      "market-to-table-tunisian-home-cooking-class",
+      "bou-argoub-cap-bon-wine-barbecue-day",
+      "djerba-star-wars-tataouine-matmata-private",
+      "tozeur-and-douz-in-three-days-from-tunis-t873790",
+      "private-tataouine-and-chenini-4x4-with-lunch-t1051007"
+    ],
+    "tickets": [
+      "djerba-crocodile-park-heritage-museum",
+      "friguia-animal-park-family-safari",
+      "djerba-star-wars-tataouine-matmata-private",
+      "tozeur-and-douz-in-three-days-from-tunis-t873790"
+    ]
+  },
+  "supplierOffers": {
+    "new-year-in-the-sahara-from-djerba-t1599784": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "djerba-pirate-boat-to-flamingo-island-t811692": {
+      "lunch": "included",
+      "tickets": "not-needed"
+    },
+    "new-year-sahara-camp-from-the-coast-t1608999": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "takrouna-and-zriba-berber-villages-t1058355": {
+      "lunch": "included",
+      "tickets": "included"
+    },
+    "three-days-of-star-wars-locations-from-djerba-t1355021": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "djerba-evening-bar-tour-t1175598": {
+      "lunch": "not-needed",
+      "tickets": "included"
+    },
+    "tataouine-chenini-and-djerba-in-one-day-t1514286": {
+      "lunch": "included",
+      "tickets": "included"
+    },
+    "djerba-airport-to-hotel-transfer-t1135058": {
+      "lunch": "not-needed",
+      "tickets": "not-needed"
+    },
+    "three-day-sahara-4x4-quad-and-camel-experience-t809885": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "ksar-ghilane-and-matmata-express-from-the-coast-t1536147": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "el-jem-colosseum-guided-visit-t1135500": {
+      "lunch": "to-confirm",
+      "tickets": "to-confirm"
+    },
+    "sahara-dream-4x4-matmata-and-tataouine-t1051141": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "djerba-island-and-crocodile-park-in-a-day-t1051058": {
+      "lunch": "included",
+      "tickets": "included"
+    },
+    "two-day-sahara-from-tunis-matmata-and-ksar-ghilane-t1353618": {
+      "lunch": "to-confirm",
+      "tickets": "to-confirm"
+    },
+    "ksar-ghilane-and-matmata-with-camp-night-t817137": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "djerba-home-cooking-and-tasting-t1054570": {
+      "lunch": "included",
+      "tickets": "not-needed"
+    },
+    "tunis-medina-carthage-and-sidi-bou-said-from-tunis-or-sousse-t874709": {
+      "lunch": "to-confirm",
+      "tickets": "not-included"
+    },
+    "djerba-introductory-scuba-dive-t1048528": {
+      "lunch": "not-needed",
+      "tickets": "not-needed"
+    },
+    "tataouine-and-chenini-star-wars-sites-t813684": {
+      "lunch": "included",
+      "tickets": "included"
+    },
+    "djerba-catamaran-sail-and-swim-t869617": {
+      "lunch": "not-needed",
+      "tickets": "not-needed"
+    },
+    "tataouine-chenini-and-nomad-heritage-t1135082": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "douz-and-tozeur-sahara-express-from-the-coast-t873361": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "ksar-ghilane-oasis-4x4-and-camel-ride-t1068236": {
+      "lunch": "to-confirm",
+      "tickets": "to-confirm"
+    },
+    "zarzis-and-hessi-jerbi-coastal-day-t1375199": {
+      "lunch": "included",
+      "tickets": "to-confirm"
+    },
+    "carthage-and-sidi-bou-said-at-dusk-t1058293": {
+      "lunch": "not-needed",
+      "tickets": "not-included"
+    },
+    "short-djerba-dolphin-watching-boat-trip-t1054655": {
+      "lunch": "not-needed",
+      "tickets": "not-needed"
+    },
+    "djerba-heritage-villages-and-street-art-t1365297": {
+      "lunch": "to-confirm",
+      "tickets": "to-confirm"
+    },
+    "hammamet-sheherazade-dinner-show-t1150159": {
+      "lunch": "not-needed",
+      "tickets": "to-confirm"
+    },
+    "djerba-dolphin-cruise-t1054623": {
+      "lunch": "to-confirm",
+      "tickets": "not-needed"
+    },
+    "carthage-and-sidi-bou-said-half-day-t1058311": {
+      "lunch": "not-included",
+      "tickets": "not-included"
+    },
+    "djerba-sunset-and-dolphin-cruise-t1353415": {
+      "lunch": "not-needed",
+      "tickets": "not-needed"
+    },
+    "djerba-seafood-meal-by-the-sea-t1378063": {
+      "lunch": "included",
+      "tickets": "not-needed"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { DayLine } from "@/components/ui/DayLine";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
@@ -21,6 +22,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
+import { getVipPath, tierOf, vipExtraLabel } from "@/lib/inclusions";
 import { quoteUnitLabel } from "@/lib/quotePrice";
 import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
@@ -56,6 +58,8 @@ export interface TourCardProps {
   pinCity?: boolean;
   /** Why this one is suggested. */
   note?: string;
+  /** In the VIP section: opens the VIP page and leaves out the comparison. */
+  vip?: boolean;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -91,6 +95,7 @@ export function TourCard({
   party,
   pinCity = false,
   note,
+  vip = false,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -109,7 +114,7 @@ export function TourCard({
   }
 
   const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-  const href = `/tours/${tour.slug}${params.size ? `?${params}` : ""}`;
+  const href = `${vip ? getVipPath(tour.slug) : `/tours/${tour.slug}`}${params.size ? `?${params}` : ""}`;
   const season = seasonNote(tour, locale);
   const selectedTier = params.get("tier");
   const formats = option?.variants.map(({ tourType }) => tourType) ?? tour.tourTypes;
@@ -124,7 +129,8 @@ export function TourCard({
   const compact = variant === "compact";
   const hasPrice = !price.isOnRequest && price.amount !== null;
 
-  const selectedRule = option?.variants.find((variant) => variant.id === price.variantId)?.priceRule;
+  const pricedVariant = option?.variants.find((variant) => variant.id === price.variantId);
+  const selectedRule = pricedVariant?.priceRule;
   const listedQuote = !hasPrice ? selectedRule?.quotePrice : undefined;
   const quote = selectedRule && party
     ? calculateBookingPrice({ priceRule: selectedRule, ...party, locale })
@@ -134,6 +140,12 @@ export function TourCard({
       ? quote.total
       : null;
 
+  // Lunch and tickets of the package whose price the card shows.
+  const shownTier = tierOf(pricedVariant?.tourType ?? formats[0]);
+  const vipExtra =
+    shownTier === "standard" && selectedTier !== "standard" && formats.includes("private")
+      ? vipExtraLabel(tour.slug, locale)
+      : null;
   const meta = (
     <p className="text-[15px] text-slate max-sm:text-[13px] max-sm:leading-snug">
       {cityName && <span>{getPageCopy(locale).detail.from} {cityName} · </span>}
@@ -143,8 +155,20 @@ export function TourCard({
           : formatDurationBadge(tour, locale)}
       </span>
       {season && <span> · {season}</span>}
-      {formatLabel && <span className={cn(!compact && "max-sm:hidden")}> · {formatLabel}</span>}
+      {/* The VIP line below already names both packages. */}
+      {formatLabel && !vipExtra && <span className={cn(!compact && "max-sm:hidden")}> · {formatLabel}</span>}
     </p>
+  );
+
+  const inclusions = (
+    <div className="mt-1">
+      <InclusionList slug={tour.slug} tier={shownTier} locale={locale} line />
+      {vipExtra && (
+        <p data-testid="tour-card-vip-extra" className="text-[13px] font-semibold leading-snug text-petrol max-sm:hidden">
+          {vipExtra}
+        </p>
+      )}
+    </div>
   );
 
   const reason = note && (
@@ -281,6 +305,7 @@ export function TourCard({
             </LocaleLink>
           </h3>
           <div className="mt-1.5">{meta}</div>
+          {inclusions}
           {badge}
           {seasonFit}
           {reason}
@@ -288,7 +313,9 @@ export function TourCard({
         <div className="lg:order-1 lg:text-right">{priceBlock}</div>
         <div className="self-start pt-2 lg:self-center lg:pt-0">{dayLine}</div>
         <div className="flex gap-1 self-start lg:order-2 lg:self-center">
-          <CompareButton slug={tour.slug} title={tour.title} icon className="[&_button]:shadow-none" />
+          {!vip && (
+            <CompareButton slug={tour.slug} title={tour.title} icon className="[&_button]:shadow-none" />
+          )}
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -314,13 +341,13 @@ export function TourCard({
         className={cn(
           "relative min-h-[8.25rem] overflow-hidden bg-linen",
           small
-            ? "sm:aspect-[3/2] sm:min-h-0"
+            ? "sm:aspect-[5/3] sm:min-h-0"
             : cn("sm:min-h-0 sm:rounded-[1.5rem]", photoClassName ?? "sm:aspect-[4/3]", "max-sm:aspect-auto max-sm:h-full"),
         )}
       >
         {photo}
         <div className="absolute right-1.5 top-1.5 z-10 flex items-start gap-1.5 sm:right-2.5 sm:top-2.5">
-          <CompareButton slug={tour.slug} title={tour.title} icon className="max-sm:hidden" />
+          {!vip && <CompareButton slug={tour.slug} title={tour.title} icon className="max-sm:hidden" />}
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -356,10 +383,11 @@ export function TourCard({
           {meta}
           {childPrice}
         </div>
+        {inclusions}
         {badge}
         {seasonFit}
         {reason}
-        <div className={cn("mt-auto flex items-end justify-between gap-3 pt-1 max-sm:flex-col max-sm:items-start max-sm:gap-0 sm:pt-3", !small && "sm:pt-4")}>
+        <div className={cn("mt-auto flex items-end justify-between gap-3 pt-1 max-sm:flex-col max-sm:items-start max-sm:gap-0 sm:pt-2", !small && "sm:pt-4")}>
           <div className="min-w-0 flex-1 max-sm:[&_[aria-hidden]]:hidden max-sm:[&_p]:mt-0">{dayLine}</div>
           {priceBlock}
         </div>

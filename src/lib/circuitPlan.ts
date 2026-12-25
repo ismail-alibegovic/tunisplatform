@@ -1,6 +1,7 @@
 import type { ActiveLocale } from "@/config/locales";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
+import { inclusionsFor, type PackageTier } from "@/lib/inclusions";
 import type { Photo } from "@/lib/photos";
 import {
   GUIDE_LANGUAGES,
@@ -290,5 +291,26 @@ export function getCircuitPlan(
     beachNights: max > 0 ? { min: 1, max: Math.min(max, 7) } : null,
     importantInfo: [],
     sources: [],
+  };
+}
+
+/**
+ * The day plan of one package. Lunch follows the package rule: Standard pays on
+ * site, VIP has it on every touring day; days the programme marks as free, or
+ * without lunch, stay without it.
+ */
+export function planForTier(
+  plan: CircuitPlanView,
+  slug: string,
+  tier: PackageTier,
+): CircuitPlanView {
+  const rule = inclusionsFor(slug, tier).lunch;
+  if (rule === "to-confirm") return plan;
+  const included = rule === "included";
+  const lunch = (day: PlanDay): MealStatus =>
+    !included || day.leisure || day.meals.lunch === "not-included" ? "not-included" : "included";
+  return {
+    ...plan,
+    days: plan.days.map((day) => ({ ...day, meals: { ...day.meals, lunch: lunch(day) } })),
   };
 }

@@ -15,6 +15,7 @@ import { HomePackages } from "@/components/home/HomePackages";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { buttonVariants } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
@@ -335,10 +336,12 @@ export default async function HomePage({
           >
             <h3 className="text-xl leading-tight">{copy.vip.standard}</h3>
             <p className="mt-1.5 leading-snug text-slate">{vipCopy.standardLead}</p>
+            <InclusionList value={{ lunch: "not-included", tickets: "not-included" }} slug="" tier="standard" locale={locale} size="sm" className="mt-3" />
             <h3 className="mt-5 border-t border-ink/15 pt-5 text-xl leading-tight text-petrol">
               {copy.vip.vip}
             </h3>
             <p className="mt-1.5 leading-snug text-slate">{vipCopy.vipLead}</p>
+            <InclusionList value={{ lunch: "included", tickets: "included" }} slug="" tier="vip" locale={locale} size="sm" className="mt-3" />
             <LocaleLink
               href="/vip"
               className={buttonVariants({ variant: "petrol", size: "lg", className: "mt-6 w-full" })}

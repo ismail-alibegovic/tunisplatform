@@ -25,7 +25,10 @@ import {
   TierTable,
 } from "@/components/journeys/CircuitStay";
 import { PhotoGallery } from "@/components/tour-detail/PhotoGallery";
-import type { CircuitPlanView } from "@/lib/circuitPlan";
+import { planForTier, type CircuitPlanView } from "@/lib/circuitPlan";
+import { inclusionLabel, inclusionsFor, tierOf, withInclusions } from "@/lib/inclusions";
+import { InclusionList } from "@/components/ui/InclusionList";
+import { VipBand } from "@/components/vip/VipBand";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { SaveButton } from "@/components/ui/SaveButton";
@@ -67,6 +70,8 @@ export interface CircuitDetailProps {
   photos: Record<string, Photo>;
   faqs: FaqItem[];
   others: CircuitSummary[];
+  /** In the VIP section: `tour` then holds VIP packages only. */
+  vip?: boolean;
 }
 
 export function CircuitDetail({
@@ -77,6 +82,7 @@ export function CircuitDetail({
   photos,
   faqs,
   others,
+  vip = false,
 }: CircuitDetailProps) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale);
@@ -101,10 +107,14 @@ export function CircuitDetail({
   }, []);
 
   const { option } = booking;
+  const tierPlan = planForTier(plan, tour.slug, booking.tier);
+  const lists = withInclusions(tour, booking.tier, locale);
+  const tierName = copy.tailor.tiers[booking.tier][0];
   // The panel's choices come along, so nothing has to be entered twice.
   const customiseHref = `/tailor-made?${new URLSearchParams({
     circuit: tour.slug,
     ...(booking.tier === "vip" ? { format: "vip" } : {}),
+    ...(vip ? { vip: "1" } : {}),
     ...(/^\d{4}-\d{2}-\d{2}$/.test(booking.date) ? { date: booking.date } : {}),
     adults: String(booking.adults),
     children: String(booking.children),
@@ -142,6 +152,7 @@ export function CircuitDetail({
 
   return (
     <>
+      {vip && <VipBand slug={tour.slug} locale={locale} />}
       <header className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">
         <Image
           src={hero.src}
@@ -156,7 +167,11 @@ export function CircuitDetail({
           <div className="[&_*]:!text-ivory">
             <Crumbs
               locale={locale}
-              items={[{ label: text.crumb, href: "/circuits" }]}
+              items={[
+                vip
+                  ? { label: tierName, href: "/vip" }
+                  : { label: text.crumb, href: "/circuits" },
+              ]}
               current={formatDaysCount(tour.durationDays, locale)}
             />
           </div>
@@ -193,8 +208,8 @@ export function CircuitDetail({
               variant="outline"
               showLabel
             />
-            <CompareButton slug={tour.slug} title={tour.title} kind="circuits" />
-            {isHydrated && compareCircuitSlugs.length > 1 && (
+            {!vip && <CompareButton slug={tour.slug} title={tour.title} kind="circuits" />}
+            {!vip && isHydrated && compareCircuitSlugs.length > 1 && (
               <LocaleLink
                 href={`/compare?kind=circuits&circuits=${compareCircuitSlugs.join(",")}`}
                 data-testid="circuit-compare-open"
@@ -264,18 +279,23 @@ export function CircuitDetail({
               road={road}
               city={city}
               photos={photos}
-              plan={plan}
+              plan={tierPlan}
             />
             <GuideLogisticsNote className="mt-6" />
           </section>
 
           <StaySection plan={plan} />
-          <MealsSection plan={plan} />
+          <MealsSection plan={tierPlan} note={`${tierName}: ${inclusionLabel("lunch", inclusionsFor(tour.slug, booking.tier).lunch, locale)}`} />
 
           <section className="pb-8">
-            <h2 className="type-display-section">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 className="type-display-section">
               <SplitTitle parts={text.includedTitle} />
             </h2>
+            <p data-testid="included-for-tier" className="font-semibold text-petrol">
+              {tierName}
+            </p>
+            </div>
             <div data-testid="circuit-included" className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {(
                 [
@@ -283,12 +303,12 @@ export function CircuitDetail({
                     text.included,
                     [
                       tx(locale, "Transfer from the airport or your hotel, and back at the end", "Transfer z lotniska lub hotelu i powrotny na koniec"),
-                      ...tour.included,
+                      ...lists.included,
                     ],
                     Check,
                     "text-olive",
                   ],
-                  [text.excluded, tour.excluded, X, "text-accent"],
+                  [text.excluded, lists.excluded, X, "text-accent"],
                 ] as const
               ).map(([label, items, Icon, tone]) => (
                 <div key={label}>
@@ -314,36 +334,54 @@ export function CircuitDetail({
 
           <section className="pb-8">
             <h2 className="type-display-section">
-              <SplitTitle parts={text.tiersTitle} />
+              <SplitTitle
+                parts={
+                  option.variants.length > 1
+                    ? text.tiersTitle
+                    : [tx(locale, "What this package includes", "Co zawiera ten pakiet")]
+                }
+              />
             </h2>
-            <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-4">
+            <div className={`mt-4 grid gap-2 sm:mt-5 sm:gap-4 ${option.variants.length > 1 ? "grid-cols-2" : ""}`}>
               {option.variants.map((variant) => {
-                const vip = variant.tourType === "private";
+                const isVip = variant.tourType === "private";
                 return (
                   <div
                     key={variant.id}
-                    className={`rounded-[1.25rem] p-4 sm:rounded-[1.5rem] sm:p-6 ${vip ? "bg-aqua" : "bg-linen"}`}
+                    className={`rounded-[1.25rem] p-4 sm:rounded-[1.5rem] sm:p-6 ${isVip ? "on-dark bg-petrol text-ivory" : "bg-linen"}`}
                   >
                     <h3 className="text-xl">
-                      {copy.tailor.tiers[vip ? "vip" : "standard"][0]}
+                      {copy.tailor.tiers[isVip ? "vip" : "standard"][0]}
                     </h3>
                     <p className="mt-2 text-[1.9rem] sm:text-[2.4rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
                       {variant.priceRule.adultPrice
                         ? formatPriceEur(variant.priceRule.adultPrice, locale)
                         : variant.priceRule.quotePrice ? formatPriceEur(variant.priceRule.quotePrice.amount, locale) : copy.booking.onRequest}
                     </p>
-                    <p className="mt-1 text-sm text-slate">
+                    <p className={`mt-1 text-sm ${isVip ? "text-ivory/80" : "text-slate"}`}>
                       {variant.priceRule.quotePrice ? quoteUnitLabel(variant.priceRule.quotePrice, locale) : variant.priceRule.adultPrice ? copy.circuits.perPerson : ""}
                     </p>
-                    <p className="mt-3 text-[14px] leading-snug sm:text-base sm:leading-relaxed">{variant.description}</p>
-                    <p className="mt-2 text-[13px] leading-snug text-slate sm:text-[15px]">
+                    <InclusionList
+                      slug={tour.slug}
+                      tier={isVip ? "vip" : "standard"}
+                      locale={locale}
+                      dark={isVip}
+                      className="mt-3 max-sm:mt-2 max-sm:text-[13px]"
+                    />
+                    <p className="mt-2 text-[14px] leading-snug sm:mt-3 sm:text-base sm:leading-relaxed">{variant.description}</p>
+                    <p className={`mt-2 text-[13px] leading-snug sm:text-[15px] ${isVip ? "text-ivory/80" : "text-slate"}`}>
                       {variant.vehicleLabel}
                     </p>
                   </div>
                 );
               })}
             </div>
-            <TierTable plan={plan} />
+            <TierTable
+              plan={plan}
+              tiers={(["standard", "vip"] as const).filter((tier) =>
+                option.variants.some(({ tourType }) => tierOf(tourType) === tier),
+              )}
+            />
           </section>
 
           <EndpointsSection plan={plan} />
@@ -439,7 +477,7 @@ export function CircuitDetail({
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((circuit) => (
             <li key={circuit.slug} className="min-w-0">
-              <CircuitCard circuit={circuit} locale={locale} />
+              <CircuitCard circuit={circuit} locale={locale} vip={vip} />
             </li>
           ))}
         </ul>
@@ -452,6 +490,7 @@ export function CircuitDetail({
         booking={booking}
         isOpen={requestSheet.isOpen}
         onClose={requestSheet.close}
+        vip={vip}
       />
     </>
   );

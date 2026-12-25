@@ -48,7 +48,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "How are Standard and VIP priced?",
         answer:
-          "Both are priced per adult, and VIP costs more than the matching Standard Experience. Children up to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
+          "Both are priced per adult. Standard leaves lunch and entrance tickets to pay on site; VIP costs more and includes both. Some excursions include one or both in Standard too, and their page says so. Children up to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
       },
       {
         question: "What do children pay?",
@@ -147,7 +147,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "What makes a VIP Experience different from Standard?",
         answer:
-          "A VIP Experience is a more personal version of the excursion, with arrangements tailored around your party. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
+          "VIP includes lunch and the entrance tickets of the programme, and is arranged around your party. With Standard you normally pay both on site. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
       },
       {
         question: "How are custom routes and VIP Transfers priced?",

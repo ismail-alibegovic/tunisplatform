@@ -52,6 +52,7 @@ export function ExcursionFinder({
   option = true,
   testId = "finder",
   moreHref = "/tours",
+  vip = false,
 }: {
   tours: Tour[];
   /** Set when the page is about one town. */
@@ -61,6 +62,8 @@ export function ExcursionFinder({
   option?: boolean;
   testId?: string;
   moreHref?: string;
+  /** In the VIP section: cards open VIP pages and nothing leads to Standard. */
+  vip?: boolean;
 }) {
   const { locale, messages } = useLocale();
   const { setPreferredDepartureCity } = useTravelPreferences();
@@ -226,6 +229,7 @@ export function ExcursionFinder({
           tours={listed}
           photos={photos}
           city={state.city === "all" ? undefined : state.city}
+          cardProps={() => ({ vip })}
         />
       ) : (
         <div className="py-8">
@@ -250,12 +254,14 @@ export function ExcursionFinder({
             {fill(copy.showAll, { count: shown.length })}
           </Button>
         )}
-      <LocaleLink
-        href={moreHref}
-        className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
-      >
-        {copy.whole} <ArrowRight className="h-5 w-5" />
-      </LocaleLink>
+        {!vip && (
+          <LocaleLink
+            href={moreHref}
+            className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
+          >
+            {copy.whole} <ArrowRight className="h-5 w-5" />
+          </LocaleLink>
+        )}
       </div>
     </div>
   );

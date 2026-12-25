@@ -331,7 +331,7 @@
         "items": [
           {
             "question": "Jak liczona jest cena standardowa i cena VIP?",
-            "answer": "Obie ceny są za osobę dorosłą, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Dzieci do 12 lat płacą połowę ceny osoby dorosłej. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
+            "answer": "Obie ceny są za osobę dorosłą. W opcji Standard obiad i bilety wstępu płacisz na miejscu; VIP kosztuje więcej i zawiera jedno i drugie. Niektóre wycieczki mają jedno z nich lub oba w cenie także w opcji Standard, co widać na ich stronie. Dzieci do 12 lat płacą połowę ceny osoby dorosłej. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
           },
           {
             "question": "Ile płacą dzieci?",
@@ -411,7 +411,7 @@
         "items": [
           {
             "question": "Czym wyróżnia się Opcja VIP oraz Rezerwacja VIP?",
-            "answer": "Opcja VIP to bardziej osobista wersja wycieczki, z ustaleniami dopasowanymi do Twoich preferencji. Konkretny zakres usług potwierdza organizator przy rezerwacji."
+            "answer": "Pakiet VIP ma w cenie obiad i bilety wstępu do miejsc z programu, a dzień układamy pod Waszą grupę. W opcji Standard jedno i drugie zwykle płacisz na miejscu. Konkretny zakres usług potwierdza organizator przy rezerwacji."
           },
           {
             "question": "Jak wyceniane są indywidualne trasy i Transfer VIP?",

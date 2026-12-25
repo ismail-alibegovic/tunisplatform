@@ -10,6 +10,7 @@ import {
 } from "@/components/packages/PackageBooking";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { DemoNote } from "@/components/ui/DemoNote";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getDepartureRuleCopy } from "@/lib/departureRule";
@@ -122,6 +123,7 @@ export default async function PackagePage({ params }: { params: Params }) {
                     <span className="mt-0.5 block text-[13px] leading-snug text-slate">
                       {[tour.durationLabel, night(tour)].filter(Boolean).join(" · ")}
                     </span>
+                    <InclusionList slug={tour.slug} tier="standard" locale={lang} line className="mt-1" />
                     <span className="mt-auto block pt-1.5 text-[13px] tabular-nums text-slate">
                       <PackageItemPrice slug={tour.slug} /> {copy.perPerson}
                     </span>

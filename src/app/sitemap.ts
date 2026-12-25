@@ -1,3 +1,4 @@
+import { getVipPath, toVipTours } from "@/lib/inclusions";
 import type { MetadataRoute } from "next";
 import { brandConfig } from "@/config/brand";
 import { ACTIVE_LOCALES } from "@/config/locales";
@@ -68,6 +69,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     buildLocalizedEntries(baseUrl, `/circuits/${tour.slug}`, "weekly", 0.8),
   );
 
+  const vipEntries = toVipTours([...catalog.getAllTours(), ...(await loadCircuits())]).flatMap(
+    ({ slug }) => buildLocalizedEntries(baseUrl, getVipPath(slug), "weekly", 0.8),
+  );
+
   const diskDestinations = catalog.getAllDepartureCities();
   const destinationSlugs =
     diskDestinations.length > 0
@@ -101,5 +106,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...collectionEntries,
     ...tourEntries,
     ...circuitEntries,
+    ...vipEntries,
   ];
 }

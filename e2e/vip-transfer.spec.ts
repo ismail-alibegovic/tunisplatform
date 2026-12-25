@@ -69,13 +69,14 @@ test("from town to town: both ends offer the town and its hotels", async ({ page
 
 test.describe("VIP page", () => {
   for (const lang of ["en", "bs", "pl", "de", "fr", "it"]) {
-    test(`explains the difference without a price (${lang})`, async ({ page }) => {
+    test(`says what every VIP package includes, without a price or Standard (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/vip`);
-      const compare = page.getByTestId("vip-compare");
-      await expect(compare).toBeVisible();
-      await expect(compare).not.toContainText("€");
+      const includes = page.getByTestId("vip-includes");
+      await expect(includes).toBeVisible();
+      await expect(includes).not.toContainText("€");
+      await expect(page.locator("main")).not.toContainText(/standard/i);
       await expect(page.locator("main")).not.toContainText(/demo rates|demo cijene|demo-preise|stawki demo|tarifs (de )?démo|prezzi demo|tariffe demo/i);
-      await expect(compare.getByTestId("vip-point")).toHaveCount(4);
+      await expect(includes.getByTestId("vip-point")).toHaveCount(6);
     });
   }
 

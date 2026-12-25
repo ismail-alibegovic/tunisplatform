@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, Car, Clock3, Footprints, Users } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight, Car, Clock3, Footprints, Ticket, Users, Utensils } from "lucide-react";
+import { CircuitCard } from "@/components/journeys/CircuitCard";
 import { ExcursionFinder } from "@/components/tours/ExcursionFinder";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -10,12 +10,12 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { VipEnquiryForm } from "@/components/vip/VipEnquiryForm";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
-import { getMessages } from "@/lib/i18n";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getPlacesCopy } from "@/lib/i18n/places";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { toCircuitSummary } from "@/lib/circuitView";
+import { inclusionsFor, toVipTours } from "@/lib/inclusions";
+import { getLocalizedCatalogService, getLocalizedCircuits } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
-import { cn } from "@/lib/utils";
 
 type Params = Promise<{ lang: string }>;
 
@@ -34,64 +34,23 @@ export async function generateMetadata({
   };
 }
 
-const POINT_ICONS = [Users, Footprints, Clock3, Car];
-
-/** One way to spend the day, told in the same four points as the other. */
-function ExperienceCard({
-  title,
-  lead,
-  points,
-  vip = false,
-  className,
-  iconClassName,
-  children,
-}: {
-  title: string;
-  lead: string;
-  points: string[][];
-  vip?: boolean;
-  className?: string;
-  iconClassName?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <article className={cn("rounded-[1.75rem] p-6 sm:p-9", className)}>
-      <h3 className="text-[1.6rem] leading-none tracking-[-0.03em] sm:text-[2rem]">{title}</h3>
-      <p className="mt-3 max-w-md text-lg leading-snug">{lead}</p>
-      <ul className={cn("mt-6 grid gap-x-8 gap-y-5", vip && "sm:grid-cols-2")}>
-        {points.map(([label, text], i) => {
-          const Icon = POINT_ICONS[i];
-          return (
-            <li key={label} data-testid={vip ? "vip-point" : "standard-point"} className="flex gap-3.5">
-              <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full", iconClassName)}>
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <p className="min-w-0 leading-snug">
-                <strong className="block font-extrabold">{label}</strong>
-                {text}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
-      {children}
-    </article>
-  );
-}
+const POINT_ICONS = [Utensils, Ticket, Users, Footprints, Clock3, Car];
 
 export default async function VipPage({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isActiveLocale(lang)) notFound();
   const copy = getPlacesCopy(lang).vip;
-  const { terminology } = getMessages(lang);
   const { bridge } = getJourneysCopy(lang);
-  const [catalog, photo] = await Promise.all([
+  const [catalog, allCircuits, photo] = await Promise.all([
     getLocalizedCatalogService(lang),
+    getLocalizedCircuits(lang),
     getPhotoLookup(lang),
   ]);
-  const tours = catalog
-    .getAllTours()
-    .filter((tour) => tour.tourTypes.includes("private"));
+  // The airport transfer has its own form below; every card here comes with lunch.
+  const tours = toVipTours(catalog.getAllTours()).filter(
+    ({ slug }) => inclusionsFor(slug, "vip").lunch === "included",
+  );
+  const circuits = toVipTours(allCircuits);
   const hero = photo("sidi-bou-said-door");
 
   return (
@@ -136,34 +95,35 @@ export default async function VipPage({ params }: { params: Params }) {
       <section className="page-shell py-8 sm:py-10">
         <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
-            <SplitTitle parts={copy.compareTitle} />
+            <SplitTitle parts={copy.includesTitle} />
           </h2>
-          <p className="max-w-md text-lg text-slate">{copy.compareBody}</p>
+          <p className="max-w-md text-lg text-slate">{copy.includesBody}</p>
         </div>
-        <div data-testid="vip-compare" className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-[1fr_1.25fr]">
-          <ExperienceCard
-            title={terminology.standardExperience}
-            lead={copy.standardLead}
-            points={copy.points.map(([label, standard]) => [label, standard])}
-            className="bg-paper"
-            iconClassName="bg-linen text-petrol"
-          />
-          <ExperienceCard
-            vip
-            title={terminology.vipExperience}
-            lead={copy.vipLead}
-            points={copy.points.map(([label, , vip]) => [label, vip])}
-            className="on-dark bg-petrol-deep text-ivory"
-            iconClassName="bg-terracotta text-petrol-deep"
+        <article data-testid="vip-includes" className="on-dark mt-6 rounded-[1.75rem] bg-petrol-deep p-6 text-ivory sm:mt-8 sm:p-9">
+          <p className="max-w-2xl text-lg leading-snug">{copy.vipLead}</p>
+          <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {copy.points.map(([label, text], i) => {
+              const Icon = POINT_ICONS[i];
+              return (
+                <li key={label} data-testid="vip-point" className="flex gap-3.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-terracotta text-petrol-deep">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <p className="min-w-0 leading-snug">
+                    <strong className="block font-extrabold">{label}</strong>
+                    {text}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <a
+            href="#vip-enquiry"
+            className={buttonVariants({ size: "lg", className: "mt-8 max-sm:w-full" })}
           >
-            <a
-              href="#vip-enquiry"
-              className={buttonVariants({ size: "lg", className: "mt-6 max-sm:w-full" })}
-            >
-              {copy.ctaAsk} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </a>
-          </ExperienceCard>
-        </div>
+            {copy.ctaAsk} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </a>
+        </article>
       </section>
 
       <section
@@ -179,9 +139,24 @@ export default async function VipPage({ params }: { params: Params }) {
           tours={tours}
           option={false}
           seasons
-          moreHref="/tours?format=vip"
+          vip
         />
       </section>
+
+      {circuits.length > 0 && (
+        <section id="vip-circuits" className="page-shell scroll-mt-20 pb-11 sm:pb-16">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.circuitsTitle} />
+          </h2>
+          <ul className="mt-6 grid gap-x-5 gap-y-9 sm:mt-9 sm:grid-cols-2 lg:grid-cols-3">
+            {circuits.map((circuit) => (
+              <li key={circuit.slug}>
+                <CircuitCard circuit={toCircuitSummary(circuit)} locale={lang} vip />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="page-shell pb-9 sm:pb-16">
         <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-petrol-deep text-ivory">
@@ -199,7 +174,7 @@ export default async function VipPage({ params }: { params: Params }) {
             </h2>
             <p className="mt-4 text-lg leading-relaxed">{bridge.vipBody}</p>
             <LocaleLink
-              href="/tailor-made?format=vip#request"
+              href="/tailor-made?format=vip&vip=1#request"
               data-testid="vip-journey"
               className={buttonVariants({ size: "lg", className: "mt-6" })}
             >
@@ -209,7 +184,7 @@ export default async function VipPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <VipEnquiryForm vipTours={tours} hubs={getLocalizedDepartureHubs(lang)} />
+      <VipEnquiryForm vipTours={[...tours, ...circuits]} hubs={getLocalizedDepartureHubs(lang)} />
 
       <section className="page-shell py-8 sm:py-9">
         <div className="grid gap-6 rounded-[1.75rem] bg-linen p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
@@ -218,12 +193,12 @@ export default async function VipPage({ params }: { params: Params }) {
           </h2>
           <div>
             <p className="text-lg leading-relaxed">{copy.transferBody}</p>
-            <LocaleLink
-              href="/build-your-trip?tab=transfer"
+            <a
+              href="#vip-enquiry"
               className="mt-3 inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
             >
               {copy.transferCta} <ArrowRight className="h-5 w-5" />
-            </LocaleLink>
+            </a>
           </div>
         </div>
       </section>

@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
+import { getVipPath, vipExtraLabel } from "@/lib/inclusions";
 import { cn } from "@/lib/utils";
 import type { CircuitTheme } from "@/lib/circuitView";
 import { quoteUnitLabel } from "@/lib/quotePrice";
@@ -59,14 +61,21 @@ export function CircuitCard({
   circuit,
   locale,
   note,
+  vip = false,
 }: {
   circuit: CircuitSummary;
   locale: ActiveLocale;
   /** A line about the chosen season or date. */
   note?: string;
+  /** In the VIP section: opens the VIP page and shows the VIP price only. */
+  vip?: boolean;
 }) {
   const copy = getJourneysCopy(locale).circuits;
-  const price = circuit.standard ?? circuit.vip;
+  const standard = vip ? null : circuit.standard;
+  const price = standard ?? circuit.vip;
+  // Some circuits are priced as a quote, so the package decides, not the price.
+  const tier = vip || !circuit.hasStandard ? "vip" : "standard";
+  const vipExtra = tier === "standard" && circuit.hasVip ? vipExtraLabel(circuit.slug, locale) : null;
   return (
     <article
       data-testid={`circuit-card-${circuit.slug}`}
@@ -88,13 +97,15 @@ export function CircuitCard({
         />
         {/* Above the card's link, so saving or comparing does not open it. */}
         <div className="absolute right-1.5 top-1.5 z-10 flex items-start gap-1.5 sm:right-2.5 sm:top-2.5">
-          <CompareButton
-            slug={circuit.slug}
-            title={circuit.title}
-            kind="circuits"
-            icon
-            className="max-sm:hidden"
-          />
+          {!vip && (
+            <CompareButton
+              slug={circuit.slug}
+              title={circuit.title}
+              kind="circuits"
+              icon
+              className="max-sm:hidden"
+            />
+          )}
           <SaveButton
             slug={circuit.slug}
             itemType="circuit"
@@ -124,7 +135,7 @@ export function CircuitCard({
         </p>
         <h3 className="mt-0.5 line-clamp-2 text-[1.05rem] leading-[1.16] sm:text-[1.15rem]">
           <LocaleLink
-            href={circuit.path}
+            href={vip ? getVipPath(circuit.slug) : circuit.path}
             title={circuit.title}
             className="after:absolute after:inset-0 hover:text-accent"
           >
@@ -142,6 +153,10 @@ export function CircuitCard({
           >
             {circuit.signature}
           </p>
+        )}
+        <InclusionList slug={circuit.slug} tier={tier} locale={locale} line className="mt-1.5" />
+        {vipExtra && (
+          <p className="mt-1 text-[13px] font-semibold leading-snug text-petrol max-sm:hidden">{vipExtra}</p>
         )}
         {(circuit.proposed || note) && (
           <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold">
@@ -164,7 +179,7 @@ export function CircuitCard({
                 <span className="text-lg font-extrabold">{formatPriceEur(circuit.quotePrice.amount, locale)}</span>
                 <span className="block text-[13px] text-slate">{quoteUnitLabel(circuit.quotePrice, locale)}</span>
               </>
-            ) : price === null || circuit.standard === null ? (
+            ) : price === null || standard === null ? (
               <span className="font-extrabold tracking-[-0.03em]">
                 {price === null
                   ? getJourneysCopy(locale).booking.onRequest

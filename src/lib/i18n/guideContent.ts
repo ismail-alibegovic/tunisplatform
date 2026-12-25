@@ -148,7 +148,7 @@ const TOPICS: GuideTopic[] = [
       points: [
         "Sun protection and water for open sites such as El Jem, Carthage and Dougga.",
         "Swimwear and a towel for boat days.",
-        "Entrance tickets are not always part of the price. Look under “Not included” on the excursion page.",
+        "Money for lunch and entrance tickets on Standard excursions. VIP packages include both.",
       ],
     },
     pl: {
@@ -156,7 +156,7 @@ const TOPICS: GuideTopic[] = [
       points: [
         "Ochronę przed słońcem i wodę do miejsc na otwartym terenie, takich jak El Jem, Kartagina i Dougga.",
         "Strój kąpielowy i ręcznik na rejs.",
-        "Bilety wstępu nie zawsze są w cenie. Sprawdź na stronie wycieczki, czego cena nie obejmuje.",
+        "Pieniądze na obiad i bilety wstępu w opcji Standard. Pakiety VIP mają jedno i drugie w cenie.",
       ],
     },
   },

@@ -25,6 +25,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { brandConfig, getBrandCopy } from "@/config/brand";
 import { useLocale } from "@/context/LocaleContext";
@@ -34,6 +35,7 @@ import {
   formatDurationLocalized,
   formatPriceEur,
 } from "@/lib/i18n/formatting";
+import { getVipPath } from "@/lib/inclusions";
 import { bookingService } from "@/lib/services/bookingService";
 import type { PickupLocation, Tour } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
@@ -282,7 +284,7 @@ export function BookingVoucher({
                       ) : null}
                     </>
                   ) : (
-                    ` · ${v.previewNotice}`
+                    ` · ${brand.contactPlaceholder}`
                   )}
                 </p>
               </div>
@@ -366,7 +368,7 @@ export function BookingVoucher({
                 {tour && (
                   <div className="no-print pt-1">
                     <LocaleLink
-                      href={`/tours/${tour.slug}`}
+                      href={booking.vipOnly ? getVipPath(tour.slug) : `/tours/${tour.slug}`}
                       className="inline-flex items-center gap-1 text-sm font-semibold text-petrol hover:text-accent"
                     >
                       {v.viewItinerary}
@@ -524,6 +526,39 @@ export function BookingVoucher({
                   )}
                 </dl>
               </div>
+            </div>
+
+            {/* What the booked package covers */}
+            <div
+              data-testid="voucher-inclusions"
+              className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-4"
+            >
+              <h3 className="text-[13px] text-petrol">
+                {tx(locale, "What this package includes", "Co zawiera ten pakiet")} · {resolved.displayExperienceTier}
+              </h3>
+              <InclusionList
+                slug={booking.tourSlug}
+                tier={resolved.tier}
+                value={resolved.inclusions}
+                locale={locale}
+              />
+              {resolved.lists && (
+                <div className="grid gap-5 text-sm md:grid-cols-2">
+                  {[
+                    [tx(locale, "Included", "W cenie"), resolved.lists.included],
+                    [tx(locale, "Not included", "Poza ceną"), resolved.lists.excluded],
+                  ].map(([title, items]) => (
+                    <div key={title as string}>
+                      <h4 className="font-semibold text-ink">{title}</h4>
+                      <ul className="mt-1.5 list-disc space-y-1 pl-4 text-ink/85">
+                        {(items as string[]).map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Promo Discount & Payment Breakdown */}
@@ -688,7 +723,7 @@ export function BookingVoucher({
               {v.manageBtn} ({booking.reference})
             </LocaleLink>
             <LocaleLink
-              href="/tours"
+              href={booking.vipOnly ? "/vip" : "/tours"}
               className={buttonVariants({
                 variant: "outline",
                 size: "md",

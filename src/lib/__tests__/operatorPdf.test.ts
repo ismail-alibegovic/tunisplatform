@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { inclusionsFor } from "@/lib/inclusions";
 import { describe, expect, it } from "vitest";
-import { PACKAGES, quotePackage, unitPrice, variantChoices } from "@/lib/packages";
+import { PACKAGES, quotePackage, unitPrice } from "@/lib/packages";
 import { TourSchema, type DepartureHubSlug, type Tour } from "@/types/domain";
 
 // One test per instruction of the operator's annotated PDF, with the row ids of
@@ -69,12 +70,15 @@ describe("operator PDF: written prices", () => {
     });
   }
 
-  it("PDF-07 Carthage & Sidi Bou Saïd: EUR 32 without lunch, EUR 45 with lunch", () => {
+  // The client later tied lunch to the package: Standard never has it, VIP always does.
+  it("PDF-07 Carthage & Sidi Bou Saïd: Standard is EUR 32 without lunch, with no lunch choice", () => {
     const t = tour("carthage-sidi-bou-said-half-day");
-    expect(unitPrice(t, "tunis", "standard", "without-meal")).toEqual({ base: 32, supplement: 0 });
-    expect(unitPrice(t, "tunis", "standard", "with-meal")).toEqual({ base: 32, supplement: 13 });
+    expect(unitPrice(t, "tunis", "standard")).toEqual({ base: 32, supplement: 0 });
+    expect(inclusionsFor(t.slug, "standard").lunch).toBe("not-included");
+    expect(inclusionsFor(t.slug, "vip").lunch).toBe("included");
     for (const option of t.departureOptions) {
-      expect(variantChoices(t, option.citySlug, "standard").map((v) => v.option)).toEqual(["without-meal", "with-meal"]);
+      expect(option.variants.filter((v) => v.tourType === "group")).toHaveLength(1);
+      expect(option.variants.filter((v) => v.tourType === "private")).toHaveLength(1);
     }
   });
 

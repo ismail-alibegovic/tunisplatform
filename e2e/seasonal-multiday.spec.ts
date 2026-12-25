@@ -29,7 +29,8 @@ test.describe("Routes added in December 2026", () => {
       await expect(page.locator("main")).toContainText("Price on request");
       await expect(page.locator("main")).toContainText(`${days} days`);
       await expect(page.locator("#meals table")).toHaveCount(0);
-      await expect(page.locator("#meals")).toContainText(/operator confirms every meal/i);
+      await expect(page.locator("#meals")).toContainText(/offer lists every meal/i);
+      await expect(page.locator("#meals")).toContainText("Lunch not included");
       await noOverflow(page, slug);
       await page.setViewportSize({ width: 390, height: 844 });
       await expect(page.getByTestId("circuit-mobile-bar")).toContainText(new RegExp(`^${days} days\\s*Price on request`));

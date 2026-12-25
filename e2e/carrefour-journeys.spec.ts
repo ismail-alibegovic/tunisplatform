@@ -84,9 +84,10 @@ test.describe("Journeys from the catalogue review", () => {
     await expect(page.locator("body")).not.toContainText("Dar Zaghouan");
   });
 
-  test("older circuits leave meals to be confirmed", async ({ page }) => {
+  test("older circuits settle lunch and leave the other meals to the offer", async ({ page }) => {
     await page.goto(`/en/circuits/${SEVEN}`);
-    await expect(page.getByTestId("circuit-meals")).toContainText("The operator confirms every meal in the offer.");
+    await expect(page.getByTestId("circuit-meals")).toContainText("Your offer lists every meal.");
+    await expect(page.getByTestId("circuit-meals")).toContainText("Lunch not included");
     await expect(page.getByTestId("circuit-meals").locator("table")).toHaveCount(0);
   });
 });

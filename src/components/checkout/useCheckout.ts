@@ -23,7 +23,7 @@ export function useCheckout(tours: Tour[]) {
   const resolved = useMemo(
     () =>
       draft
-        ? resolveTourAndSelection(tours, draft.tourSlug, draft.departureCitySlug, draft.variantId)
+        ? resolveTourAndSelection(tours, draft.tourSlug, draft.departureCitySlug, draft.variantId, draft.vipOnly)
         : null,
     [tours, draft],
   );
@@ -89,6 +89,7 @@ export function useCheckout(tours: Tour[]) {
       specialRequests: customer.specialRequests || undefined,
       guidingLanguage: draft.guidingLanguage,
       locale,
+      vipOnly: draft.vipOnly,
       experienceTierLabel: getExperienceTierLabel(variant.tourType, locale),
     });
     setCheckoutDraft(null);

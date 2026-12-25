@@ -1,3 +1,4 @@
+import { getVipPath, toVipTour } from "@/lib/inclusions";
 import { z } from "zod";
 import type {
   CheckoutDraft,
@@ -127,8 +128,11 @@ export function resolveTourAndSelection(
   tourSlug: string,
   departureCitySlug: DepartureHubSlug,
   variantId: string,
+  /** Started in the VIP section: Standard packages do not exist for this booking. */
+  vipOnly = false,
 ) {
-  const tour = tours.find((item) => item.slug === tourSlug);
+  const found = tours.find((item) => item.slug === tourSlug);
+  const tour = found && vipOnly ? toVipTour(found) : found;
   if (!tour) return null;
 
   const departureOption =
@@ -151,6 +155,12 @@ export function resolveTourAndSelection(
 
 /** Opens the booking on the excursion's page: the panel, or on a phone its sheet. */
 export const BOOKING_HASH = "#book";
+
+/** The excursion's page the trip was chosen on, with the choice filled in; a VIP booking goes back to the VIP section. */
+export function bookingChoiceHref(draft: CheckoutDraft, variant: TourVariant): string {
+  const page = draft.vipOnly ? getVipPath(draft.tourSlug) : `/tours/${draft.tourSlug}`;
+  return `${page}?${bookingChoiceQuery(draft, variant)}${BOOKING_HASH}`;
+}
 
 /** The trip as chosen, in the form the excursion's page reads from its address. */
 export function bookingChoiceQuery(draft: CheckoutDraft, variant: TourVariant): string {

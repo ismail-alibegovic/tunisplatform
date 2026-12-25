@@ -79,6 +79,8 @@ const BRAND_COPY_BY_LOCALE: Record<
     workingBrandNote: string;
     demoDisclaimer: string;
     demoContactNotice: string;
+    /** Stands where the agency contact goes until it is configured. */
+    contactPlaceholder: string;
     operatorRegion: string;
   }
 > = {
@@ -90,6 +92,7 @@ const BRAND_COPY_BY_LOCALE: Record<
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
       "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
+    contactPlaceholder: "[PLACEHOLDER: agency phone, email and address]",
     operatorRegion: "Tunisia",
   },
   pl: {
@@ -100,6 +103,7 @@ const BRAND_COPY_BY_LOCALE: Record<
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
       "Bezpośredni numer telefonu, adres e-mail oraz WhatsApp zostaną opublikowane po potwierdzeniu przez lokalnego organizatora w Tunezji. W międzyczasie skorzystaj z formularza zapytania.",
+    contactPlaceholder: "[DO UZUPEŁNIENIA: telefon, e-mail i adres agencji]",
     operatorRegion: "Tunezja",
   },
 };

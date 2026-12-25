@@ -18,6 +18,7 @@ import { PhoneFold } from "@/components/ui/PhoneFold";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
 import { formatNights, type CircuitPlanView } from "@/lib/circuitPlan";
+import type { PackageTier } from "@/lib/inclusions";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
@@ -164,20 +165,25 @@ function MealCell({ status }: { status: MealStatus }) {
   );
 }
 
-export function MealsSection({ plan }: { plan: CircuitPlanView }) {
+export function MealsSection({ plan, note }: { plan: CircuitPlanView; note?: string }) {
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
   // A route without an agreed meal plan gets one sentence, not a table of question marks.
-  const known = plan.days.some((day) => MEALS.some((meal) => day.meals[meal] !== "to-confirm"));
+  // Lunch follows the package rule on every route, so it does not make a meal plan.
+  const known = plan.days.some((day) =>
+    MEALS.some((meal) => meal !== "lunch" && day.meals[meal] !== "to-confirm"),
+  );
   if (!known) {
     return (
       <Section id="meals" title={copy.mealsTitle} fold>
+        {note && <p className="mt-1 font-semibold text-petrol">{note}</p>}
         <p className="mt-3 max-w-2xl leading-relaxed text-slate">{copy.mealsNote}</p>
       </Section>
     );
   }
   return (
     <Section id="meals" title={copy.mealsTitle} fold>
+      {note && <p className="mt-1 font-semibold text-petrol">{note}</p>}
       <table className="mt-4 w-full border-collapse text-left">
         <caption className="sr-only">{copy.mealsTitle.join(" ")}</caption>
         <thead>
@@ -254,30 +260,45 @@ export function EndpointsSection({ plan }: { plan: CircuitPlanView }) {
 }
 
 /** Rows comparing the two formats; shown under the price cards. */
-export function TierTable({ plan }: { plan: CircuitPlanView }) {
+export function TierTable({
+  plan,
+  tiers,
+}: {
+  plan: CircuitPlanView;
+  /** Packages this page sells; one column each. */
+  tiers: PackageTier[];
+}) {
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
-  if (plan.tiers.length === 0) return null;
+  // Lunch and tickets stand on the package cards just above.
+  const rows = plan.tiers;
+  if (rows.length === 0) return null;
   return (
     <table data-testid="circuit-tier-table" className="mt-6 w-full border-collapse text-left">
-      <caption className="sr-only">{copy.tiersTable}</caption>
+      <caption className="sr-only">{tiers.length > 1 ? copy.tiersTable : copy.vip}</caption>
       <thead>
         <tr className="border-b border-ink/15 text-[13px] text-slate">
           <th scope="col" className="py-2 pr-3 font-medium">
-            <span className="sr-only">{copy.tiersTable}</span>
+            <span className="sr-only">{tiers.length > 1 ? copy.tiersTable : copy.vip}</span>
           </th>
-          <th scope="col" className="py-2 pr-3 font-medium">{copy.standard}</th>
-          <th scope="col" className="py-2 font-medium">{copy.vip}</th>
+          {tiers.map((tier) => (
+            <th key={tier} scope="col" className="py-2 pr-3 font-medium">
+              {copy[tier]}
+            </th>
+          ))}
         </tr>
       </thead>
       <tbody>
-        {plan.tiers.map((row) => (
+        {rows.map((row) => (
           <tr key={row.label} className="border-b border-ink/10 align-top">
             <th scope="row" className="py-3 pr-3 text-[14px] font-bold sm:text-[15px]">
               {row.label}
             </th>
-            <td className="py-3 pr-3 text-[14px] leading-snug sm:text-[15px]">{row.standard}</td>
-            <td className="py-3 text-[14px] leading-snug sm:text-[15px]">{row.vip}</td>
+            {tiers.map((tier) => (
+              <td key={tier} className="py-3 pr-3 text-[14px] leading-snug sm:text-[15px]">
+                {row[tier]}
+              </td>
+            ))}
           </tr>
         ))}
       </tbody>

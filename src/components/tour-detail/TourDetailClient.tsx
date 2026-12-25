@@ -33,6 +33,7 @@ import {
 import { Accordion } from "@/components/ui/Accordion";
 import { buttonVariants } from "@/components/ui/Button";
 import { DemoNote } from "@/components/ui/DemoNote";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -70,6 +71,8 @@ import type {
   TourVariant,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { tierOf, withInclusions } from "@/lib/inclusions";
+import { VipBand } from "@/components/vip/VipBand";
 
 export interface TourDetailClientProps {
   tour: Tour;
@@ -80,6 +83,8 @@ export interface TourDetailClientProps {
   checkpointImagesById: Record<string, CheckpointThumbnail>;
   roads: Partial<Record<DepartureHubSlug, RoadRoute>>;
   attractions: Attraction[];
+  /** In the VIP section: `tour` then holds VIP packages only. */
+  vip?: boolean;
 }
 
 const subscribeToLocation = () => () => {};
@@ -93,6 +98,7 @@ export function TourDetailClient({
   checkpointImagesById,
   roads,
   attractions,
+  vip: vipOnly = false,
 }: TourDetailClientProps) {
   const { locale, messages } = useLocale();
   const td = messages.tourDetail;
@@ -305,6 +311,7 @@ export function TourDetailClient({
     format: getExperienceTierFromTourType(activeVariant.tourType),
   });
 
+  const lists = withInclusions(tour, tierOf(activeVariant.tourType), locale);
   const ageNotes = [
     copy.childRule,
     tour.familyFriendly ? copy.familyYes : copy.familyNo,
@@ -365,6 +372,7 @@ export function TourDetailClient({
 
   return (
     <div>
+      {vipOnly && <VipBand slug={tour.slug} locale={locale} />}
       <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
       {/* On phones this is a sheet that lies over the foot of the photo. */}
@@ -378,16 +386,24 @@ export function TourDetailClient({
               {copy.home}
             </LocaleLink>
             <span aria-hidden="true">/</span>
-            <LocaleLink href="/tours" className="py-1 hover:text-ink">
-              {td.breadcrumbTours}
-            </LocaleLink>
-            <span aria-hidden="true">/</span>
-            <LocaleLink
-              href={`/experiences/${tour.category}`}
-              className="py-1 font-semibold text-ink hover:text-accent"
-            >
-              {categoryName}
-            </LocaleLink>
+            {vipOnly ? (
+              <LocaleLink href="/vip" className="py-1 font-semibold text-ink hover:text-accent">
+                {messages.terminology.vipExperience}
+              </LocaleLink>
+            ) : (
+              <>
+                <LocaleLink href="/tours" className="py-1 hover:text-ink">
+                  {td.breadcrumbTours}
+                </LocaleLink>
+                <span aria-hidden="true">/</span>
+                <LocaleLink
+                  href={`/experiences/${tour.category}`}
+                  className="py-1 font-semibold text-ink hover:text-accent"
+                >
+                  {categoryName}
+                </LocaleLink>
+              </>
+            )}
           </nav>
 
           <h1 className="type-display-page mt-2 text-[clamp(2rem,4.4vw,3.9rem)] leading-[1] md:mt-3">
@@ -437,6 +453,7 @@ export function TourDetailClient({
             </p>
           )}
 
+          {!vipOnly && (
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocaleLink
               href={`/build-your-trip?${planQuery}`}
@@ -459,20 +476,22 @@ export function TourDetailClient({
               </LocaleLink>
             )}
           </div>
+          )}
 
-          {canCompare && (
             <section
               aria-labelledby="compare-tour-options"
-              data-testid="tour-option-comparison"
+              data-testid={canCompare ? "tour-option-comparison" : "tour-package"}
               className="mt-6 md:mt-8"
             >
               <h2
                 id="compare-tour-options"
                 className="text-xl font-bold leading-tight"
               >
-                {copy.compareOptions}
+                {canCompare
+                  ? copy.compareOptions
+                  : tx(locale, "What this package includes", "Co zawiera ten pakiet")}
               </h2>
-              <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
+              <ul className={cn("mt-3 grid gap-2 sm:gap-3", activeOption.variants.length > 1 && "grid-cols-2")}>
                 {activeOption.variants.map((variant) => {
                   const { basis, adultPrice, currency, quotePrice: variantQuote } = variant.priceRule;
                   const priced = basis === "per-person" && adultPrice != null && adultPrice > 0;
@@ -511,10 +530,20 @@ export function TourDetailClient({
                       {priced && (
                         <p className={cn("mt-1 text-[13px] leading-snug", vip ? "text-ivory/80" : "text-slate")}>
                           {messages.terminology.perPerson}
-                          <span className="block">{messages.tourCard.childFrom}</span>
+                          <span className="block sm:inline"><span className="max-sm:hidden"> · </span>{messages.tourCard.childFrom}</span>
                         </p>
                       )}
-                      <p className={cn("mt-3 border-t pt-3 text-sm leading-snug", vip ? "border-ivory/20 text-ivory/90" : "border-ink/12 text-slate")}>
+                      <InclusionList
+                        slug={tour.slug}
+                        tier={tierOf(variant.tourType)}
+                        locale={locale}
+                        dark={vip}
+                        className={cn(
+                          "mt-3 border-t pt-3 max-sm:text-[13px]",
+                          vip ? "border-ivory/20" : "border-ink/12",
+                        )}
+                      />
+                      <p className={cn("mt-2.5 text-sm leading-snug", vip ? "text-ivory/90" : "text-slate")}>
                         {variant.description}
                       </p>
                     </li>
@@ -522,7 +551,6 @@ export function TourDetailClient({
                 })}
               </ul>
             </section>
-          )}
 
           <nav
             aria-label={copy.jump.label}
@@ -707,6 +735,7 @@ export function TourDetailClient({
             onChangeCitySlug={handleCityChange}
             pickupLocationsByCity={pickupLocationsByCity}
             onVariantChange={setSelectedVariantOverride}
+            vip={vipOnly}
           />
           <AssistLinks
             slug={tour.slug}
@@ -719,17 +748,22 @@ export function TourDetailClient({
       {/* What is in the price, and the practical details */}
       <div className="page-shell mt-8 space-y-6 sm:space-y-10 md:mt-11">
           <section id="included" className="scroll-mt-24">
-            <h2 className="type-display-section">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 className="type-display-section">
               <SplitTitle parts={copy.priceTitle} />
             </h2>
+            <p data-testid="included-for-tier" className="font-semibold text-petrol">
+              {getExperienceTierLabel(activeVariant.tourType, locale)}
+            </p>
+            </div>
             <div className="mt-5 grid gap-x-12 gap-y-6 sm:grid-cols-2">
               {[
                 {
                   title: td.includedTitle,
-                  items: tour.included,
+                  items: lists.included,
                   Icon: Check,
                 },
-                { title: td.excludedTitle, items: tour.excluded, Icon: X },
+                { title: td.excludedTitle, items: lists.excluded, Icon: X },
               ].map(({ title, items, Icon }) => (
                 <div key={title}>
                   <h3 className="border-t border-ink/15 pt-3 text-xl">
@@ -977,6 +1011,7 @@ export function TourDetailClient({
       <RelatedTours
         tour={tour}
         pool={related}
+        vip={vipOnly}
         city={activeOption.citySlug}
         date={/[?&]date=(\d{4}-\d{2}-\d{2})/.exec(search)?.[1]}
       />

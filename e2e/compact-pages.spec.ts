@@ -79,11 +79,13 @@ test.describe("Excursions and circuits: filters at the side, small cards", () =>
 test.describe("Pages stay short", () => {
   for (const [path, laptop, phone] of [
     ["/en", 10, 11],
-    ["/en/tours", 5, 6],
+    // Half a screen more since every card states lunch and tickets (package rule, December 2026).
+    ["/en/tours", 5, 6.5],
     ["/en/circuits", 5, 6.5],
     ["/en/packages/roman-tunisia", 1.8, 2.8],
     ["/en/packages", 4.5, 6],
-    ["/en/tours/el-jem-kairouan-day", 6.8, 7.5],
+    // The package comparison lists lunch and tickets.
+    ["/en/tours/el-jem-kairouan-day", 7, 7.7],
     ["/en/circuits/four-day-berber-ksour-tataouine-ghilane-circuit", 9, 10],
     ["/en/build-your-trip", 2.2, 2.6],
   ] as const) {

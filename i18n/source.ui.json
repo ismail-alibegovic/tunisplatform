@@ -151,8 +151,8 @@
   "en": "How are Standard and VIP priced?",
   "pl": true
  },
- "nygdk4y4ei": {
-  "en": "Both are priced per adult, and VIP costs more than the matching Standard Experience. Children up to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
+ "unmr0v9s13": {
+  "en": "Both are priced per adult. Standard leaves lunch and entrance tickets to pay on site; VIP costs more and includes both. Some excursions include one or both in Standard too, and their page says so. Children up to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
   "pl": true
  },
  "1mmuczjmfrs": {
@@ -287,8 +287,8 @@
   "en": "What makes a VIP Experience different from Standard?",
   "pl": true
  },
- "yvq98t95ct": {
-  "en": "A VIP Experience is a more personal version of the excursion, with arrangements tailored around your party. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
+ "13peozw34l6": {
+  "en": "VIP includes lunch and the entrance tickets of the programme, and is arranged around your party. With Standard you normally pay both on site. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
   "pl": true
  },
  "1rjnzsuobap": {
@@ -465,6 +465,18 @@
   "en": "Travellers",
   "pl": true
  },
+ "26srw1jygw5": {
+  "en": "What this package includes",
+  "pl": true
+ },
+ "1lgi9rgmp2y": {
+  "en": "Included",
+  "pl": true
+ },
+ "1pf3bgufgdq": {
+  "en": "Not included",
+  "pl": true
+ },
  "2fg8ro5ajla": {
   "en": "Please enter a booking reference (e.g. DYT-2026-MON01).",
   "pl": true
@@ -607,6 +619,14 @@
  },
  "1x27i73m73x": {
   "en": "now",
+  "pl": true
+ },
+ "db72uft3mh": {
+  "en": "Lunch",
+  "pl": true
+ },
+ "217u12bp3gf": {
+  "en": "Entrance tickets",
   "pl": true
  },
  "1p2cuhjngzl": {
@@ -757,6 +777,10 @@
   "en": "Optional, already filled in: {0}",
   "pl": true
  },
+ "1pq7okl2zz": {
+  "en": "Lunch and entrance tickets",
+  "pl": true
+ },
  "13pdibyujy2": {
   "en": "Your choice",
   "pl": true
@@ -767,6 +791,10 @@
  },
  "1b2mo7i4zvy": {
   "en": "Pickup location",
+  "pl": true
+ },
+ "186xf9a7i3v": {
+  "en": "All VIP packages",
   "pl": true
  },
  "2fp2r4eera4": {
@@ -1012,8 +1040,12 @@
   "en": "Lunch included",
   "pl": true
  },
- "sgyurs2ct5": {
-  "en": "Light refreshments included",
+ "jghqj2ya61": {
+  "en": "Dinner included, lunch not included",
+  "pl": true
+ },
+ "mm9v1vv2qc": {
+  "en": "Light refreshments included, lunch not included",
   "pl": true
  },
  "m15jlqkg7b": {
@@ -1102,6 +1134,10 @@
  },
  "9qax4ue1tx": {
   "en": "Increase children",
+  "pl": true
+ },
+ "vhvrrzzsrs": {
+  "en": "Your VIP package",
   "pl": true
  },
  "1lbormup2c9": {
@@ -1692,6 +1728,10 @@
   "en": "Out at {0}, back by {1}",
   "pl": true
  },
+ "993bgmsoup": {
+  "en": "Tickets",
+  "pl": true
+ },
  "i5rnxl3x2v": {
   "en": "Close dialog",
   "pl": true
@@ -1802,6 +1842,10 @@
  },
  "ps42uaivvj": {
   "en": "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
+  "pl": true
+ },
+ "1iy2xa3owr2": {
+  "en": "[PLACEHOLDER: agency phone, email and address]",
   "pl": true
  },
  "879izv3fsy": {
@@ -2099,8 +2143,8 @@
   "en": "Pickup arrangements and daily timings will be coordinated directly with your guide.",
   "pl": true
  },
- "4qhojjsp2p": {
-  "en": "Meal arrangements and lunch stops will be discussed with your guide.",
+ "38rsxdbfr1": {
+  "en": "Your guide will tell you where each lunch stop is.",
   "pl": true
  },
  "17n4df44lxe": {
@@ -2117,6 +2161,62 @@
  },
  "lf5p86ob20": {
   "en": "Indicative price, pending operator approval.",
+  "pl": true
+ },
+ "24kqj4oaj3t": {
+  "en": "Lunch: confirmed in your quote",
+  "pl": true
+ },
+ "14j58wx6613": {
+  "en": "Entrance tickets: confirmed in your quote",
+  "pl": true
+ },
+ "2cw67p5wslc": {
+  "en": "Lunch not included",
+  "pl": true
+ },
+ "18lexf9wjo7": {
+  "en": "No entrance tickets needed",
+  "pl": true
+ },
+ "2ciwtl7kijv": {
+  "en": "Entrance tickets included",
+  "pl": true
+ },
+ "12zprkvu55s": {
+  "en": "Entrance tickets not included",
+  "pl": true
+ },
+ "1khfqy0xd2b": {
+  "en": "Lunch on the touring days",
+  "pl": true
+ },
+ "1egxwy53j21": {
+  "en": "Lunches (paid on site)",
+  "pl": true
+ },
+ "egkqb3nx28": {
+  "en": "Lunch (paid on site)",
+  "pl": true
+ },
+ "1xgo2k7qorx": {
+  "en": "Entrance tickets to the sites in the programme",
+  "pl": true
+ },
+ "1nnb9du5oei": {
+  "en": "Entrance tickets (paid on site)",
+  "pl": true
+ },
+ "1qt37ruhj1i": {
+  "en": "VIP: lunch and entrance tickets included",
+  "pl": true
+ },
+ "1xabn3m808u": {
+  "en": "VIP: lunch included",
+  "pl": true
+ },
+ "28bxkwk6jmj": {
+  "en": "VIP: entrance tickets included",
   "pl": true
  },
  "16izzxi9j91": {
@@ -3130,10 +3230,6 @@
  },
  "1p4pk6k3r3c": {
   "en": "What's included",
-  "pl": true
- },
- "1pf3bgufgdq": {
-  "en": "Not included",
   "pl": true
  },
  "ja65d8iq52": {
@@ -5224,8 +5320,8 @@
   "en": "Your way.",
   "pl": true
  },
- "14fn9tzbvw7": {
-  "en": "The same places, arranged around you: only your own company, your pace and a car for your party.",
+ "1ncfg5wvpl5": {
+  "en": "The same places, arranged around you: only your own company, your pace and a car for your party, with lunch and entrance tickets included.",
   "pl": true
  },
  "1pirnasqmug": {
@@ -5884,10 +5980,6 @@
   "en": "The operator confirms where you stay.",
   "pl": true
  },
- "1lgi9rgmp2y": {
-  "en": "Included",
-  "pl": true
- },
  "119mf2e8z2n": {
   "en": "What the price",
   "pl": true
@@ -6110,10 +6202,6 @@
  },
  "1l8verg8w2b": {
   "en": "Nights",
-  "pl": true
- },
- "1et2m59efo2": {
-  "en": "Included, meals too",
   "pl": true
  },
  "1zzxckwpsg": {
@@ -8065,10 +8153,6 @@
   "en": "Breakfast",
   "pl": true
  },
- "db72uft3mh": {
-  "en": "Lunch",
-  "pl": true
- },
  "15kd3o63xsv": {
   "en": "Dinner",
   "pl": true
@@ -8089,8 +8173,8 @@
   "en": "Optional",
   "pl": true
  },
- "rkmt5mprfw": {
-  "en": "Drinks are not included unless stated. The operator confirms every meal in the offer.",
+ "1gsuf8gbcdi": {
+  "en": "Drinks are not included unless stated. Your offer lists every meal.",
   "pl": true
  },
  "svwx4sauqv": {
@@ -8421,8 +8505,8 @@
   "en": "Swimwear and a towel for boat days.",
   "pl": true
  },
- "217he79f6u1": {
-  "en": "Entrance tickets are not always part of the price. Look under “Not included” on the excursion page.",
+ "28fc1uddrxc": {
+  "en": "Money for lunch and entrance tickets on Standard excursions. VIP packages include both.",
   "pl": true
  },
  "xphqdadh30": {
@@ -8945,16 +9029,16 @@
   "en": "Ask for a VIP quote",
   "pl": true
  },
- "10gd48a6rvk": {
-  "en": "Same places,",
+ "1sa0xz9mgsm": {
+  "en": "What every VIP",
   "pl": true
  },
- "bfepefzxow": {
-  "en": "different day.",
+ "295grlsiexf": {
+  "en": "package includes.",
   "pl": true
  },
- "1o14gst8j4q": {
-  "en": "What changes is who you share the day with, and who sets the pace.",
+ "1t444ktnblv": {
+  "en": "Lunch and entrance tickets are already in the price, and the day is arranged around your party.",
   "pl": true
  },
  "osz0f1jo0v": {
@@ -8965,28 +9049,24 @@
   "en": "For a day of your own: a family, a couple, a birthday, or simply peace and quiet.",
   "pl": true
  },
- "e2f58nz5if": {
-  "en": "Company",
+ "om2jpq6xf6": {
+  "en": "Included in the price on every excursion.",
   "pl": true
  },
- "bp3w0wd0i5": {
-  "en": "You travel with guests from hotels near yours.",
+ "jfq6mv5qd9": {
+  "en": "Included wherever the programme has them.",
+  "pl": true
+ },
+ "e2f58nz5if": {
+  "en": "Company",
   "pl": true
  },
  "29ea1uf3fwv": {
   "en": "Only you and the people you bring.",
   "pl": true
  },
- "17kpvpejs7": {
-  "en": "A set programme with planned stops.",
-  "pl": true
- },
  "2c26rt566zr": {
   "en": "Stay longer where you like it. We agree the stops with you beforehand.",
-  "pl": true
- },
- "1pkxwujahmp": {
-  "en": "The vehicle collects guests from several hotels.",
   "pl": true
  },
  "79dlu82zmp": {
@@ -8997,24 +9077,20 @@
   "en": "Ride",
   "pl": true
  },
- "2aa06syaxeo": {
-  "en": "A shared coach, minibus or boat.",
-  "pl": true
- },
  "1qr1rdtbl6m": {
   "en": "A vehicle for your party, confirmed by the operator.",
   "pl": true
  },
- "h5u47uv46u": {
-  "en": "Excursions with",
+ "1hnvproy2qx": {
+  "en": "excursions.",
   "pl": true
  },
- "gzpg0k93ik": {
-  "en": "a VIP option.",
+ "zfn6qq70q3": {
+  "en": "Every price here is the VIP price per person, with lunch and entrance tickets included.",
   "pl": true
  },
- "h6zlgsb8hf": {
-  "en": "The card shows the Standard price. Choose VIP when you book and you see its price at once.",
+ "1qj9a06ouc2": {
+  "en": "circuits.",
   "pl": true
  },
  "4w4d4c4djj": {
@@ -9265,12 +9341,12 @@
   "en": "Service tier (per person)",
   "pl": true
  },
- "wi8pvk79xd": {
-  "en": "Shared group · lower per-person rate",
+ "2d6v0zv7yz6": {
+  "en": "Shared group · lunch and entrance tickets mostly paid on site",
   "pl": true
  },
- "10qe1fl9x1s": {
-  "en": "Arranged for your party · higher per-person rate",
+ "20yesfewb3k": {
+  "en": "Arranged for your party · lunch and entrance tickets included",
   "pl": true
  },
  "r0ryxlu3ft": {

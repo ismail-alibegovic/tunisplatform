@@ -111,23 +111,16 @@ describe("client prices", () => {
     expect(Object.keys(pl["dougga-testour-heritage-day"].departureOptions ?? {})).toEqual(["hammamet"]);
   });
 
-  it("price Carthage with and without lunch in every town", () => {
+  it("price Carthage with one Standard and one VIP package in every town", () => {
     const carthage = tour("carthage-sidi-bou-said-half-day");
     for (const option of carthage.departureOptions) {
-      for (const tier of ["standard", "vip"] as const) {
-        const choices = variantChoices(carthage, option.citySlug, tier);
-        expect(choices.map((v) => v.option)).toEqual(["without-meal", "with-meal"]);
-        expect(choices[1].priceRule.adultPrice! - choices[0].priceRule.adultPrice!).toBe(13);
-      }
-    }
-    const tunis = unitPrice(carthage, "tunis", "standard", "with-meal");
-    expect(tunis).toEqual({ base: 32, supplement: 13 });
-    // Carthage with lunch never costs more than the fuller Tunis day from the same town.
-    for (const option of carthage.departureOptions) {
-      const withMeal = unitPrice(carthage, option.citySlug, "standard", "with-meal")!;
+      expect(option.variants.map((v) => v.tourType).sort()).toEqual(["group", "private"]);
+      // Without lunch, Carthage never costs more than the fuller Tunis day from the same town.
+      const standard = unitPrice(carthage, option.citySlug, "standard")!;
       const fullDay = unitPrice(tour("tunis-medina-carthage-sidi-bou-said"), option.citySlug, "standard")!;
-      expect(withMeal.base + withMeal.supplement).toBeLessThanOrEqual(fullDay.base);
+      expect(standard.base + standard.supplement).toBeLessThanOrEqual(fullDay.base);
     }
+    expect(unitPrice(carthage, "tunis", "standard")).toEqual({ base: 32, supplement: 0 });
   });
 });
 
@@ -212,7 +205,7 @@ describe("Standard and VIP", () => {
   it("price VIP above Standard, per person, from the same town", () => {
     for (const t of tours) {
       for (const option of t.departureOptions) {
-        for (const option2 of ["hotel", "camp", "without-meal", "with-meal", undefined] as const) {
+        for (const option2 of ["hotel", "camp", undefined] as const) {
           const std = unitPrice(t, option.citySlug, "standard", option2);
           const vip = unitPrice(t, option.citySlug, "vip", option2);
           if (std && vip) {

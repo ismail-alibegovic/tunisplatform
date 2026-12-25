@@ -30,11 +30,14 @@ export function RelatedTours({
   pool,
   city,
   date,
+  vip = false,
 }: {
   tour: Tour;
   pool: RelatedPool;
   city: DepartureHubSlug;
   date?: string;
+  /** The pool then holds VIP packages only, and stays in the VIP section. */
+  vip?: boolean;
 }) {
   const { locale, messages } = useLocale();
   const copy = getPageCopy(locale).detail;
@@ -84,10 +87,12 @@ export function RelatedTours({
             <SplitTitle parts={copy.relatedTitle} />
           </h2>
           <LocaleLink
-            href="/tours"
+            href={vip ? "/vip#vip-excursions" : "/tours"}
             className="inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
-            {tx(locale, "All excursions", "Wszystkie wycieczki")}
+            {vip
+              ? tx(locale, "All VIP packages", "Wszystkie pakiety VIP")
+              : tx(locale, "All excursions", "Wszystkie wycieczki")}
           </LocaleLink>
         </div>
         <Shelf as="div" count={picks.length} controlsClassName="sm:flex md:hidden" className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-6 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">
@@ -95,6 +100,7 @@ export function RelatedTours({
             <TourCard
               key={other.id}
               tour={other}
+              vip={vip}
               preferredCitySlug={city}
               note={reasons.slice(0, 2).map(describe).join(" · ")}
               className="max-md:w-[82vw] max-md:max-w-[24rem] max-md:shrink-0 max-md:snap-start"
@@ -102,11 +108,13 @@ export function RelatedTours({
           ))}
         </Shelf>
         <DemoNote locale={locale} className="mt-5" />
-        <RecentlyViewed
-          tours={pool.tours}
-          exclude={tour.slug}
-          className="mt-8"
-        />
+        {!vip && (
+          <RecentlyViewed
+            tours={pool.tours}
+            exclude={tour.slug}
+            className="mt-8"
+          />
+        )}
       </div>
     </section>
   );

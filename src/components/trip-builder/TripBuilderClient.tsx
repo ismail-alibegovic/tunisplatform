@@ -49,6 +49,7 @@ import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Modal } from "@/components/ui/Modal";
 import type { ActiveLocale } from "@/config/locales";
@@ -3084,6 +3085,13 @@ function TripBuilderPlanner({
                                         {planPickupText(item.tourSlug, item.departureCitySlug)}
                                       </p>
                                     )}
+                                    <InclusionList
+                                      slug={tour.slug}
+                                      tier={transportPreference === "private" && tour.tourTypes.includes("private") || !tour.tourTypes.includes("group") ? "vip" : "standard"}
+                                      locale={locale}
+                                      line
+                                      className="mt-1"
+                                    />
                                   </div>
                                   <p className="text-right leading-tight">
                                     <span className="block text-[15px] font-extrabold tabular-nums">

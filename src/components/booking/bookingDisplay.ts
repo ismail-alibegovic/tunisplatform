@@ -1,3 +1,12 @@
+import {
+  inclusionLabel,
+  inclusionRows,
+  inclusionsFor,
+  tierOf,
+  withInclusions,
+  type Inclusions,
+  type PackageTier,
+} from "@/lib/inclusions";
 import { formatGuideLanguages } from "@/lib/i18n/guideLanguages";
 import type { BadgeTone } from "@/components/ui/Badge";
 import { brandConfig, getBrandCopy } from "@/config/brand";
@@ -96,6 +105,11 @@ export interface ResolvedBookingDisplay {
   adultSubtotal: number | null;
   childSubtotal: number | null;
   chargeableChildren: number;
+  tier: PackageTier;
+  /** Lunch and entrance tickets as sold. */
+  inclusions: Inclusions;
+  /** Everything the package covers and leaves out; null when the excursion is no longer in the catalogue. */
+  lists: { included: string[]; excluded: string[] } | null;
 }
 
 export function resolveBookingDisplayData(
@@ -131,6 +145,9 @@ export function resolveBookingDisplayData(
   const guidingLanguageLabel = booking.guidingLanguage
     ? formatGuideLanguages([booking.guidingLanguage], locale)
     : null;
+
+  const tier = tierOf(booking.tourType);
+  const inclusions = booking.inclusions ?? inclusionsFor(booking.tourSlug, tier);
 
   let adultUnitPrice: number | null = null;
   let childUnitPrice: number | null = null;
@@ -198,6 +215,11 @@ export function resolveBookingDisplayData(
     adultSubtotal,
     childSubtotal,
     chargeableChildren,
+    tier,
+    inclusions,
+    lists: localizedTour
+      ? withInclusions(localizedTour, tier, locale, inclusions)
+      : null,
   };
 }
 
@@ -233,9 +255,7 @@ export function buildDownloadableVoucherHtml(
       ? `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${configuredContacts
           .map(escapeHtml)
           .join(" · ")}</p>`
-      : `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${escapeHtml(
-          brand.demoContactNotice,
-        )}</p>`;
+      : `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${escapeHtml(brand.contactPlaceholder)}</p>`;
 
   const discountAmount =
     booking.discountAmount ?? booking.pricingSummary.discountAmount ?? 0;
@@ -272,6 +292,26 @@ export function buildDownloadableVoucherHtml(
           .filter(Boolean)
           .join(", ")
       : "";
+
+  const listHtml = (title: string, items: string[]) =>
+    `<div><strong>${escapeHtml(title)}</strong><ul>${items
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join("")}</ul></div>`;
+  const inclusionsHtml = `<div class="panel" style="margin-bottom: 20px;">
+        <h2>${escapeHtml(tx(displayLocale, "What this package includes", "Co zawiera ten pakiet"))}</h2>
+        ${inclusionRows(resolved.inclusions)
+          .map((what) => {
+            const status = resolved.inclusions[what];
+            const mark = status === "included" ? "✓" : status === "not-included" ? "✕" : "–";
+            return `<div class="row"><span><strong>${mark} ${escapeHtml(inclusionLabel(what, status, displayLocale))}</strong></span></div>`;
+          })
+          .join("")}
+        ${
+          resolved.lists
+            ? `<div class="lists">${listHtml(tx(displayLocale, "Included", "W cenie"), resolved.lists.included)}${listHtml(tx(displayLocale, "Not included", "Poza ceną"), resolved.lists.excluded)}</div>`
+            : ""
+        }
+      </div>`;
 
   return `<!DOCTYPE html>
 <html lang="${displayLocale}">
@@ -411,6 +451,8 @@ export function buildDownloadableVoucherHtml(
       text-align: right;
       overflow-wrap: anywhere;
     }
+    .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 12px; margin-top: 10px; }
+    .lists ul { margin: 4px 0 0; padding-left: 16px; }
     .muted { color: #4D544E; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .right { text-align: right; }
@@ -454,6 +496,7 @@ export function buildDownloadableVoucherHtml(
       .content { padding: 20px; }
       .ref-box { text-align: left; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
+      .lists { grid-template-columns: 1fr; gap: 12px; }
       .row { flex-wrap: wrap; gap: 4px 12px; }
       td.right { white-space: normal; }
     }
@@ -509,6 +552,8 @@ export function buildDownloadableVoucherHtml(
           ${booking.specialRequests ? `<div class="row"><span class="muted">${escapeHtml(v.specialRequests)}</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
         </div>
       </div>
+
+      ${inclusionsHtml}
 
       <div class="panel">
         <h2>${escapeHtml(v.paymentBreakdownTitle)}</h2>

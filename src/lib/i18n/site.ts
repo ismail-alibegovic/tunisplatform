@@ -251,7 +251,7 @@ const en = {
   },
   vip: {
     title: ["Your journey.", "Your way."],
-    body: "The same places, arranged around you: only your own company, your pace and a car for your party.",
+    body: "The same places, arranged around you: only your own company, your pace and a car for your party, with lunch and entrance tickets included.",
     standard: "Standard Experience",
     vip: "VIP Experience",
     cta: "See VIP Experiences",
@@ -569,7 +569,7 @@ const pl: SiteCopy = {
   },
   vip: {
     title: ["Twoja podróż.", "Na Twoich zasadach."],
-    body: "Te same miejsca, ułożone pod Ciebie: tylko Twoi bliscy, Twoje tempo i auto dla Twojej grupy.",
+    body: "Te same miejsca, ułożone pod Ciebie: tylko Twoi bliscy, Twoje tempo i auto dla Twojej grupy, z obiadem i biletami wstępu w cenie.",
     standard: "Wycieczka standardowa",
     vip: "Wycieczka VIP",
     cta: "Zobacz wycieczki VIP",

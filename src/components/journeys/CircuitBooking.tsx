@@ -14,6 +14,7 @@ import { DepartureCalendar } from "@/components/journeys/DepartureCalendar";
 import { RequestReceipt } from "@/components/journeys/RequestReceipt";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -34,6 +35,7 @@ import {
   type Rooms,
 } from "@/lib/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
+import { inclusionLabel, inclusionRows, inclusionsFor } from "@/lib/inclusions";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import { useHistorySheet } from "@/lib/useHistorySheet";
@@ -80,7 +82,7 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
   const { preferredDepartureCity } = useTravelPreferences();
   const today = useToday();
   const [citySlug, setCitySlug] = useState<DepartureHubSlug | null>(null);
-  const [tier, setTier] = useState<Tier>("standard");
+  const [wantedTier, setTier] = useState<Tier>("standard");
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
@@ -112,8 +114,8 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
       (o) => o.isAvailable && o.citySlug === city,
     );
     if (known) setCitySlug(known.citySlug);
-    const wantedTier = params.get("tier");
-    if (wantedTier === "vip" || wantedTier === "standard") setTier(wantedTier);
+    const urlTier = params.get("tier");
+    if (urlTier === "vip" || urlTier === "standard") setTier(urlTier);
     const wantedDate = params.get("date");
     if (wantedDate && /^\d{4}-\d{2}-\d{2}$/.test(wantedDate)) setDate(wantedDate);
     const count = (key: string, min: number) => {
@@ -125,13 +127,6 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     const wantedChildren = count("children", 0);
     if (wantedChildren !== null) setChildren(wantedChildren);
   }
-  useLocaleSwitchCarry({
-    city: citySlug || null,
-    tier: tier === "vip" ? "vip" : null,
-    date: date && date !== DATE_OPEN ? date : null,
-    adults: adults !== 2 ? String(adults) : null,
-    children: children > 0 ? String(children) : null,
-  });
 
   const open = tour.departureOptions.filter((option) => option.isAvailable);
   const option =
@@ -145,7 +140,19 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     option.variants.find(
       ({ tourType }) => tourType === (wanted === "vip" ? "private" : "group"),
     );
-  const variant = variantFor(tier) ?? option.variants[0];
+  const variant = variantFor(wantedTier) ?? option.variants[0];
+  // What is really on sale decides: a VIP-only circuit is never booked as Standard.
+  const tier: Tier = variant.tourType === "private" ? "vip" : "standard";
+  const vipOnly = open.every(({ variants }) =>
+    variants.every(({ tourType }) => tourType === "private"),
+  );
+  useLocaleSwitchCarry({
+    city: citySlug || null,
+    tier: tier === "vip" && !vipOnly ? "vip" : null,
+    date: date && date !== DATE_OPEN ? date : null,
+    adults: adults !== 2 ? String(adults) : null,
+    children: children > 0 ? String(children) : null,
+  });
   // The page may have been built days ago, so dates wait for today's date.
   // Every bookable start in the next year: the calendar shows them by month.
   const dates = today ? getNextAvailableDates(tour, option.citySlug, 400) : [];
@@ -183,6 +190,7 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     option,
     options: open,
     tier,
+    vipOnly,
     variant,
     variantFor,
     dates,
@@ -274,7 +282,12 @@ function TripOptions({
     <div className="space-y-3">
       <fieldset>
         <legend className="sr-only">{copy.booking.tier}</legend>
-        <div className="grid grid-cols-2 gap-1.5 rounded-[1.25rem] bg-linen p-1.5">
+        <div
+          className={cn(
+            "grid gap-1.5 rounded-[1.25rem] bg-linen p-1.5",
+            booking.variantFor("standard") && booking.variantFor("vip") && "grid-cols-2",
+          )}
+        >
           {(["standard", "vip"] as const).map((tier) => {
             const variant = booking.variantFor(tier);
             if (!variant) return null;
@@ -302,6 +315,15 @@ function TripOptions({
                     : copy.booking.onRequest}
                 </span>
                 {quotePrice && <span className="text-xs">{quoteUnitLabel(quotePrice, locale)}</span>}
+                <InclusionList
+                  slug={booking.tour.slug}
+                  tier={tier}
+                  locale={locale}
+                  line
+                  icons={false}
+                  dark={active}
+                  className="mt-1"
+                />
               </button>
             );
           })}
@@ -587,9 +609,15 @@ function ChoiceSummary({
   const { locale, messages } = useLocale();
   const copy = getJourneysCopy(locale);
   const planCopy = getCircuitPlanCopy(locale);
-  const { option, tier, adults, children, date } = booking;
+  const { tour, option, tier, adults, children, date } = booking;
   const rows: [string, string][] = [
     [copy.booking.tier, copy.tailor.tiers[tier][0]],
+    [
+      tx(locale, "Lunch and entrance tickets", "Obiad i bilety wstępu"),
+      inclusionRows(inclusionsFor(tour.slug, tier))
+        .map((what) => inclusionLabel(what, inclusionsFor(tour.slug, tier)[what], locale))
+        .join(" · "),
+    ],
     [copy.booking.city, option.cityName],
     [planCopy.booking.arrival, planCopy.endpointsShort[booking.arrival]],
     [planCopy.booking.departure, planCopy.endpointsShort[booking.departure]],
@@ -732,10 +760,12 @@ export function CircuitRequestSheet({
   booking,
   isOpen,
   onClose,
+  vip = false,
 }: {
   booking: Booking;
   isOpen: boolean;
   onClose: () => void;
+  vip?: boolean;
 }) {
   const { locale, messages } = useLocale();
   const copy = getJourneysCopy(locale);
@@ -852,6 +882,12 @@ export function CircuitRequestSheet({
             [copy.booking.city, option.cityName],
             [copy.booking.tier, copy.tailor.tiers[tier][0]],
             [
+              tx(locale, "Lunch and entrance tickets", "Obiad i bilety wstępu"),
+              inclusionRows(inclusionsFor(tour.slug, tier))
+                .map((what) => inclusionLabel(what, inclusionsFor(tour.slug, tier)[what], locale))
+                .join(" · "),
+            ],
+            [
               `${planCopy.booking.arrival} / ${planCopy.booking.departure}`,
               `${planCopy.endpointsShort[booking.arrival]} / ${planCopy.endpointsShort[booking.departure]}`,
             ],
@@ -893,10 +929,10 @@ export function CircuitRequestSheet({
           ]}
         >
           <LocaleLink
-            href="/circuits"
+            href={vip ? "/vip" : "/circuits"}
             className={buttonVariants({ variant: "petrol" })}
           >
-            {copy.receipt.circuits}
+            {vip ? tx(locale, "All VIP packages", "Wszystkie pakiety VIP") : copy.receipt.circuits}
           </LocaleLink>
         </RequestReceipt>
       ) : (

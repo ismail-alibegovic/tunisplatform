@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CircuitDetail } from "@/components/journeys/CircuitDetail";
+import { CircuitPage } from "@/components/journeys/CircuitPage";
 import { ACTIVE_LOCALES, isActiveLocale, localeAlternates } from "@/config/locales";
-import { getCircuitPlan } from "@/lib/circuitPlan";
-import { getCircuitCover, toCircuitSummary } from "@/lib/circuitView";
-import { getRoadRoutes } from "@/lib/data";
-import {
-  getLocalizedCircuits,
-  getLocalizedDestinations,
-  getLocalizedTourFaqs,
-} from "@/lib/localizeData";
-import { getPhotoLookup } from "@/lib/photos";
+import { getCircuitCover } from "@/lib/circuitView";
+import { getLocalizedCircuits } from "@/lib/localizeData";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -46,52 +39,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function CircuitPage({ params }: { params: Params }) {
+export default async function Page({ params }: { params: Params }) {
   const { lang, slug } = await params;
   if (!isActiveLocale(lang)) notFound();
-  const [circuits, roads, cities, faqs, photo] = await Promise.all([
-    getLocalizedCircuits(lang),
-    getRoadRoutes(slug),
-    getLocalizedDestinations(lang),
-    getLocalizedTourFaqs(slug, lang),
-    getPhotoLookup(lang),
-  ]);
-  const tour = circuits.find((circuit) => circuit.slug === slug);
-  if (!tour) notFound();
-
-  // The three routes closest in length, so the next idea fits the same holiday.
-  const others = circuits
-    .filter((circuit) => circuit.slug !== slug)
-    .sort(
-      (a, b) =>
-        Math.abs(a.durationDays - tour.durationDays) -
-        Math.abs(b.durationDays - tour.durationDays),
-    )
-    .slice(0, 3)
-    .map(toCircuitSummary);
-
-  const safePhoto = (id: string) => {
-    try {
-      return photo(id);
-    } catch {
-      return null;
-    }
-  };
-  const plan = getCircuitPlan(tour, lang, safePhoto);
-
-  return (
-    <CircuitDetail
-      tour={tour}
-      plan={plan}
-      roads={roads}
-      cities={cities}
-      photos={Object.fromEntries(
-        tour.checkpoints.flatMap(({ imageId }) =>
-          imageId ? [[imageId, photo(imageId)]] : [],
-        ),
-      )}
-      faqs={faqs}
-      others={others}
-    />
-  );
+  return <CircuitPage lang={lang} slug={slug} />;
 }

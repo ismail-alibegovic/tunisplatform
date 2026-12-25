@@ -18,6 +18,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { useHistorySheet } from "@/lib/useHistorySheet";
 import { Button } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { Modal } from "@/components/ui/Modal";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
@@ -71,6 +72,8 @@ export interface StickyBookingModuleProps {
   onChangeCitySlug: (citySlug: DepartureHubSlug) => void;
   pickupLocationsByCity: Record<string, PickupLocation[]>;
   onVariantChange?: (variant: TourVariant) => void;
+  /** In the VIP section: the excursion holds VIP packages only and checkout stays VIP. */
+  vip?: boolean;
 }
 
 const labelClass = "block text-[15px] text-slate";
@@ -137,6 +140,7 @@ export function StickyBookingModule({
   onChangeCitySlug,
   pickupLocationsByCity,
   onVariantChange,
+  vip: vipOnly = false,
 }: StickyBookingModuleProps) {
   const router = useRouter();
   const { locale, messages } = useLocale();
@@ -224,7 +228,7 @@ export function StickyBookingModule({
     if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
     setPickup(pickupFromQuery(search, activeOption.citySlug));
     const tier = params.get("tier");
-    if (tier === "vip" || tier === "standard") {
+    if (!vipOnly && (tier === "vip" || tier === "standard")) {
       const type = tier === "vip" ? "private" : "group";
       const variant = activeOption.variants.find((option) => option.tourType === type);
       setSelectedVariantId(variant?.id ?? "");
@@ -252,7 +256,7 @@ export function StickyBookingModule({
     adults: adults !== defaultAdults ? String(adults) : null,
     children: children > 0 ? String(children) : null,
     tier:
-      selectedVariantType !== defaultTier
+      !vipOnly && selectedVariantType !== defaultTier
         ? selectedVariantType === "private"
           ? "vip"
           : "standard"
@@ -537,6 +541,7 @@ export function StickyBookingModule({
       guidingLanguage: earlier?.guidingLanguage,
       specialRequests: earlier?.specialRequests ?? "",
       locale,
+      vipOnly: vipOnly || undefined,
       experienceTierLabel: getExperienceTierLabel(activeVariant.tourType, locale),
       updatedAt: new Date().toISOString(),
     };
@@ -774,7 +779,7 @@ export function StickyBookingModule({
 
   /** Town, hotel, date, option, party: all a guest has to choose here. The rest is asked once, at the checkout. */
   const renderConfiguratorForm = (inSheet: boolean) => (
-    <div className={cn("space-y-3", inSheet && "pb-1")}>
+    <div className={cn("space-y-2", inSheet && "pb-1")}>
       {!inSheet && (
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-[1.6rem] leading-none">{copy.title}</h2>
@@ -905,8 +910,10 @@ export function StickyBookingModule({
 
       {/* Standard or VIP */}
       <fieldset>
-        <legend className="sr-only">{copy.option}</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <legend className={vipOnly ? cn(labelClass, "mb-1.5") : "sr-only"}>
+          {vipOnly ? tx(locale, "Your VIP package", "Twój pakiet VIP") : copy.option}
+        </legend>
+        <div className={cn("grid gap-2", tiers.length > 1 && "grid-cols-2")}>
           {tiers.map((tier) => {
             const vip = tier.tourType === "private";
             return (
@@ -918,7 +925,7 @@ export function StickyBookingModule({
                 aria-pressed={tier.selected}
                 onClick={tier.select}
                 className={cn(
-                  "flex min-h-14 min-w-0 cursor-pointer flex-col justify-between rounded-2xl border-2 px-3.5 py-2 text-left transition-colors",
+                  "flex min-h-14 min-w-0 cursor-pointer flex-col justify-start rounded-2xl border-2 px-3.5 py-1.5 text-left transition-colors",
                   tier.selected
                     ? vip
                       ? "border-petrol bg-petrol text-ivory"
@@ -940,6 +947,15 @@ export function StickyBookingModule({
                     </span>
                   )}
                 </span>
+                <InclusionList
+                  slug={tour.slug}
+                  tier={vip ? "vip" : "standard"}
+                  locale={locale}
+                  line
+                  icons={tiers.length === 1}
+                  dark={vip && tier.selected}
+                  className="mt-1"
+                />
               </button>
             );
           })}
