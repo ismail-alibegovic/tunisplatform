@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 42" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 42" fill="none">
   <text
     x="2"
     y="30"
@@ -8,8 +8,8 @@
     font-weight="400"
     letter-spacing="-0.6"
   >
-    adaymore
+    Discover Your Trip
   </text>
-  <circle cx="116" cy="28" r="2.2" fill="#E16B42" />
+  <circle cx="252" cy="28" r="2.2" fill="#E16B42" />
   <path d="M2 37H34" stroke="#E16B42" stroke-width="1.5" stroke-linecap="round" />
 </svg>

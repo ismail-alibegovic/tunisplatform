@@ -1,3 +1,4 @@
+import { inclusionsFor, tierOf } from "@/lib/inclusions";
 import type { ActiveLocale } from "@/config/locales";
 import { isDateAvailableForTour } from "@/lib/availability";
 import { calculateBookingPrice } from "@/lib/pricing";
@@ -46,6 +47,8 @@ export interface CreateBookingInput {
   guidingLanguage?: GuideLanguage;
   locale?: ActiveLocale;
   experienceTierLabel?: string;
+  /** Booked in the VIP section. */
+  vipOnly?: boolean;
 }
 
 export interface BookingService {
@@ -232,6 +235,8 @@ export class LocalBookingService implements BookingService {
         (variant.tourType === "private"
           ? tx(input.locale, "VIP Experience", "Wycieczka VIP")
           : tx(input.locale, "Standard Experience", "Wycieczka standardowa")),
+      inclusions: inclusionsFor(input.tour.slug, tierOf(variant.tourType)),
+      vipOnly: input.vipOnly || undefined,
       createdAt: now,
       updatedAt: now,
       isDemoSeed: false,

@@ -879,9 +879,9 @@ export interface Messages {
 
 export const enMessages: Messages = {
   meta: {
-    siteTitle: "adaymore",
-    defaultTitle: "adaymore — Make more of every day.",
-    titleTemplate: "%s | adaymore",
+    siteTitle: "Discover Your Trip",
+    defaultTitle: "Discover Your Trip — Make more of every day.",
+    titleTemplate: "%s | Discover Your Trip",
     defaultDescription:
       "Curated standard small-group and VIP excursions across Tunisia departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
     ogLocale: "en_US",
@@ -890,7 +890,7 @@ export const enMessages: Messages = {
   brand: {
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
+      "Discover Your Trip is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, prices and child rates remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
@@ -991,7 +991,7 @@ export const enMessages: Messages = {
   },
   home: {
     hero: {
-      eyebrow: "adaymore Tunisia · Curated Local Excursions",
+      eyebrow: "Discover Your Trip Tunisia · Curated Local Excursions",
       headline: "Make more of every day.",
       subheadline:
         "Discover extraordinary places, enjoy authentic local experiences and make unforgettable memories — with plenty of time left to relax.",
@@ -1029,7 +1029,7 @@ export const enMessages: Messages = {
     manifesto: {
       eyebrow: "The Hotel Holiday Manifesto",
       title: "Unhurried days between coastline and heritage.",
-      body: "A great holiday leaves space to breathe. Every adaymore itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a morning boat cruise, a half-day Roman arena walk, or a 2-day Sahara crossing.",
+      body: "A great holiday leaves space to breathe. Every Discover Your Trip itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a morning boat cruise, a half-day Roman arena walk, or a 2-day Sahara crossing.",
       highlight: "Pickup from your resort lobby · Back in time to unwind",
     },
     featured: {
@@ -1723,7 +1723,7 @@ export const enMessages: Messages = {
         vip: "Dedicated driver-guide or optional specialist historian on request",
       },
     ],
-    fleetTitle: "What Makes an adaymore VIP Experience",
+    fleetTitle: "What Makes a Discover Your Trip VIP Experience",
     fleetSubtitle:
       "Honest about what is confirmed: the operator agrees the details of your VIP day with you.",
     fleetPoints: [
@@ -1866,10 +1866,10 @@ export const enMessages: Messages = {
     directChannelsTitle: "Direct Operator Channels",
   },
   about: {
-    eyebrow: "About adaymore",
+    eyebrow: "About Discover Your Trip",
     title: "Grounded in the Tunisian Sahel. Built for Clear Discovery.",
     subtitle:
-      "adaymore brings together short excursions, cultural days, coastal trips, family outings and two-day Sahara adventures from Monastir and five more departure cities.",
+      "Discover Your Trip brings together short excursions, cultural days, coastal trips, family outings and two-day Sahara adventures from Monastir and five more departure cities.",
     principlesTitle: "How Our Catalogue Is Structured",
     storyEyebrow: "Why Monastir First",
     storyTitle: "From the Ribat Quayside to the Grand Erg Dunes",
@@ -1892,7 +1892,7 @@ export const enMessages: Messages = {
     eyebrow: "Policy & Preview Notice",
     title: "Terms & Cancellation Information",
     subtitle:
-      "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for adaymore.",
+      "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for Discover Your Trip.",
     demoNoticeTitle: "Preview Platform Notice",
     tiersTitle: "1. Illustrative Cancellation Windows",
     colType: "Excursion Type",

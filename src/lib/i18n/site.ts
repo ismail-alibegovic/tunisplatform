@@ -265,7 +265,7 @@ const en = {
   },
   vip: {
     title: ["Your journey.", "Your way."],
-    body: "The same places, arranged around you. Standard and VIP are both priced per person, so you always know what the difference is.",
+    body: "The same places, arranged around you, with lunch and entrance tickets included. Both prices are per person, so you see the difference at once.",
     standard: "Standard Experience",
     vip: "VIP Experience",
     per: "per person",
@@ -604,7 +604,7 @@ const pl: SiteCopy = {
   },
   vip: {
     title: ["Twoja podróż.", "Na Twoich zasadach."],
-    body: "Te same miejsca, ułożone pod Ciebie. Cena standardowa i VIP jest zawsze podana za osobę, więc od razu widzisz różnicę.",
+    body: "Te same miejsca, ułożone pod Ciebie, z obiadem i biletami wstępu w cenie. Obie ceny są za osobę, więc od razu widzisz różnicę.",
     standard: "Wycieczka standardowa",
     vip: "Wycieczka VIP",
     per: "za osobę",

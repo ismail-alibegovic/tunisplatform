@@ -692,7 +692,7 @@ export function saveTransferRequest(
 }
 
 /** Fired in this tab when the season choice or the travel dates change. */
-export const TRAVEL_SEASON_EVENT = "adaymore:travel-season";
+export const TRAVEL_SEASON_EVENT = "dyt:travel-season";
 
 function announceTravelSeason(): void {
   if (isBrowser()) window.dispatchEvent(new Event(TRAVEL_SEASON_EVENT));

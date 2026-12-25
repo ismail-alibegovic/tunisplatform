@@ -3,12 +3,14 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { buttonVariants } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
+import { getVipPath, vipExtraLabel } from "@/lib/inclusions";
 import { cn } from "@/lib/utils";
 import type { CircuitTheme } from "@/lib/circuitView";
 import type { Season } from "@/types/domain";
@@ -58,6 +60,7 @@ export function CircuitCard({
   locale,
   row = false,
   note,
+  vip = false,
 }: {
   circuit: CircuitSummary;
   locale: ActiveLocale;
@@ -65,9 +68,14 @@ export function CircuitCard({
   row?: boolean;
   /** A line about the chosen season or date. */
   note?: string;
+  /** In the VIP section: opens the VIP page and shows the VIP price only. */
+  vip?: boolean;
 }) {
   const copy = getJourneysCopy(locale).circuits;
-  const price = circuit.standard ?? circuit.vip;
+  const standard = vip ? null : circuit.standard;
+  const price = standard ?? circuit.vip;
+  const tier = standard === null ? "vip" : "standard";
+  const vipExtra = tier === "standard" && circuit.vip !== null ? vipExtraLabel(circuit.slug, locale) : null;
   return (
     <article
       data-testid={`circuit-card-${circuit.slug}`}
@@ -95,12 +103,14 @@ export function CircuitCard({
         />
         {/* Above the card's link, so saving or comparing does not open it. */}
         <div className="absolute right-3 top-3 z-10 flex items-start gap-2">
-          <CompareButton
-            slug={circuit.slug}
-            title={circuit.title}
-            kind="circuits"
-            icon
-          />
+          {!vip && (
+            <CompareButton
+              slug={circuit.slug}
+              title={circuit.title}
+              kind="circuits"
+              icon
+            />
+          )}
           <SaveButton
             slug={circuit.slug}
             itemType="circuit"
@@ -130,7 +140,7 @@ export function CircuitCard({
         </p>
         <h3 className="mt-1 line-clamp-2 text-[1.3rem] leading-[1.12] sm:text-[1.4rem]">
           <LocaleLink
-            href={circuit.path}
+            href={vip ? getVipPath(circuit.slug) : circuit.path}
             title={circuit.title}
             className="after:absolute after:inset-0 hover:text-accent"
           >
@@ -158,6 +168,10 @@ export function CircuitCard({
             .map((season) => copy.seasons[season as keyof typeof copy.seasons].toLowerCase())
             .join(", ")}
         </p>
+        <InclusionList slug={circuit.slug} tier={tier} locale={locale} size="sm" className="mt-2.5" />
+        {vipExtra && (
+          <p className="mt-1 text-[13px] font-semibold leading-snug text-petrol">{vipExtra}</p>
+        )}
         {(circuit.proposed || note) && (
           <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold">
             {circuit.proposed && (
@@ -174,7 +188,7 @@ export function CircuitCard({
         )}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-4">
           <p className="leading-tight">
-            {price === null || circuit.standard === null ? (
+            {price === null || standard === null ? (
               <span className="text-lg font-extrabold tracking-[-0.03em]">
                 {price === null
                   ? getJourneysCopy(locale).booking.onRequest

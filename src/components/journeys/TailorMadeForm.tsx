@@ -134,8 +134,10 @@ export function TailorMadeForm({
     circuit?.regions ?? [],
   );
   const [wishes, setWishes] = useState<Wish[]>([]);
+  // Opened from the VIP section: the request stays VIP.
+  const vipOnly = params.get("vip") === "1";
   const [tier, setTier] = useState<"standard" | "vip">(
-    params.get("format") === "vip" ? "vip" : "standard",
+    params.get("format") === "vip" || vipOnly ? "vip" : "standard",
   );
   const [sleep, setSleep] = useState<JourneyStay>("comfortable");
   const [pace, setPace] = useState<JourneyPace>("balanced");
@@ -640,7 +642,7 @@ export function TailorMadeForm({
               </Group>
               <Group title={copy.tierTitle}>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {(["standard", "vip"] as const).map((key) => (
+                  {(vipOnly ? (["vip"] as const) : (["standard", "vip"] as const)).map((key) => (
                     <button
                       key={key}
                       type="button"

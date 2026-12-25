@@ -1,3 +1,4 @@
+import { brandConfig } from "@/config/brand";
 import type { jsPDF } from "jspdf";
 import { fill } from "@/lib/i18n/pages";
 import type { PlanDocument } from "@/lib/planDocument";
@@ -60,7 +61,7 @@ export async function createPlanPdf(
     pdf.addFileToVFS(file, fonts[i]);
     pdf.addFont(file, family, style);
   });
-  pdf.setProperties({ title: `${doc.title}: ${doc.name}`, creator: "adaymore" });
+  pdf.setProperties({ title: `${doc.title}: ${doc.name}`, creator: brandConfig.name });
 
   let y = 0;
   const font = (bold: boolean, size: number, color: string) => {
@@ -101,7 +102,7 @@ export async function createPlanPdf(
   pdf.setFillColor(PETROL_DEEP);
   pdf.rect(0, 0, 210, 50, "F");
   font(true, 13, IVORY);
-  pdf.text("adaymore", LEFT, 12, { baseline: "top" });
+  pdf.text(brandConfig.name, LEFT, 12, { baseline: "top" });
   font(true, 27, IVORY);
   pdf.text(doc.title, LEFT, 23, { baseline: "top" });
   pdf.setFont("Instrument", "italic");

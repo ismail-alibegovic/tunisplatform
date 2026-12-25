@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { DemoNote } from "@/components/ui/DemoNote";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
@@ -137,6 +138,7 @@ export default async function PackagePage({ params }: { params: Params }) {
                     {tour.title}
                   </LocaleLink>
                   <span className="block text-[13px] text-slate">{tour.durationLabel}</span>
+                  <InclusionList slug={tour.slug} tier="standard" locale={lang} size="sm" className="mt-1" />
                 </span>
                 <span className="text-right tabular-nums">
                   {formatPriceEur(quote.items[i].price, lang)}

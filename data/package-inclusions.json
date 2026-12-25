@@ -1,0 +1,58 @@
+{
+  "about": "What each package includes. One rule, plus exceptions by excursion. Change it here and every page, the checkout, the voucher and the guide screens follow.",
+  "standard": {
+    "lunch": false,
+    "tickets": false
+  },
+  "vip": {
+    "lunch": true,
+    "tickets": true
+  },
+  "standardKeeps": {
+    "lunch": [
+      "kuriat-islands-sea-escape",
+      "sahel-pirate-boat-coastal-cruise",
+      "family-pirate-ship-calm-water-snorkeling",
+      "mahdia-traditional-fishing-cove-swim",
+      "market-to-table-tunisian-home-cooking-class",
+      "bou-argoub-cap-bon-wine-barbecue-day"
+    ],
+    "tickets": [
+      "djerba-crocodile-park-heritage-museum",
+      "friguia-animal-park-family-safari"
+    ]
+  },
+  "noTicketedSites": [
+    "kuriat-islands-sea-escape",
+    "sahel-pirate-boat-coastal-cruise",
+    "family-pirate-ship-calm-water-snorkeling",
+    "mahdia-traditional-fishing-cove-swim",
+    "market-to-table-tunisian-home-cooking-class",
+    "bou-argoub-cap-bon-wine-barbecue-day",
+    "sahel-olive-groves-quad-safari",
+    "camel-caravan-sunset-experience",
+    "coastal-horseback-riding",
+    "quad-camel-coastal-hergla-combo",
+    "sahel-buggy-offroad-olive-safari",
+    "mediterranean-watersports-jetski-parasail-bay",
+    "two-day-private-desert-camp-starlight",
+    "three-day-sahara-camel-bivouac-trek",
+    "djerba-houmt-souk-night-walk-street-food"
+  ],
+  "namedInText": {
+    "lunch": [
+      "kuriat-islands-sea-escape",
+      "sahel-pirate-boat-coastal-cruise",
+      "family-pirate-ship-calm-water-snorkeling",
+      "mahdia-traditional-fishing-cove-swim",
+      "market-to-table-tunisian-home-cooking-class",
+      "bou-argoub-cap-bon-wine-barbecue-day",
+      "djerba-star-wars-tataouine-matmata-private"
+    ],
+    "tickets": [
+      "djerba-crocodile-park-heritage-museum",
+      "friguia-animal-park-family-safari",
+      "djerba-star-wars-tataouine-matmata-private"
+    ]
+  }
+}

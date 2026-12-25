@@ -34,7 +34,7 @@ const MAINLAND: L.LatLngBoundsLiteral = [
 function townIcon(city: MapCity, active: boolean): L.DivIcon {
   const size = active ? 26 : 18;
   return L.divIcon({
-    className: "adaymore-map-pin",
+    className: "dyt-map-pin",
     iconSize: [44, 44],
     iconAnchor: [22, 22],
     html: `<button type="button" data-testid="map-marker-${city.slug}" aria-label="${escapeHtml(city.name)}" aria-pressed="${active}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:${size}px;height:${size}px;border-radius:9999px;background:${active ? "#E16B42" : PETROL};border:3px solid ${IVORY};box-shadow:0 1px 5px rgba(4,42,48,.45);"></span></button>`,
@@ -192,14 +192,14 @@ export default function TunisiaMasterMapCanvas({
             radius: 15,
             stroke: false,
             fillOpacity: 0,
-            className: `adaymore-sight-${place.id}`,
+            className: `dyt-sight-${place.id}`,
           })
             .on("click", () => handlers.current.onPlace(place.id))
             .bindTooltip(escapeHtml(place.label ?? place.name), {
             permanent: Boolean(place.label),
             direction: "left",
             offset: [-6, 0],
-            className: place.label ? "adaymore-map-label" : "",
+            className: place.label ? "dyt-map-label" : "",
           }),
         );
       }
@@ -248,7 +248,7 @@ export default function TunisiaMasterMapCanvas({
               // Sousse, Port El Kantaoui and Monastir are too close to all be named.
               permanent:
                 town.slug === city || ["tunis", "hammamet"].includes(town.slug),
-              className: "adaymore-map-label",
+              className: "dyt-map-label",
             })
             .on("click", () => handlers.current.onCity(town.slug)),
         );

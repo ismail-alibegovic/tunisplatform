@@ -16,7 +16,9 @@ import { PackageCard } from "@/components/packages/PackageCard";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { buttonVariants } from "@/components/ui/Button";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { getVipPath } from "@/lib/inclusions";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getGuides, getMediaManifest } from "@/lib/data";
@@ -361,7 +363,7 @@ export default async function HomePage({
               <p className="text-[15px] leading-snug text-slate">
                 {copy.vip.example}:{" "}
                 <LocaleLink
-                  href={`/tours/${vipTour.slug}`}
+                  href={getVipPath(vipTour.slug)}
                   className="font-semibold text-ink underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta"
                 >
                   {vipTour.title}
@@ -381,6 +383,13 @@ export default async function HomePage({
                       {formatPriceEur(tier.price, locale)}
                     </p>
                     <p className="mt-2 text-sm text-slate">{copy.vip.per}</p>
+                    <InclusionList
+                      slug={vipTour.slug}
+                      tier={i === 0 ? "standard" : "vip"}
+                      locale={locale}
+                      size="sm"
+                      className="mt-4"
+                    />
                     <dl className="mt-5 space-y-1.5 border-t border-ink/10 pt-3 text-[15px]">
                       {[
                         [copy.vip.for2, 2],

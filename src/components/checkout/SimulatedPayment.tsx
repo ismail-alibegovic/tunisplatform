@@ -32,6 +32,7 @@ import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig } from "@/config/brand";
@@ -55,6 +56,7 @@ import type {
   PickupLocation,
   Tour,
 } from "@/types/domain";
+import { tierOf } from "@/lib/inclusions";
 import { tx } from "@/lib/i18n/catalog";
 
 export interface SimulatedPaymentProps {
@@ -103,6 +105,7 @@ export function SimulatedPayment({
       checkoutDraft.tourSlug,
       checkoutDraft.departureCitySlug,
       checkoutDraft.variantId,
+      checkoutDraft.vipOnly,
     );
   }, [tours, checkoutDraft]);
 
@@ -237,7 +240,8 @@ export function SimulatedPayment({
         specialRequests: customer.specialRequests || undefined,
         guidingLanguage: checkoutDraft.guidingLanguage,
         locale,
-        experienceTierLabel: getExperienceTierLabel(
+        vipOnly: checkoutDraft.vipOnly,
+          experienceTierLabel: getExperienceTierLabel(
           resolved.variant.tourType,
           locale,
         ),
@@ -371,6 +375,12 @@ export function SimulatedPayment({
           <dt>{messages.tourDetail.groupType}</dt>
           <dd className="text-ink text-right min-w-0 break-words">
             {experienceTierLabel} · {variant.title}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>{tx(locale, "Lunch and entrance tickets", "Obiad i bilety wstępu")}</dt>
+          <dd className="text-ink">
+            <InclusionList slug={tour.slug} tier={tierOf(variant.tourType)} locale={locale} size="sm" />
           </dd>
         </div>
         <div className="flex justify-between gap-2">
@@ -508,7 +518,7 @@ export function SimulatedPayment({
 
   return (
     <div className="bg-ivory">
-      {/* Editorial adaymore Header */}
+      {/* Page header */}
       <header className="border-b border-ink/10 bg-ivory">
         <div className="page-shell pb-8 pt-6 sm:pb-10 sm:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">

@@ -441,9 +441,10 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("validates adaymore brandConfig, country hierarchy, and ADM-2026-* / legacy TNY-2026-* booking lookup", async () => {
-    const cfg = resolveBrandConfig("adaymore");
-    expect(cfg.name).toBe("adaymore");
+  it("validates Discover Your Trip brandConfig, country hierarchy, and ADM-2026-* / legacy TNY-2026-* booking lookup", async () => {
+    const cfg = resolveBrandConfig("discover-your-trip");
+    expect(cfg.name).toBe("Discover Your Trip");
+    // The previous address, until the domain of the new brand is set.
     expect(cfg.domain).toBe("adaymore.com");
     expect(cfg.tagline).toBe("Make more of every day.");
     expect(cfg.supportPhone).toBeNull();

@@ -1,3 +1,4 @@
+import { toVipTour } from "@/lib/inclusions";
 import { z } from "zod";
 import type { ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
@@ -250,8 +251,11 @@ export function resolveTourAndSelection(
   tourSlug: string,
   departureCitySlug: DepartureHubSlug,
   variantId: string,
+  /** Started in the VIP section: Standard packages do not exist for this booking. */
+  vipOnly = false,
 ) {
-  const tour = tours.find((item) => item.slug === tourSlug);
+  const found = tours.find((item) => item.slug === tourSlug);
+  const tour = found && vipOnly ? toVipTour(found) : found;
   if (!tour) return null;
 
   const departureOption =

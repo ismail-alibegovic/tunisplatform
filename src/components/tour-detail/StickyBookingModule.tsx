@@ -19,6 +19,7 @@ import {
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
@@ -73,6 +74,8 @@ export interface StickyBookingModuleProps {
   onChangeCitySlug: (citySlug: DepartureHubSlug) => void;
   pickupLocationsByCity: Record<string, PickupLocation[]>;
   onVariantChange?: (variant: TourVariant) => void;
+  /** In the VIP section: the excursion holds VIP packages only and checkout stays VIP. */
+  vip?: boolean;
 }
 
 /** Languages the team guides in. A preference, confirmed after booking. */
@@ -144,6 +147,7 @@ export function StickyBookingModule({
   onChangeCitySlug,
   pickupLocationsByCity,
   onVariantChange,
+  vip: vipOnly = false,
 }: StickyBookingModuleProps) {
   const router = useRouter();
   const { locale, messages } = useLocale();
@@ -242,7 +246,7 @@ export function StickyBookingModule({
     if (urlHotelName) setHotelName(urlHotelName);
     setPickup(pickupFromQuery(search, activeOption.citySlug));
     const tier = params.get("tier");
-    if (tier === "vip" || tier === "standard") {
+    if (!vipOnly && (tier === "vip" || tier === "standard")) {
       const type = tier === "vip" ? "private" : "group";
       const variant = activeOption.variants.find((option) => option.tourType === type);
       setSelectedVariantId(variant?.id ?? "");
@@ -264,7 +268,7 @@ export function StickyBookingModule({
     adults: adults !== defaultAdults ? String(adults) : null,
     children: children > 0 ? String(children) : null,
     tier:
-      selectedVariantType !== defaultTier
+      !vipOnly && selectedVariantType !== defaultTier
         ? selectedVariantType === "private"
           ? "vip"
           : "standard"
@@ -628,6 +632,7 @@ export function StickyBookingModule({
       guidingLanguage: guidingLanguage || undefined,
       specialRequests: specialRequests.trim(),
       locale,
+      vipOnly: vipOnly || undefined,
       experienceTierLabel: getExperienceTierLabel(activeVariant.tourType, locale),
       updatedAt: new Date().toISOString(),
     };
@@ -985,7 +990,9 @@ export function StickyBookingModule({
 
       {/* Standard or VIP */}
       <fieldset>
-        <legend className={labelClass}>{copy.option}</legend>
+        <legend className={labelClass}>
+          {vipOnly ? tx(locale, "Your VIP package", "Twój pakiet VIP") : copy.option}
+        </legend>
         <div className="mt-2 grid gap-2">
           {tiers.map((tier) => {
             const vip = tier.tourType === "private";
@@ -1024,6 +1031,14 @@ export function StickyBookingModule({
                     </span>
                   )}
                 </span>
+                <InclusionList
+                  slug={tour.slug}
+                  tier={vip ? "vip" : "standard"}
+                  locale={locale}
+                  size="sm"
+                  dark={vip && tier.selected}
+                  className="col-span-2 mt-1"
+                />
                 {tier.selected && (
                   <span className="col-span-2 text-[15px] leading-snug opacity-90">
                     {vip ? vipTierDesc : standardTierDesc}

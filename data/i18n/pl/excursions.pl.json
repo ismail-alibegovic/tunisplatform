@@ -14,12 +14,10 @@
     ],
     "included": [
       "Transport w obie strony klimatyzowanym pojazdem z hotelu",
-      "Licencjonowany przewodnik wielojęzyczny (wycieczka standardowa)",
-      "Tradycyjny tunezyjski obiad w Kairuanie (wycieczka standardowa)",
-      "Bilety wstępu do Wielkiego Meczetu w Kairuanie i amfiteatru w El Dżem (wycieczka standardowa)"
+      "Licencjonowany przewodnik wielojęzyczny"
     ],
     "excluded": [
-      "Napoje do obiadu oraz podczas przerw kawowych",
+      "Napoje i przerwy kawowe",
       "Opcjonalny audioprzewodnik w muzeum",
       "Napiwki dla kierowcy i przewodnika"
     ],
@@ -80,7 +78,7 @@
     "faqs": [
       {
         "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Dżem i Wielkiego Meczetu?",
-        "answer": "Tak. W wycieczce standardowej oba bilety wstępu są wliczone w cenę. W opcji VIP organizator potwierdza dokładny zakres świadczeń przy rezerwacji."
+        "answer": "Tak, program obejmuje oba miejsca. W opcji VIP bilety wstępu są w cenie. W wycieczce standardowej płacisz za nie na miejscu."
       },
       {
         "question": "Ile trwa przejazd z Monastyru do Kairuanu?",
@@ -96,7 +94,7 @@
         "variants": {
           "monastir-group": {
             "title": "Wycieczka standardowa: autokar i certyfikowany przewodnik",
-            "description": "Wspólna klimatyzowana wycieczka z licencjonowanym przewodnikiem, obiadem w Kairuanie oraz biletami wstępu do zabytków.",
+            "description": "Wspólna klimatyzowana wycieczka z licencjonowanym przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -104,9 +102,7 @@
               "niemiecki",
               "polski"
             ],
-            "priceRule": {
-              "priceNote": "Cena obejmuje bilety wstępu w El Dżem i Kairuanie oraz tradycyjny obiad."
-            }
+            "priceRule": {}
           },
           "monastir-private": {
             "title": "Wycieczka VIP",
@@ -273,8 +269,7 @@
     ],
     "included": [
       "Lokalny transfer w obie strony ze Skanes lub sąsiednich miast Sahelu",
-      "Licencjonowany lokalny przewodnik (angielski/francuski)",
-      "Bilet wstępu do ribatu w Monastyrze oraz Muzeum Sztuki Islamskiej"
+      "Licencjonowany lokalny przewodnik (angielski/francuski)"
     ],
     "excluded": [
       "Napoje i przekąski w kawiarni przy Cap Marina",
@@ -488,17 +483,15 @@
     ],
     "included": [
       "Klimatyzowany transport z odbiorem i odwiezieniem do hotelu",
-      "Lokalny kierowca-przewodnik (opcja VIP) lub opieka przewodnika (wycieczka standardowa)",
-      "Bilet wstępu do ribatu w Monastyrze (wycieczka standardowa)"
+      "Lokalny kierowca-przewodnik lub opieka przewodnika"
     ],
     "excluded": [
-      "Obiad w porcie Port El Kantaoui",
       "Opcjonalny bilet do Muzeum Archeologicznego w Sousse (~12 TND)",
       "Napoje i napiwki"
     ],
     "goodToKnow": [
       "Muzeum Archeologiczne w Sousse jest nieczynne w poniedziałki; w poniedziałki więcej czasu przeznaczamy na rzemieślnicze kwartały medyny.",
-      "Zarówno wycieczka standardowa, jak i VIP mają cenę za osobę.",
+      "Ceny są podane za osobę.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -552,7 +545,7 @@
     "faqs": [
       {
         "question": "Czy cena VIP dotyczy jednej osoby?",
-        "answer": "Tak. Cena standardowa i cena VIP są podane za osobę, a suma zmienia się wraz z liczbą uczestników."
+        "answer": "Tak. Cena jest podana za osobę, a suma zmienia się wraz z liczbą uczestników."
       }
     ],
     "departureOptions": {
@@ -738,8 +731,7 @@
     ],
     "included": [
       "Klimatyzowany transport w obie strony z wybranego miasta wyjazdu",
-      "Licencjonowany przewodnik wielojęzyczny",
-      "Bilet do Parku Archeologicznego w Kartaginie oraz tunezyjski obiad (wycieczka standardowa)"
+      "Licencjonowany przewodnik wielojęzyczny"
     ],
     "excluded": [
       "Bilet do Muzeum Narodowego Bardo (płatny na miejscu, jeśli je zwiedzasz)",
@@ -815,7 +807,7 @@
         "variants": {
           "mon-tun-grp": {
             "title": "Wycieczka standardowa: autokar i licencjonowany przewodnik",
-            "description": "Całodniowa podróż autostradą z Monastyru z obiadem i biletami do Kartaginy.",
+            "description": "Całodniowa podróż autostradą z Monastyru.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -848,7 +840,7 @@
         "variants": {
           "tun-tun-grp": {
             "title": "Wycieczka standardowa: odkrywanie stolicy w małej grupie",
-            "description": "Lokalny wyjazd z Tunisu, dzielnicy Lac oraz portu La Goulette z obiadem.",
+            "description": "Lokalny wyjazd z Tunisu, dzielnicy Lac oraz portu La Goulette.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1012,7 +1004,7 @@
     "subtitle": "Bezpośredni poranny wyjazd do największego rzymskiego koloseum Afryki Północnej i muzeum willowych mozaik dawnego Thysdrus.",
     "destinationRegion": "El Dżem (gubernatorstwo Mahdia)",
     "durationLabel": "Pół dnia · 5 godz.",
-    "summary": "Wróć na późny obiad do hotelu, odkrywając wcześniej wszystkie trzy kondygnacje koloseum w El Dżem oraz sąsiednie Muzeum Mozaik Rzymskich.",
+    "summary": "Zobacz wszystkie trzy kondygnacje koloseum w El Dżem oraz sąsiednie Muzeum Mozaik Rzymskich i wróć do hotelu wczesnym popołudniem.",
     "editorialDescription": "Wzniesiony w okresie rozkwitu handlu oliwą w III-wiecznym rzymskim Thysdrus amfiteatr w El Dżem dorównuje rozmachem rzymskiemu Koloseum, a jednocześnie pozwala swobodnie przechadzać się sklepionymi korytarzami i podziemnymi galeriami gladiatorów.\n\nTa skoncentrowana półdniowa wycieczka eliminuje długie wieloprzystankowe przejazdy autokarowe, dzięki czemu zyskują Państwo spokojny czas zarówno na samej arenie, jak i w Muzeum Archeologicznym w El Dżem, gdzie zrekonstruowane perystylowe wille prezentują misternie zdobione mozaiki dionizyjskie i myśliwskie.",
     "highlights": [
       "Spacer po górnych arkadach dla widzów oraz podziemnych tunelach gladiatorów w El Dżem",
@@ -1021,12 +1013,10 @@
     ],
     "included": [
       "Klimatyzowany transport w obie strony z hotelu",
-      "Opieka kierowcy-przewodnika lub licencjonowanego pilota",
-      "Wspólny bilet do amfiteatru i Muzeum Archeologicznego w El Dżem (wycieczka standardowa)"
+      "Opieka kierowcy-przewodnika lub licencjonowanego pilota"
     ],
     "excluded": [
-      "Posiłki oraz napoje w kawiarniach",
-      "Bilety wstępu w opcji VIP, o ile organizator nie potwierdzi inaczej",
+      "Napoje w kawiarniach",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -1091,7 +1081,7 @@
         "variants": {
           "mon-ej-grp": {
             "title": "Wycieczka standardowa: poranny wyjazd w małej grupie",
-            "description": "Klimatyzowany minibus z biletami wstępu do amfiteatru oraz Muzeum Mozaik.",
+            "description": "Klimatyzowany minibus do amfiteatru oraz Muzeum Mozaik.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1264,11 +1254,9 @@
     ],
     "included": [
       "Klimatyzowany transport z odbiorem i powrotem do hotelu",
-      "Licencjonowany przewodnik (grupa) lub kierowca-przewodnik (opcja VIP)",
-      "Tradycyjny tunezyjski obiad wiejski (wycieczka standardowa)"
+      "Licencjonowany przewodnik (grupa) lub kierowca-przewodnik (opcja VIP)"
     ],
     "excluded": [
-      "Bilety do parków archeologicznych w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Napoje oraz opcjonalne rozszerzenie o Bulla Regia"
     ],
     "goodToKnow": [
@@ -1373,10 +1361,9 @@
     "included": [
       "Transfer w obie strony z hotelu",
       "Licencjonowany lokalny przewodnik (angielski/francuski)",
-      "Wstęp do twierdzy Borj El Kebir i przerwa na herbatę miętową"
+      "Przerwa na herbatę miętową"
     ],
     "excluded": [
-      "Obiad z owoców morza w porcie (płatny na miejscu)",
       "Zakupy lokalnych tekstyliów rzemieślniczych i napiwki"
     ],
     "goodToKnow": [
@@ -1421,7 +1408,7 @@
         "locationName": "Port w Mahdii",
         "illustrativeTime": "~11:45",
         "summary": "Spacer po nabrzeżu rybackim wśród drewnianych łodzi lamparo i przerwa na herbatę miętową.",
-        "expandableNotes": "Na życzenie możliwość zorganizowania obiadu ze świeżej ryby z grilla przy samym porcie."
+        "expandableNotes": "Restauracje przy porcie serwują świeże ryby z grilla."
       },
       "cp-mfm-5": {
         "title": "Powrót do hotelu",
@@ -1588,11 +1575,9 @@
     "included": [
       "Klimatyzowany pojazd w obie strony z wybranego miasta wyjazdu",
       "Kierowca-przewodnik lub opieka pilota (angielski/francuski)",
-      "Wizyta w pracowni ceramiki w Nabulu oraz wstęp do Kerkouane (wycieczka standardowa)"
+      "Wizyta w pracowni ceramiki w Nabulu"
     ],
     "excluded": [
-      "Obiad z owoców morza w okolicach portu w Kelibii",
-      "Bilety wstępu w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Opcjonalna degustacja w winnicy na Cap Bon"
     ],
     "goodToKnow": [
@@ -1806,7 +1791,7 @@
       "Klimatyzowany transport w obie strony + przejazd 4x4 do górskich oaz",
       "Licencjonowany wielojęzyczny przewodnik po Saharze",
       "1 nocleg w namiotowym obozie saharyjskim lub hotelu 4* w oazie",
-      "Dzień 1: obiad i kolacja, Dzień 2: śniadanie i obiad"
+      "Dzień 1: kolacja, Dzień 2: śniadanie"
     ],
     "excluded": [
       "Napoje i woda butelkowana do posiłków",
@@ -1843,7 +1828,7 @@
         "locationName": "Matmata",
         "illustrativeTime": "~11:30",
         "summary": "Zejście do wykutych w skale berberyjskich dziedzińców oraz wizyta w hotelu Sidi Driss.",
-        "expandableNotes": "Poczęstunek herbatą miętową, oliwą z oliwek i miodem u lokalnych gospodarzy przed berberyjskim obiadem."
+        "expandableNotes": "Poczęstunek herbatą miętową, oliwą z oliwek i miodem u lokalnych gospodarzy przed przerwą na obiad."
       },
       "cp-2se-3": {
         "title": "Obóz pustynny w Douz / Sabrii",
@@ -2252,7 +2237,6 @@
     "included": [
       "Klimatyzowany transport lądowy oraz transfer 4x4 do obozu pustynnego",
       "1 nocleg w berberyjskim obozie pustynnym z kolacją i śniadaniem",
-      "Dzień 1: obiad w Matmacie, Dzień 2: obiad w regionie Tataouine",
       "Licencjonowany wielojęzyczny przewodnik pustynny"
     ],
     "excluded": [
@@ -2285,10 +2269,10 @@
         "expandableNotes": "Sprawny przejazd równiną nadmorską pozwala dotrzeć na wzgórza Matmaty w okolicach południa."
       },
       "cp-kgm-2": {
-        "title": "Jaskinie Matmaty i obiad",
+        "title": "Jaskinie Matmaty i przerwa na obiad",
         "locationName": "Matmata",
         "illustrativeTime": "~12:00",
-        "summary": "Wizyta w tradycyjnym domu troglodytów i podziemny obiad berberyjski.",
+        "summary": "Wizyta w tradycyjnym domu troglodytów, a potem przerwa na obiad w wiosce.",
         "expandableNotes": "Obejmuje czas spędzony na sklepionym dziedzińcu hotelu Sidi Driss."
       },
       "cp-kgm-3": {
@@ -2310,7 +2294,7 @@
         "locationName": "Tataouine / Chenini",
         "illustrativeTime": "~11:30",
         "summary": "Zwiedzanie piętrowych glinianych spichlerzy w okolicach Tataouine oraz położonej na grani berberyjskiej wsi Chenini.",
-        "expandableNotes": "Obiad serwowany w rejonie Tataouine przed popołudniowym powrotem autostradą."
+        "expandableNotes": "Przerwa na obiad w rejonie Tataouine przed popołudniowym powrotem autostradą."
       },
       "cp-kgm-6": {
         "title": "Powrót do hotelu na wybrzeżu",
@@ -2513,7 +2497,7 @@
       "Licencjonowany przewodnik wielojęzyczny"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Opcjonalna przejażdżka bryczką konną (calèche) po oazie w Tozeur",
       "Napiwki w odwiedzanych miejscach i wydatki własne"
     ],
@@ -2818,7 +2802,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i standardu obozu."
+              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i klasy obozu."
             }
           }
         }
@@ -2840,7 +2824,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i standardu obozu."
+              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i klasy obozu."
             }
           }
         }
@@ -2862,7 +2846,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i standardu obozu."
+              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i klasy obozu."
             }
           }
         }
@@ -2884,7 +2868,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i standardu obozu."
+              "priceNote": "Indywidualna wycena potwierdzana w ciągu 24 godzin w zależności od wielkości grupy i klasy obozu."
             }
           }
         }
@@ -4111,10 +4095,9 @@
     "included": [
       "Klimatyzowany transport w obie strony z wybranego miasta wyjazdu",
       "Licencjonowany przewodnik górski i kulturowy",
-      "Przerwa na górską herbatę/kawę oraz wstęp na teren osady"
+      "Przerwa na górską herbatę/kawę"
     ],
     "excluded": [
-      "Pełny ekologiczny obiad wiejski (płatny na miejscu)",
       "Napiwki i własne przekąski"
     ],
     "goodToKnow": [
@@ -4362,7 +4345,6 @@
       "Degustacja chleba tabouna, oliwy z oliwek i herbaty miętowej"
     ],
     "excluded": [
-      "Pełny obiad (obiad z owoców morza w Hergli płatny na miejscu)",
       "Dopłata do quada pojedynczego, chusta na kurz oraz napiwki"
     ],
     "goodToKnow": [
@@ -4510,13 +4492,12 @@
     ],
     "included": [
       "Klimatyzowany transport w obie strony z hotelu",
-      "Bilet wstępu do Parku Friguia oraz na pokazy (wycieczka standardowa)",
+      "Bilet wstępu do Parku Friguia oraz na pokazy",
       "Opieka pilota i schłodzona woda butelkowana"
     ],
     "excluded": [
       "Opcjonalne żetony na karmienie żyraf / lemurów",
-      "Posiłek i pokaz w stylu Zulusów (płatne na miejscu)",
-      "Bilet wstępu do parku w opcji VIP, o ile organizator nie potwierdzi inaczej"
+      "Posiłek i pokaz w stylu Zulusów (płatne na miejscu)"
     ],
     "goodToKnow": [
       "W pełni dostępne drewniane pomosty są przystosowane do wózków dziecięcych i inwalidzkich.",
@@ -4810,7 +4791,7 @@
     },
     "faqs": [
       {
-        "question": "Czym ten rejs różni się od standardowego rejsu statkiem pirackim po Sahelu?",
+        "question": "Czym ten rejs różni się od zwykłego rejsu statkiem pirackim po Sahelu?",
         "answer": "Poranna edycja rodzinna kotwiczy wyłącznie w spokojniejszych i płytszych zatoczkach, zapewnia dziecięcy sprzęt do snorkelingu oraz serwuje łagodne menu dla najmłodszych."
       }
     ],
@@ -4912,7 +4893,7 @@
       "Proponowany postój przy Świątyni Wody i na starówce w Zaghouan (potwierdzany przy zapytaniu)"
     ],
     "excluded": [
-      "Ostateczna cena, menu obiadowe na farmie, opcjonalne warsztaty kulinarne oraz napoje (potwierdzane na zapytanie)",
+      "Ostateczna cena, opcjonalne warsztaty kulinarne oraz napoje (potwierdzane na zapytanie)",
       "Wydatki własne i napiwki"
     ],
     "goodToKnow": [
@@ -5306,7 +5287,7 @@
       "Proponowana trasa nadmorskiego dziedzictwa i punktów widokowych nad laguną (dokładne przystanki potwierdzane przez organizatora)"
     ],
     "excluded": [
-      "Bilety wstępu do zabytków, zakupy rękodzieła, poczęstunek i finalna cena (potwierdzane na zapytanie)",
+      "Zakupy rękodzieła, poczęstunek i finalna cena (potwierdzane na zapytanie)",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -5507,8 +5488,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -5709,8 +5689,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -5761,7 +5740,7 @@
       "cp-kmo-5": {
         "title": "Przerwa na obiad",
         "locationName": "Medyna w Kairuanie",
-        "summary": "Czas na posiłek przed dalszą drogą. Obiad nie jest wliczony, chyba że organizator to potwierdzi.",
+        "summary": "Czas na posiłek przed dalszą drogą.",
         "illustrativeTime": "~12:00"
       },
       "cp-kmo-6": {
@@ -6004,8 +5983,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -6286,8 +6264,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -6325,7 +6302,7 @@
       "cp-ejk-3": {
         "title": "Przerwa na obiad",
         "locationName": "Amfiteatr w El Dżem",
-        "summary": "Czas na posiłek przed dalszą drogą. Obiad nie jest wliczony, chyba że organizator to potwierdzi.",
+        "summary": "Czas na posiłek przed dalszą drogą.",
         "illustrativeTime": "~10:35"
       },
       "cp-ejk-4": {
@@ -6604,8 +6581,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -6865,8 +6841,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -7133,8 +7108,7 @@
       "Czas na zwiedzanie w każdym miejscu na trasie"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
-      "Posiłki i napoje",
+      "Napoje",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -7395,14 +7369,14 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
       "Opcjonalna przejażdżka na wielbłądzie",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Od listopada do marca zabierz ciepłą odzież, bo noce na pustyni są zimne.",
       "Odcinki 4x4 są wyboiste i nie są zalecane w ciąży ani przy problemach z kręgosłupem.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
@@ -7435,8 +7409,7 @@
       "gs3-matmata": {
         "title": "Podziemne domy w Matmacie",
         "locationName": "Matmata",
-        "summary": "Domy wykute w zboczu wzgórza i przerwa na obiad.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Domy wykute w zboczu wzgórza i przerwa na obiad."
       },
       "gs3-douz": {
         "title": "Wydmy i obóz niedaleko Douz",
@@ -7459,8 +7432,7 @@
       "gs3-tamerza": {
         "title": "Kanion Tamerzy",
         "locationName": "Tamerza",
-        "summary": "Widoki na kanion i przerwa obiadowa.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Widoki na kanion i przerwa obiadowa."
       },
       "gs3-mides": {
         "title": "Wąwóz Mides",
@@ -7727,13 +7699,13 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "W wioskach są strome, nierówne ścieżki.",
       "Zabierz strój kąpielowy do źródła i ciepłą odzież na zimowe noce.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
@@ -7760,14 +7732,12 @@
       "bk4-eljem": {
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
-        "summary": "Wielka rzymska arena, zanim zrobi się tłoczno.",
-        "expandableNotes": "Wstęp potwierdzamy przy rezerwacji."
+        "summary": "Wielka rzymska arena, zanim zrobi się tłoczno."
       },
       "bk4-toujane": {
         "title": "Toujane",
         "locationName": "Toujane",
-        "summary": "Kamienna wioska przy górskiej drodze i przerwa obiadowa.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Kamienna wioska przy górskiej drodze i przerwa obiadowa."
       },
       "bk4-tat": {
         "title": "Noc w Tataouine",
@@ -7808,8 +7778,7 @@
       "bk4-matmata": {
         "title": "Matmata",
         "locationName": "Matmata",
-        "summary": "Podziemne domy i przerwa obiadowa.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Podziemne domy i przerwa obiadowa."
       },
       "bk4-chott": {
         "title": "Chott El Jerid",
@@ -8076,13 +8045,13 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Na rzymskich stanowiskach jest mało cienia, więc zabierz nakrycie głowy i wodę.",
       "Górskie drogi wokół Aïn Draham są kręte.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
@@ -8115,8 +8084,7 @@
       "nr4-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "summary": "Niebieskie drzwi, białe uliczki i obiad z widokiem.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Niebieskie drzwi, białe uliczki i obiad z widokiem."
       },
       "nr4-tunis": {
         "title": "Medyna w Tunisie i nocleg",
@@ -8151,8 +8119,7 @@
       "nr4-kef": {
         "title": "El Kef",
         "locationName": "El Kef",
-        "summary": "Kasba i stare miasto oraz przerwa obiadowa.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Kasba i stare miasto oraz przerwa obiadowa."
       },
       "nr4-makthar": {
         "title": "Makthar",
@@ -8385,13 +8352,13 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Niektóre dni mają długie przejazdy z regularnymi postojami.",
       "Plany filmowe stoją na otwartym terenie i zmieniają się pod wpływem wiatru i piasku.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
@@ -8449,7 +8416,7 @@
         "title": "Sidi Driss w Matmacie",
         "locationName": "Matmata",
         "summary": "Podziemny hotel, który zagrał dom Larsów.",
-        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
+        "expandableNotes": "Przewodnik powie, gdzie wypada każda przerwa na obiad."
       },
       "gt5-khad": {
         "title": "Ksar Hadada",
@@ -8490,8 +8457,7 @@
       "gt5-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "summary": "Obiad i spacer po biało-niebieskiej wiosce.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Obiad i spacer po biało-niebieskiej wiosce."
       },
       "gt5-tun": {
         "title": "Medyna w Tunisie",
@@ -8740,13 +8706,13 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Obiady i napoje",
+      "Napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Spakuj się i na wybrzeże, i na pustynię. Zimą noce na południu są zimne.",
       "Na odcinki 4x4 wygodniej zabrać małą torbę.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
@@ -8779,8 +8745,7 @@
       "ns7-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "summary": "Obiad i widok na zatokę.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Obiad i widok na zatokę."
       },
       "ns7-tun": {
         "title": "Medyna w Tunisie i nocleg",
@@ -8816,7 +8781,7 @@
         "title": "Sbeitla",
         "locationName": "Sbeitla",
         "summary": "Trzy rzymskie świątynie stojące obok siebie.",
-        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
+        "expandableNotes": "Przewodnik powie, gdzie wypada każda przerwa na obiad."
       },
       "ns7-toz1": {
         "title": "Pierwsza noc w Tozeur",
@@ -8833,8 +8798,7 @@
       "ns7-tam": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "summary": "Widoki na kanion i obiad.",
-        "expandableNotes": "Obiad płatny na miejscu."
+        "summary": "Widoki na kanion i obiad."
       },
       "ns7-ong": {
         "title": "Ong Jemel",
@@ -8882,7 +8846,7 @@
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
         "summary": "Ostatni wielki rzymski zabytek tygodnia.",
-        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
+        "expandableNotes": "Przewodnik powie, gdzie wypada każda przerwa na obiad."
       },
       "ns7-ret": {
         "title": "Powrót do hotelu",
@@ -9110,7 +9074,7 @@
     "destinationRegion": "Douz i wydmy na południe od miasta",
     "durationLabel": "3 dni / 2 noce",
     "summary": "Trzy dni z karawaną wielbłądów na południe od Douz. Cztery do pięciu godzin spokojnego marszu lub jazdy dziennie, chleb pieczony w piasku i dwie noce w obozach na wydmach.",
-    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi obiad i znów piasek, aż zmieni się światło. Trasa działa tylko od listopada do kwietnia, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
+    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi odpoczynek w południe i znów piasek, aż zmieni się światło. Trasa działa tylko od listopada do kwietnia, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
     "highlights": [
       "Dwie noce w prostych obozach wśród wydm",
       "Chleb pieczony w gorącym piasku i herbata z ogniska",
@@ -9120,17 +9084,16 @@
     "included": [
       "Transport do Douz i z powrotem",
       "Przewodnicy karawany, wielbłądy i sprzęt obozowy",
-      "Wszystkie posiłki od kolacji pierwszego dnia do obiadu trzeciego dnia",
+      "Kolacje i śniadania na trasie",
       "Przewodnik"
     ],
     "excluded": [
-      "Obiad pierwszego dnia",
       "Wypożyczenie śpiwora, jeśli jest potrzebny",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "W obozach na wydmach nie ma pryszniców ani toalet.",
       "Potrzebna jest kondycja na cztery do pięciu godzin marszu po piasku dziennie.",
       "Sugerowany wiek: od 10 lat.",
@@ -9170,7 +9133,7 @@
       "cb3-dunes": {
         "title": "W głąb wydm",
         "locationName": "Wydmy na południe od Douz",
-        "summary": "Cały dzień pieszo lub na wielbłądzie, z długim obiadem w cieniu.",
+        "summary": "Cały dzień pieszo lub na wielbłądzie, z długim odpoczynkiem w cieniu w południe.",
         "expandableNotes": "Łącznie cztery do pięciu godzin w drodze."
       },
       "cb3-camp2": {
@@ -9182,7 +9145,7 @@
       "cb3-back": {
         "title": "Powrót do Douz",
         "locationName": "Douz",
-        "summary": "Poranny marsz powrotny i obiad przed drogą na północ.",
+        "summary": "Poranny marsz powrotny przez wydmy przed drogą na północ.",
         "expandableNotes": "Przyda się ubranie na zmianę."
       },
       "cb3-ret": {
@@ -9207,7 +9170,7 @@
         "variants": {
           "mon-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9241,7 +9204,7 @@
         "variants": {
           "sou-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9275,7 +9238,7 @@
         "variants": {
           "pek-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9309,7 +9272,7 @@
         "variants": {
           "mah-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9343,7 +9306,7 @@
         "variants": {
           "ham-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9377,7 +9340,7 @@
         "variants": {
           "tun-cb3-grp": {
             "title": "Wycieczka standardowa z obozami na wydmach",
-            "description": "Mała wspólna grupa z przewodnikami karawany, posiłkami i namiotami.",
+            "description": "Mała wspólna grupa z przewodnikami karawany i namiotami.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9423,8 +9386,7 @@
       "Przewodnik"
     ],
     "excluded": [
-      "Bilet wstępu do Kartaginy",
-      "Jedzenie i napoje",
+      "Napoje",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
@@ -9495,8 +9457,8 @@
         },
         "variants": {
           "mon-chs-grp": {
-            "title": "Bez obiadu",
-            "description": "Zwiedzanie i transport, bez obiadu.",
+            "title": "Wycieczka standardowa: pół dnia w małej grupie",
+            "description": "Wspólne zwiedzanie i transport z przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9506,33 +9468,7 @@
             ]
           },
           "mon-chs-pvt": {
-            "title": "Bez obiadu",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          },
-          "mon-chs-grp-with-meal": {
-            "title": "Z obiadem",
-            "description": "Zwiedzanie i transport, z obiadem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-chs-pvt-with-meal": {
-            "title": "Z obiadem",
+            "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -9555,8 +9491,8 @@
         },
         "variants": {
           "sou-chs-grp": {
-            "title": "Bez obiadu",
-            "description": "Zwiedzanie i transport, bez obiadu.",
+            "title": "Wycieczka standardowa: pół dnia w małej grupie",
+            "description": "Wspólne zwiedzanie i transport z przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9566,33 +9502,7 @@
             ]
           },
           "sou-chs-pvt": {
-            "title": "Bez obiadu",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          },
-          "sou-chs-grp-with-meal": {
-            "title": "Z obiadem",
-            "description": "Zwiedzanie i transport, z obiadem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-chs-pvt-with-meal": {
-            "title": "Z obiadem",
+            "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -9615,8 +9525,8 @@
         },
         "variants": {
           "pek-chs-grp": {
-            "title": "Bez obiadu",
-            "description": "Zwiedzanie i transport, bez obiadu.",
+            "title": "Wycieczka standardowa: pół dnia w małej grupie",
+            "description": "Wspólne zwiedzanie i transport z przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9626,33 +9536,7 @@
             ]
           },
           "pek-chs-pvt": {
-            "title": "Bez obiadu",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          },
-          "pek-chs-grp-with-meal": {
-            "title": "Z obiadem",
-            "description": "Zwiedzanie i transport, z obiadem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-chs-pvt-with-meal": {
-            "title": "Z obiadem",
+            "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -9675,8 +9559,8 @@
         },
         "variants": {
           "ham-chs-grp": {
-            "title": "Bez obiadu",
-            "description": "Zwiedzanie i transport, bez obiadu.",
+            "title": "Wycieczka standardowa: pół dnia w małej grupie",
+            "description": "Wspólne zwiedzanie i transport z przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9686,33 +9570,7 @@
             ]
           },
           "ham-chs-pvt": {
-            "title": "Bez obiadu",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          },
-          "ham-chs-grp-with-meal": {
-            "title": "Z obiadem",
-            "description": "Zwiedzanie i transport, z obiadem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "ham-chs-pvt-with-meal": {
-            "title": "Z obiadem",
+            "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -9735,8 +9593,8 @@
         },
         "variants": {
           "tun-chs-grp": {
-            "title": "Bez obiadu",
-            "description": "Zwiedzanie i transport, bez obiadu.",
+            "title": "Wycieczka standardowa: pół dnia w małej grupie",
+            "description": "Wspólne zwiedzanie i transport z przewodnikiem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -9746,33 +9604,7 @@
             ]
           },
           "tun-chs-pvt": {
-            "title": "Bez obiadu",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          },
-          "tun-chs-grp-with-meal": {
-            "title": "Z obiadem",
-            "description": "Zwiedzanie i transport, z obiadem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "tun-chs-pvt-with-meal": {
-            "title": "Z obiadem",
+            "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -9807,8 +9639,7 @@
       "Przewodnik"
     ],
     "excluded": [
-      "Bilety wstępu",
-      "Obiad i napoje",
+      "Napoje",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
@@ -10964,15 +10795,14 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Posiłki niewymienione w ofercie organizatora",
-      "Bilety wstępu, chyba że oferta je obejmuje",
+      "Inne posiłki niewymienione w ofercie organizatora",
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Kilka nocy spędza się w prostych miejscach: w hotelu w jaskini i w obozach na pustyni.",
       "Drogi na południu są długie, ale utwardzone; najdłuższy jest dzień powrotu z Tozeur.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
@@ -11000,7 +10830,7 @@
         "title": "Amfiteatr w El Dżem",
         "locationName": "El Dżem",
         "summary": "Rzymska arena w drodze na południe.",
-        "expandableNotes": "Obiad po drodze, płatny na miejscu."
+        "expandableNotes": "Obiad po drodze."
       },
       "so8-mat": {
         "title": "Noc w Matmacie",
@@ -11355,15 +11185,14 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Posiłki niewymienione w ofercie organizatora",
-      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Inne posiłki niewymienione w ofercie organizatora",
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Większość dni to dwie–trzy godziny w drodze.",
       "Stanowiska archeologiczne mają mało cienia; wiosną i jesienią zabierz kapelusz.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
@@ -11752,15 +11581,14 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Posiłki niewymienione w ofercie organizatora",
-      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Inne posiłki niewymienione w ofercie organizatora",
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Spakuj się i na wybrzeże, i na pustynię; zimą noce na południu są zimne.",
       "Dwie noce spędza się w obozach na pustyni z prostymi warunkami.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
@@ -12181,15 +12009,14 @@
       "Licencjonowany przewodnik"
     ],
     "excluded": [
-      "Posiłki niewymienione w ofercie organizatora",
-      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Inne posiłki niewymienione w ofercie organizatora",
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Północny zachód jest zielony i chłodniejszy; poza latem zabierz lekką kurtkę.",
       "Najdłuższy przejazd to Kairuan–Tozeur, z postojem w Sbeitli.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
@@ -12619,12 +12446,11 @@
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Doświadczenia dodatkowe",
-      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
-      "Bilety wstępu, chyba że oferta je obejmuje"
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Żaden dzień nie ma więcej niż około trzech i pół godziny w drodze; najdłuższy jest dzień 4 wzdłuż wybrzeża Cap Bon.",
       "Ścieżka do Zriby El Oulia jest miejscami stroma i nierówna; przydadzą się wygodne buty.",
       "Goście mieszkający już w Hammamecie mogą zostać w swoim hotelu w noce 1 i 4.",
@@ -12689,7 +12515,7 @@
         "title": "Medyna Tunisu",
         "locationName": "Tunis",
         "summary": "Kryte suki wokół meczetu Az-Zajtuna.",
-        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
+        "expandableNotes": "Przewodnik powie, gdzie wypada każda przerwa na obiad."
       },
       "au5-gh2": {
         "title": "Druga noc w pensjonacie",
@@ -12981,7 +12807,7 @@
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Dni na pustyni są długie: około sześciu godzin w drodze w dniach 2 i 4, z postojami po drodze.",
       "Na dwie noce na południu zatrzymujesz pokój w swoim hotelu; poinformuj hotel albo poproś nas o organizację.",
       "Dwie wycieczki jednodniowe mogą zamienić się dniami, zależnie od wydarzeń w hotelu lub pogody.",
@@ -13346,12 +13172,11 @@
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Doświadczenia dodatkowe",
-      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
-      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje"
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Dzień 6, z Zaghouanu do Tozeuru przez Kairuan, jest najdłuższy: około sześciu godzin w drodze.",
       "Goście mieszkający w Hammamecie lub Susie mogą zostać w swoim hotelu w te noce.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
@@ -13775,12 +13600,11 @@
       "Loty międzynarodowe i ubezpieczenie podróżne",
       "Napoje, napiwki i zakupy osobiste",
       "Doświadczenia dodatkowe",
-      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
-      "Bilety wstępu, chyba że oferta je obejmuje"
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
       "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
-      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
       "Dzień 2 to najdłuższy przejazd, około pięciu godzin z miast Sahelu, krócej z Hammametu lub Tunisu.",
       "Hotele w El Kef i Sbeitli są skromniejsze niż na wybrzeżu; organizator podaje je w ofercie.",
       "Północny zachód jest zielony, zimą bywa zimno i mokro; zabierz ciepłą warstwę.",
@@ -14226,7 +14050,6 @@
       "Wizyta u miejscowego garncarza"
     ],
     "excluded": [
-      "Bilety wstępu, chyba że organizator potwierdzi je w cenie",
       "Jedzenie i napoje",
       "Zakupy u rzemieślników",
       "Park krokodyli (osobna wycieczka)"
@@ -14336,7 +14159,6 @@
       "Wizyta w pracowni garncarskiej"
     ],
     "excluded": [
-      "Opłaty za wstęp, chyba że organizator potwierdzi, że są w cenie",
       "Jedzenie i napoje",
       "Zakupy u rzemieślników i na targach"
     ],
@@ -14438,12 +14260,10 @@
       "Terenówka 4x4 z kierowcą-przewodnikiem"
     ],
     "excluded": [
-      "Opłaty za wstęp, chyba że organizator potwierdzi, że są w cenie",
       "Wydatki osobiste"
     ],
     "goodToKnow": [
       "To cały dzień z wczesnym odbiorem i długimi przejazdami. Godzina odbioru zależy od Twojego hotelu.",
-      "Organizacja lunchu jest potwierdzana przez organizatora po przyjęciu zapytania.",
       "Trasa może się zmienić zależnie od pogody i stanu dróg.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
@@ -14540,8 +14360,7 @@
       "Jedna noc z kolacją i śniadaniem"
     ],
     "excluded": [
-      "Opłaty za wstęp, chyba że organizator potwierdzi, że są w cenie",
-      "Lunche i napoje",
+      "Napoje",
       "Wydatki osobiste"
     ],
     "goodToKnow": [
@@ -14648,8 +14467,7 @@
       "Jedna noc w hotelu w Tozeur ze śniadaniem"
     ],
     "excluded": [
-      "Opłaty za wstęp, chyba że organizator potwierdzi, że są w cenie",
-      "Lunche, kolacja i napoje",
+      "Kolacja i napoje",
       "Wydatki osobiste"
     ],
     "goodToKnow": [
@@ -14764,8 +14582,7 @@
       "Przewodnik i transport przez cały dzień"
     ],
     "excluded": [
-      "Opłaty za wstęp, chyba że organizator potwierdzi, że są w cenie",
-      "Lunch i napoje, chyba że organizator potwierdzi je w cenie",
+      "Napoje",
       "Wydatki osobiste"
     ],
     "goodToKnow": [
@@ -14822,7 +14639,7 @@
       },
       {
         "question": "Czy lunch jest w cenie?",
-        "answer": "Organizator potwierdza organizację lunchu po przyjęciu zapytania."
+        "answer": "W opcji VIP lunch jest w cenie. W wycieczce standardowej jest czas na posiłek, a lunch opłacasz we własnym zakresie."
       }
     ],
     "departureOptions": {
@@ -14879,7 +14696,7 @@
       "Zwiedzanie Matmaty, Tamazret i Toujane"
     ],
     "excluded": [
-      "Lunch i napoje, chyba że potwierdzono je w wybranej opcji",
+      "Napoje",
       "Opcjonalne atrakcje pustynne w Douz",
       "Wydatki osobiste i napiwki"
     ],
@@ -14986,8 +14803,7 @@
       "Zwiedzanie Matmaty i Toujane"
     ],
     "excluded": [
-      "Lunch i napoje, chyba że potwierdzono je w cenie",
-      "Opcjonalne bilety do muzeów",
+      "Napoje",
       "Wydatki osobiste i napiwki"
     ],
     "goodToKnow": [
@@ -15190,7 +15006,6 @@
       "Wizyta w Muzeum Guellala i przystanek na zachód słońca"
     ],
     "excluded": [
-      "Bilet wstępu do muzeum, jeśli nie jest wliczony w opcję",
       "Napoje i wydatki osobiste",
       "Napiwki"
     ],
@@ -15292,8 +15107,7 @@
       "Wielojęzyczny przewodnik i przystanki widokowe"
     ],
     "excluded": [
-      "Lunch i napoje, chyba że potwierdzono je w wybranej opcji",
-      "Opcjonalne bilety wstępu",
+      "Napoje",
       "Wydatki osobiste i napiwki"
     ],
     "goodToKnow": [
@@ -15345,7 +15159,7 @@
       },
       {
         "question": "Czy lunch jest w cenie?",
-        "answer": "Organizator potwierdza szczegóły lunchu po przyjęciu zapytania."
+        "answer": "Nie. Po drodze jest czas na posiłek, a lunch opłacasz we własnym zakresie."
       }
     ],
     "departureOptions": {
@@ -15394,14 +15208,14 @@
       "Jedna noc w pustynnym obozie namiotowym z kolacją i śniadaniem zgodnie z potwierdzeniem"
     ],
     "excluded": [
-      "Napoje i obiady w ciągu dnia, chyba że potwierdzono je w cenie",
+      "Napoje",
       "Opcjonalne aktywności na wydmach w Ksar Ghilane",
       "Wydatki osobiste i napiwki"
     ],
     "goodToKnow": [
       "Spakuj ciepłą warstwę na pustynne wieczory i poranki, szczególnie od listopada do marca.",
       "Zabierz strój kąpielowy i ręcznik do gorącego źródła w Ksar Ghilane.",
-      "Standard namiotu i posiłki organizator potwierdza po przyjęciu zapytania.",
+      "Klasę namiotu organizator potwierdza po przyjęciu zapytania.",
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -15501,7 +15315,7 @@
       "Zwiedzanie Ksar Hadada, Matmaty i przystanek na zachód słońca"
     ],
     "excluded": [
-      "Posiłki i napoje, chyba że potwierdzono je w wybranej opcji",
+      "Kolacja i napoje",
       "Opcjonalne aktywności na wydmach",
       "Wydatki osobiste i napiwki"
     ],
@@ -15701,7 +15515,7 @@
     "included": [
       "Odbiór z hotelu i powrót na Dżerbie",
       "Klimatyzowany transport i przewodnik",
-      "Wstęp do Ksar Hadada oraz tradycyjna kolacja pod gwiazdami"
+      "Tradycyjna kolacja pod gwiazdami"
     ],
     "excluded": [
       "Napoje",
@@ -15793,17 +15607,17 @@
     "destinationRegion": "Guermassa, Tataouine i Chahbania",
     "durationLabel": "Cały dzień · ok. 10 godz.",
     "summary": "Poznaj trzy zupełnie różne oblicza pustyni podczas dziesięciogodzinnej pętli z Dżerby: słone równiny, skalistą pustynię Guermassa i złote wydmy Chahbania, a także Ksar Haddada, Douiret, Chenini i Ksar Ouled Soltane.",
-    "editorialDescription": "Południowa Tunezja to nie tylko piasek. Ta dziesięciogodzinna trasa z Dżerby pokazuje kontrast trzech pustyń: mineralnego solniska, księżycowych skalnych grzbietów wokół Guermassy oraz piaszczystych wydm Chahbanii.\n\nPo drodze zwiedzisz Ksar Haddada, górskie wioski berberyjskie Guermassa, Douiret i Chenini, zjesz tradycyjny lunch regionu Dahar oraz zobaczysz wielopoziomowe sklepione ghorfy Ksar Ouled Soltane przed popołudniowym światłem nad wydmami Chahbanii.",
+    "editorialDescription": "Południowa Tunezja to nie tylko piasek. Ta dziesięciogodzinna trasa z Dżerby pokazuje kontrast trzech pustyń: mineralnego solniska, księżycowych skalnych grzbietów wokół Guermassy oraz piaszczystych wydm Chahbanii.\n\nPo drodze zwiedzisz Ksar Haddada, górskie wioski berberyjskie Guermassa, Douiret i Chenini, zatrzymasz się na lunch w regionie Dahar oraz zobaczysz wielopoziomowe sklepione ghorfy Ksar Ouled Soltane przed popołudniowym światłem nad wydmami Chahbanii.",
     "highlights": [
       "Trzy kontrastujące pustynie: solnisko, skały Guermassy i wydmy Chahbanii",
       "Słynne spichlerze warowne: Ksar Haddada i wielopoziomowy Ksar Ouled Soltane",
       "Górskie wioski berberyjskie Guermassa, Douiret i Chenini",
-      "Tradycyjny lunch w lokalnej restauracji w cenie"
+      "Przerwa na lunch w regionie Dahar"
     ],
     "included": [
       "Odbiór z hotelu i powrót na Dżerbie",
       "Klimatyzowany pojazd z kierowcą i przewodnikiem",
-      "Tradycyjny lunch i zwiedzanie wszystkich przystanków"
+      "Zwiedzanie wszystkich przystanków z przewodnikiem"
     ],
     "excluded": [
       "Napoje i wydatki osobiste",
@@ -15836,9 +15650,9 @@
         "summary": "Ksar Haddada oraz księżycowe skalne grzbiety Guermassy."
       },
       "cp-djb-3d-3": {
-        "title": "Chenini, Douiret i lunch",
+        "title": "Chenini, Douiret i przerwa na lunch",
         "locationName": "Chenini",
-        "summary": "Berberyjskie wioski na grzbietach i tradycyjny lunch regionu Dahar."
+        "summary": "Berberyjskie wioski na grzbietach i czas na lunch."
       },
       "cp-djb-3d-4": {
         "title": "Ksar Ouled Soltane",
@@ -15858,12 +15672,12 @@
     },
     "faqs": [
       {
-        "question": "Czym różni się od standardowej wycieczki do Tataouine i Chenini?",
+        "question": "Czym różni się od zwykłej wycieczki do Tataouine i Chenini?",
         "answer": "Łączy wszystkie trzy krajobrazy pustynne — solnisko, skalną Guermassę i piaski Chahbanii — dodając Guermassę, Douiret i Ksar Ouled Soltane."
       },
       {
         "question": "Czy lunch jest w cenie?",
-        "answer": "Tak, tradycyjny lunch w lokalnej restauracji jest wliczony (napoje osobno)."
+        "answer": "Nie. Jest przerwa na lunch w regionie Dahar, a posiłek opłacasz we własnym zakresie."
       }
     ],
     "departureOptions": {
@@ -15879,7 +15693,7 @@
         "variants": {
           "djb-3deserts-grp": {
             "title": "Dzień trzech pustyń",
-            "description": "Dziesięciogodzinna trasa przez pustynię solną, skalną i piaszczystą z tradycyjnym lunchem.",
+            "description": "Dziesięciogodzinna trasa przez pustynię solną, skalną i piaszczystą.",
             "vehicleLabel": "Klimatyzowany samochód",
             "languages": [
               "angielski",

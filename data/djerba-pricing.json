@@ -1,5 +1,5 @@
 {
-  "rule": "A price the operator gives directly wins. Otherwise: Adaymore price = verified regular (non-promotional) supplier price in EUR minus EUR 10, for the same pricing unit. Temporary promotional discounts are recorded separately and never locked in as permanent prices. Never zero or negative, no second discount. Proposed prices stay pending until the operator approves them.",
+  "rule": "A price the operator gives directly wins. Otherwise: Discover Your Trip price = verified regular (non-promotional) supplier price in EUR minus EUR 10, for the same pricing unit. Temporary promotional discounts are recorded separately and never locked in as permanent prices. Never zero or negative, no second discount. Proposed prices stay pending until the operator approves them.",
   "supplier": {
     "name": "Tours Sans Soucis",
     "profileUrl": "https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/",
@@ -38,7 +38,7 @@
       "status": "proposed",
       "inclusions": "Hotel pickup/return, guide services, Guellala museum entry.",
       "providerEvidence": "GetYourGuide supplier:410907 (4.4 from 11 reviews, 4 h, EUR 35 per person).",
-      "note": "Half-day island tour (Guellala pottery, Djerbahood, fortress, El Ghriba, Houmt Souk). Regular supplier EUR 35; proposed Adaymore EUR 25 per adult."
+      "note": "Half-day island tour (Guellala pottery, Djerbahood, fortress, El Ghriba, Houmt Souk). Regular supplier EUR 35; proposed Discover Your Trip EUR 25 per adult."
     },
     {
       "slug": "djerba-cultural-and-berber-heritage-day",
@@ -161,7 +161,7 @@
       "status": "proposed",
       "inclusions": "Round-trip hotel transfers, walking tour with local assistant, rooftop mint tea, Tunisian street-food tasting (fricasse, melawi, brik).",
       "providerEvidence": "GetYourGuide supplier:410907 (4.9 from 12 reviews, 4 h, EUR 29 per person).",
-      "note": "Evening walking tour in Houmt Souk. Regular supplier EUR 29; proposed Adaymore EUR 19 per adult (EUR 10 less)."
+      "note": "Evening walking tour in Houmt Souk. Regular supplier EUR 29; proposed Discover Your Trip EUR 19 per adult (EUR 10 less)."
     },
     {
       "slug": "djerba-guellala-pottery-museum-sunset",
@@ -176,7 +176,7 @@
       "status": "proposed",
       "inclusions": "Hotel pickup/return, pottery workshop with master artisan, Guellala Museum visit, coastal sunset stop.",
       "providerEvidence": "GetYourGuide supplier:410907 (4.4 from 4 reviews, 4 h, EUR 48 per person).",
-      "note": "Half-day Guellala pottery workshop, museum and sunset. Regular supplier EUR 48; proposed Adaymore EUR 38 per adult (EUR 10 less)."
+      "note": "Half-day Guellala pottery workshop, museum and sunset. Regular supplier EUR 48; proposed Discover Your Trip EUR 38 per adult (EUR 10 less)."
     },
     {
       "slug": "djerba-lac-sale-douiret-berber-day",
@@ -191,7 +191,7 @@
       "status": "proposed",
       "inclusions": "Round-trip transport, multilingual guide, guided tour of Salt Lake and Douiret (food and drinks excluded).",
       "providerEvidence": "GetYourGuide supplier:410907 (New activity, 9 h, EUR 65 per person).",
-      "note": "Full-day nature and heritage outing to the southern salt flats and cliffside Douiret. Regular supplier EUR 65; proposed Adaymore EUR 55 per adult."
+      "note": "Full-day nature and heritage outing to the southern salt flats and cliffside Douiret. Regular supplier EUR 65; proposed Discover Your Trip EUR 55 per adult."
     },
     {
       "slug": "djerba-sahara-camp-overnight-4x4",
@@ -221,7 +221,7 @@
       "status": "proposed",
       "inclusions": "4x4 transport, guide, Ksar Haddada, Guermassa, Ksar Ghilane oasis and hot spring, desert sunset, dinner.",
       "providerEvidence": "GetYourGuide supplier:410907 (Top rated, 4.6 from 164 reviews, 10 h, regular EUR 79 per person).",
-      "note": "Ten-hour 4x4 sunset desert route with dinner included. Regular supplier EUR 79; proposed Adaymore EUR 69 per adult (EUR 10 less)."
+      "note": "Ten-hour 4x4 sunset desert route with dinner included. Regular supplier EUR 79; proposed Discover Your Trip EUR 69 per adult (EUR 10 less)."
     },
     {
       "slug": "djerba-tataouine-chenini-half-day",
@@ -251,7 +251,7 @@
       "status": "proposed",
       "inclusions": "Hotel pickup/return, air-conditioned vehicle, guide, Ksar Hadada entry, Chenini visit, dune sunset, dinner under the stars.",
       "providerEvidence": "GetYourGuide supplier:410907 (5.0 from 1 review, 8 h, regular EUR 55 per person).",
-      "note": "Eight-hour afternoon-to-evening Tataouine & Chenini tour finishing with Sahara sunset and dinner under the stars. Regular supplier EUR 55; proposed Adaymore EUR 45 per adult."
+      "note": "Eight-hour afternoon-to-evening Tataouine & Chenini tour finishing with Sahara sunset and dinner under the stars. Regular supplier EUR 55; proposed Discover Your Trip EUR 45 per adult."
     },
     {
       "slug": "djerba-three-deserts-tataouine-day",

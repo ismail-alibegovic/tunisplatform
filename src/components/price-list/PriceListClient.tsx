@@ -1,5 +1,6 @@
 "use client";
 
+import { brandConfig } from "@/config/brand";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
 import { getListedHotel, hasHotelList, pickupTimesForHotel, plannedPickupText } from "@/lib/hotelPickup";
@@ -57,7 +58,7 @@ interface Props {
 
 type TierFilter = "all" | PriceTier;
 const MAX_RANGE_DAYS = 31;
-const URL_EVENT = "adaymore:price-list-url";
+const URL_EVENT = "dyt:price-list-url";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -434,7 +435,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     <div className="page-shell pb-16 sm:pb-24">
       {/* Printed heading: what this sheet covers and where it came from. */}
       <div className="hidden print:block">
-        <p className="text-sm font-bold uppercase tracking-[0.12em]">adaymore</p>
+        <p className="text-sm font-bold uppercase tracking-[0.12em]">{brandConfig.name}</p>
         <p className="mt-1 text-xl font-semibold">
           {tx(locale, "Price list · {0}", "Cennik · {0}", regionName)} {rangeLabel && `· ${rangeLabel}`}
         </p>

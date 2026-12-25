@@ -2,9 +2,9 @@ import type { Messages } from "./messages.en";
 
 export const plMessages: Messages = {
   meta: {
-    siteTitle: "adaymore",
-    defaultTitle: "adaymore — Wykorzystaj każdy dzień w pełni.",
-    titleTemplate: "%s | adaymore",
+    siteTitle: "Discover Your Trip",
+    defaultTitle: "Discover Your Trip — Wykorzystaj każdy dzień w pełni.",
+    titleTemplate: "%s | Discover Your Trip",
     defaultDescription:
       "Wycieczki standardowe w małych grupach i wycieczki VIP po Tunezji z wyjazdami z Monastyru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
     ogLocale: "pl_PL",
@@ -13,7 +13,7 @@ export const plMessages: Messages = {
   brand: {
     tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
+      "Discover Your Trip to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa, ceny i taryfy dla dzieci wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
@@ -115,7 +115,7 @@ export const plMessages: Messages = {
   },
   home: {
     hero: {
-      eyebrow: "adaymore Tunezja · Wyselekcjonowane wycieczki",
+      eyebrow: "Discover Your Trip Tunezja · Wyselekcjonowane wycieczki",
       headline: "Wykorzystaj każdy dzień w pełni.",
       subheadline:
         "Odkrywaj niezwykłe miejsca, poznawaj lokalną kulturę i twórz niezapomniane wspomnienia, zachowując mnóstwo czasu na wypoczynek.",
@@ -153,7 +153,7 @@ export const plMessages: Messages = {
     manifesto: {
       eyebrow: "Manifest hotelowych wakacji",
       title: "Niespieszne dni między wybrzeżem a historią.",
-      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz poranny rejs, półdniowe El Dżem, czy dwudniową Saharę.",
+      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program Discover Your Trip układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz poranny rejs, półdniowe El Dżem, czy dwudniową Saharę.",
       highlight: "Odbiór spod recepcji hotelu · Powrót z zapasem czasu na relaks",
     },
     featured: {
@@ -852,7 +852,7 @@ export const plMessages: Messages = {
         vip: "Dedykowany kierowca-przewodnik lub opcjonalnie przewodnik historyczny na życzenie",
       },
     ],
-    fleetTitle: "Na czym polega Wycieczka VIP w adaymore",
+    fleetTitle: "Na czym polega Wycieczka VIP w Discover Your Trip",
     fleetSubtitle:
       "Opieramy się na realnej lokalnej logistyce w Tunezji — bez nierealnych obietnic, za to z pełną swobodą trasy.",
     fleetPoints: [
@@ -995,10 +995,10 @@ export const plMessages: Messages = {
     directChannelsTitle: "Bezpośrednie kanały kontaktu",
   },
   about: {
-    eyebrow: "O platformie adaymore",
+    eyebrow: "O platformie Discover Your Trip",
     title: "Zakorzenieni w tunezyjskim Sahelu. Stworzeni dla przejrzystego wyboru.",
     subtitle:
-      "adaymore łączy krótkie wycieczki, dni z kulturą, wypady nad morze, atrakcje rodzinne i dwudniowe wyprawy na Saharę z Monastyru i pięciu innych miast wyjazdu.",
+      "Discover Your Trip łączy krótkie wycieczki, dni z kulturą, wypady nad morze, atrakcje rodzinne i dwudniowe wyprawy na Saharę z Monastyru i pięciu innych miast wyjazdu.",
     principlesTitle: "Jak zorganizowany jest nasz katalog",
     storyEyebrow: "Dlaczego zaczynamy od Monastyru",
     storyTitle: "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
@@ -1021,7 +1021,7 @@ export const plMessages: Messages = {
     eyebrow: "Zasady i informacja o trybie podglądu",
     title: "Regulamin i zasady anulacji",
     subtitle:
-      "Orientacyjne wytyczne rezerwacyjne, terminy anulacji oraz informacje o trybie podglądu platformy adaymore.",
+      "Orientacyjne wytyczne rezerwacyjne, terminy anulacji oraz informacje o trybie podglądu platformy Discover Your Trip.",
     demoNoticeTitle: "Informacja o platformie podglądowej",
     tiersTitle: "1. Orientacyjne terminy anulacji",
     colType: "Rodzaj wycieczki",

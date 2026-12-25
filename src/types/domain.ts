@@ -222,7 +222,7 @@ export const TourPriceRuleSchema = z.object({
 });
 export type TourPriceRule = z.infer<typeof TourPriceRuleSchema>;
 
-export const VariantOptionSchema = z.enum(["hotel", "camp", "without-meal", "with-meal"]);
+export const VariantOptionSchema = z.enum(["hotel", "camp"]);
 export type VariantOption = z.infer<typeof VariantOptionSchema>;
 
 export const TourVariantSchema = z.object({
@@ -706,6 +706,12 @@ export const BookingPricingSummarySchema = z.object({
 });
 export type BookingPricingSummary = z.infer<typeof BookingPricingSummarySchema>;
 
+const InclusionStatusSchema = z.enum(["included", "not-included", "not-needed"]);
+export const InclusionsSchema = z.object({
+  lunch: InclusionStatusSchema,
+  tickets: InclusionStatusSchema,
+});
+
 export const BookingSchema = z.object({
   id: z.string().min(1),
   reference: z.string().min(1),
@@ -743,6 +749,10 @@ export const BookingSchema = z.object({
   guidingLanguage: GuideLanguageSchema.optional(),
   locale: ActiveLocaleSchema.optional(),
   experienceTierLabel: z.string().optional(),
+  /** Lunch and entrance tickets as sold, so a later rule change never rewrites a voucher. */
+  inclusions: InclusionsSchema.optional(),
+  /** Booked in the VIP section. */
+  vipOnly: z.boolean().optional(),
   createdAt: z.string().min(1),
   updatedAt: z.string().min(1),
   isDemoSeed: z.boolean().default(false),
@@ -775,6 +785,8 @@ export const CheckoutDraftSchema = z.object({
   specialRequests: z.string().default(""),
   locale: ActiveLocaleSchema.optional(),
   experienceTierLabel: z.string().optional(),
+  /** Started in the VIP section: every later step offers VIP packages only. */
+  vipOnly: z.boolean().optional(),
   updatedAt: z.string().min(1),
 });
 export type CheckoutDraft = z.infer<typeof CheckoutDraftSchema>;

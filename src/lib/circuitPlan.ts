@@ -1,6 +1,7 @@
 import type { ActiveLocale } from "@/config/locales";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
+import { inclusionLabel, inclusionsFor, type PackageTier } from "@/lib/inclusions";
 import type { Photo } from "@/lib/photos";
 import {
   GUIDE_LANGUAGES,
@@ -14,7 +15,7 @@ import {
   type RoomType,
   type Tour,
 } from "@/types/domain";
-import { pickLocalized } from "@/lib/i18n/catalog";
+import { pickLocalized, tx } from "@/lib/i18n/catalog";
 
 export interface PlanStay {
   id: string;
@@ -276,4 +277,49 @@ export function getCircuitPlan(
     importantInfo: [],
     sources: [],
   };
+}
+
+/**
+ * The day plan of one package. Lunch follows the package rule: Standard pays on
+ * site, VIP has it on every touring day; days the programme marks as free, or
+ * without lunch, stay without it.
+ */
+export function planForTier(
+  plan: CircuitPlanView,
+  slug: string,
+  tier: PackageTier,
+): CircuitPlanView {
+  const included = inclusionsFor(slug, tier).lunch === "included";
+  const lunch = (day: PlanDay): MealStatus =>
+    !included || day.leisure || day.meals.lunch === "not-included" ? "not-included" : "included";
+  return {
+    ...plan,
+    days: plan.days.map((day) => ({ ...day, meals: { ...day.meals, lunch: lunch(day) } })),
+  };
+}
+
+/** Lunch and entrance tickets first, then whatever else sets the two packages apart. */
+export function getTierRows(
+  plan: CircuitPlanView,
+  slug: string,
+  locale: ActiveLocale,
+): CircuitPlanView["tiers"] {
+  const standard = inclusionsFor(slug, "standard");
+  const vip = inclusionsFor(slug, "vip");
+  return [
+    {
+      label: getCircuitPlanCopy(locale).meals.lunch,
+      standard: inclusionLabel("lunch", standard.lunch, locale),
+      vip:
+        vip.lunch === "included"
+          ? tx(locale, "Lunch included on the touring days", "Obiad w cenie w dni zwiedzania")
+          : inclusionLabel("lunch", vip.lunch, locale),
+    },
+    {
+      label: tx(locale, "Entrance tickets", "Bilety wstępu"),
+      standard: inclusionLabel("tickets", standard.tickets, locale),
+      vip: inclusionLabel("tickets", vip.tickets, locale),
+    },
+    ...plan.tiers,
+  ];
 }

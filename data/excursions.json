@@ -79,7 +79,7 @@
             "id": "monastir-group",
             "tourType": "group",
             "title": "Small-Group Coach & Certified Guide",
-            "description": "Shared air-conditioned tour with licensed heritage guide, Kairouan lunch, and monument entries.",
+            "description": "Shared air-conditioned tour with a licensed heritage guide.",
             "vehicleLabel": "Air-conditioned minibus / coach",
             "languages": [
               "English",
@@ -98,7 +98,6 @@
               "minParticipants": 1,
               "maxParticipants": 28,
               "depositPercentage": 30,
-              "priceNote": "Includes El Jem & Kairouan entries plus traditional lunch.",
               "priceStatus": "proposed"
             }
           },
@@ -567,7 +566,7 @@
       "private"
     ],
     "summary": "Pair North Africa's greatest Roman amphitheatre at El Jem with the Aghlabid sacred city of Kairouan and the 8th-century Ribat of Monastir.",
-    "editorialDescription": "This classic Sahel circuit traces twelve centuries of Tunisian stone and spiritual architecture in one thoughtfully paced day. Morning light illuminates the marble courtyard and three-tiered minaret of Kairouan's Great Mosque alongside the 9th-century Aghlabid hydraulic basins and Medina weaving workshops.\n\nAfter a traditional Tunisian lunch, the route turns south across ancient olive plains to El Jem, where the 35,000-seat Roman Colosseum of Thysdrus rises seamlessly above the town. Guests descend into the subterranean gladiator chambers before returning to the Mediterranean coast for a late-afternoon walk through Monastir's 8th-century Ribat fortress and the marble promenade of the Habib Bourguiba Mausoleum.",
+    "editorialDescription": "This classic Sahel circuit traces twelve centuries of Tunisian stone and spiritual architecture in one thoughtfully paced day. Morning light illuminates the marble courtyard and three-tiered minaret of Kairouan's Great Mosque alongside the 9th-century Aghlabid hydraulic basins and Medina weaving workshops.\n\nAfter a lunch break, the route turns south across ancient olive plains to El Jem, where the 35,000-seat Roman Colosseum of Thysdrus rises seamlessly above the town. Guests descend into the subterranean gladiator chambers before returning to the Mediterranean coast for a late-afternoon walk through Monastir's 8th-century Ribat fortress and the marble promenade of the Habib Bourguiba Mausoleum.",
     "highlights": [
       "Guided visit inside the Great Mosque of Kairouan courtyard and Aghlabid Basins",
       "Explore the arena floor, vaulted tiers, and underground corridors of El Jem Amphitheatre",
@@ -576,19 +575,17 @@
     ],
     "included": [
       "Round-trip air-conditioned transport from your hotel",
-      "Licensed multilingual heritage guide (Standard)",
-      "Traditional Tunisian lunch in Kairouan (Standard)",
-      "Monument entry tickets to Kairouan Great Mosque and El Jem (Standard)"
+      "Licensed multilingual heritage guide"
     ],
     "excluded": [
-      "Drinks with lunch and café stops",
+      "Drinks and café stops",
       "Optional museum audio guide",
       "Gratuities for driver and guide"
     ],
     "goodToKnow": [
       "Modest clothing covering shoulders and knees is required inside the Great Mosque of Kairouan courtyard; shawls are provided at the entrance.",
       "El Jem involves stone stairways and uneven Roman paving — comfortable walking shoes are recommended.",
-      "Group tours typically include exterior and courtyard stops at Monastir's Ribat and Mausoleum.",
+      "With Standard, the stops at Monastir's Ribat and Mausoleum are usually outside and in the courtyard.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -763,7 +760,7 @@
     "faqs": [
       {
         "question": "Does the tour go inside El Jem Amphitheatre and the Great Mosque?",
-        "answer": "Yes. Both monument entrances are included in the Standard Experience. For VIP, the operator confirms the exact inclusions with your booking."
+        "answer": "Yes, both visits are part of the day. Entrance tickets are included with VIP. With Standard you pay for them on site."
       },
       {
         "question": "How long is the drive from Monastir to Kairouan?",
@@ -1279,8 +1276,7 @@
     ],
     "included": [
       "Round-trip local transfer from Skanes or neighbouring Sahel cities",
-      "Licensed English/French-speaking local guide",
-      "Ribat of Monastir & Islamic Museum entrance ticket"
+      "Licensed English/French-speaking local guide"
     ],
     "excluded": [
       "Café drinks and snacks at Cap Marina",
@@ -2067,17 +2063,15 @@
     ],
     "included": [
       "Air-conditioned transport with hotel pickup and return",
-      "Local driver-guide (private) or guided commentary (group)",
-      "Monastir Ribat entry (Standard)"
+      "Local driver-guide (private) or guided commentary (group)"
     ],
     "excluded": [
-      "Lunch at Port El Kantaoui harbour",
       "Sousse Archaeological Museum optional entry (~12 TND)",
       "Personal drinks and gratuities"
     ],
     "goodToKnow": [
       "Sousse Archaeological Museum closes on Mondays; on Mondays extra time is spent inside the Medina artisan quarters.",
-      "Standard and VIP are both priced per person.",
+      "Prices are per person.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -2225,7 +2219,7 @@
         "durationMinutes": 65,
         "imageId": "port-el-kantaoui-marina",
         "summary": "Stroll past Andalusian arches and moored yachts with time for harbour lunch.",
-        "expandableNotes": "Independent lunch options range from grilled sea bream to quick crepes.",
+        "expandableNotes": "Harbour restaurants serve anything from grilled sea bream to quick crepes.",
         "attractionId": "port-el-kantaoui-marina"
       },
       {
@@ -2252,7 +2246,7 @@
     "faqs": [
       {
         "question": "Is the VIP price per person?",
-        "answer": "Yes. Both Standard and VIP are priced per person, and the total updates as you add travellers."
+        "answer": "Yes. The price is per person, and the total updates as you add travellers."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -2367,7 +2361,7 @@
             "id": "mon-tun-grp",
             "tourType": "group",
             "title": "Small-Group Coach & Licensed Guide",
-            "description": "Full-day motorway journey from Monastir including lunch and Carthage entries.",
+            "description": "Full-day motorway journey from Monastir.",
             "vehicleLabel": "Air-conditioned minibus / coach",
             "languages": [
               "English",
@@ -2477,7 +2471,7 @@
             "id": "tun-tun-grp",
             "tourType": "group",
             "title": "Small-Group Capital Discovery",
-            "description": "Local Tunis, Lac, and La Goulette departure with lunch.",
+            "description": "Local Tunis, Lac, and La Goulette departure.",
             "vehicleLabel": "Air-conditioned minibus / coach",
             "languages": [
               "English",
@@ -2960,7 +2954,7 @@
       "private"
     ],
     "summary": "Explore the UNESCO Medina of Tunis, the seaside Roman Antonine Baths and Punic Ports of Carthage, and Sidi Bou Saïd — with an optional Bardo Mosaic Museum visit.",
-    "editorialDescription": "Tunisia's northern capital tells three millennia of Mediterranean history within a twenty-kilometre coastal arc. Enter through the arched Bab El Bhar gate into the Medina of Tunis, wandering beneath vaulted brick souks past perfume distillers and the minaret of Al-Zaytuna Mosque.\n\nFollowing a seaside lunch near La Goulette, explore the scattered archaeological terraces of ancient Carthage — from the circular Punic naval harbours to the monumental seaside columns of the Antonine Baths. End the afternoon strolling the cobblestone blue-and-white lanes of Sidi Bou Saïd above the Gulf of Tunis, with time for pine-nut mint tea at Café des Nattes or optional entry to the Bardo National Museum's Roman mosaics.",
+    "editorialDescription": "Tunisia's northern capital tells three millennia of Mediterranean history within a twenty-kilometre coastal arc. Enter through the arched Bab El Bhar gate into the Medina of Tunis, wandering beneath vaulted brick souks past perfume distillers and the minaret of Al-Zaytuna Mosque.\n\nAfter a lunch break near La Goulette, explore the scattered archaeological terraces of ancient Carthage — from the circular Punic naval harbours to the monumental seaside columns of the Antonine Baths. End the afternoon strolling the cobblestone blue-and-white lanes of Sidi Bou Saïd above the Gulf of Tunis, with time for pine-nut mint tea at Café des Nattes or optional entry to the Bardo National Museum's Roman mosaics.",
     "highlights": [
       "Guided walk through Bab El Bhar, covered souks, and Al-Zaytuna Mosque Quarter in Tunis Medina",
       "Explore Carthage's seaside Antonine Baths, Byrsa Hill, and ancient Punic Ports",
@@ -2969,8 +2963,7 @@
     ],
     "included": [
       "Round-trip A/C transport from your departure city",
-      "Licensed multilingual cultural guide",
-      "Carthage Archaeological Park entry pass and Tunisian lunch (Standard)"
+      "Licensed multilingual cultural guide"
     ],
     "excluded": [
       "Bardo National Museum entry (paid on site if you visit it)",
@@ -3293,7 +3286,7 @@
             "id": "mon-ej-grp",
             "tourType": "group",
             "title": "Small-Group Morning Tour",
-            "description": "Shared A/C minibus with entry to both the Amphitheatre and Mosaic Museum.",
+            "description": "Shared A/C minibus to the Amphitheatre and Mosaic Museum.",
             "vehicleLabel": "Air-conditioned minibus / coach",
             "languages": [
               "English",
@@ -3771,7 +3764,7 @@
       "group",
       "private"
     ],
-    "summary": "Return in time for a late hotel lunch while still experiencing the full three-tiered El Jem Colosseum and its neighbouring Roman Villa Mosaic Museum.",
+    "summary": "See the full three-tiered El Jem Colosseum and its neighbouring Roman Villa Mosaic Museum, and be back at your hotel early in the afternoon.",
     "editorialDescription": "Built during the prosperous 3rd-century olive-oil boom of Roman Thysdrus, the Amphitheatre of El Jem rivals Rome's Colosseum in scale yet allows visitors to wander freely through vaulted stone ambulatories and subterranean gladiator galleries.\n\nThis focused half-day excursion removes long multi-stop coach transfers so you spend genuine unhurried time inside both the arena and the El Jem Archaeological Museum — where reconstructed peristyle villas preserve intricate Dionysian and hunting mosaics in situ.",
     "highlights": [
       "Walk both upper spectator arcades and subterranean gladiator tunnels at El Jem",
@@ -3780,12 +3773,10 @@
     ],
     "included": [
       "Round-trip A/C transport from hotel",
-      "Driver-guide or licensed monument escort",
-      "Combined El Jem Amphitheatre & Archaeological Museum entry (Standard)"
+      "Driver-guide or licensed monument escort"
     ],
     "excluded": [
-      "Meals and café refreshments",
-      "Monument tickets with the VIP Option, unless confirmed by the operator",
+      "Café refreshments",
       "Gratuities"
     ],
     "goodToKnow": [
@@ -4111,11 +4102,9 @@
     ],
     "included": [
       "Air-conditioned transport with hotel pickup and return",
-      "Licensed guide (group) or English/French driver-guide (private)",
-      "Traditional Tunisian countryside lunch (Standard)"
+      "Licensed guide (group) or English/French driver-guide (private)"
     ],
     "excluded": [
-      "Dougga and Bulla Regia archaeological park fees (~9 TND each on private driver-only tier)",
       "Drinks and optional Bulla Regia extension"
     ],
     "goodToKnow": [
@@ -4786,10 +4775,9 @@
     "included": [
       "Round-trip hotel transfer",
       "Licensed English/French local guide",
-      "Borj El Kebir fortress entry and mint tea break"
+      "Mint tea break"
     ],
     "excluded": [
-      "Harbour seafood lunch (paid on site)",
       "Personal artisan textile purchases and tips"
     ],
     "goodToKnow": [
@@ -4930,7 +4918,7 @@
         "durationMinutes": 45,
         "imageId": "mahdia-fishing-port",
         "summary": "Walk the fishing quays lined with wooden lamparo boats and enjoy mint tea.",
-        "expandableNotes": "Optional fresh fish grill lunch can be arranged at the harbourfront."
+        "expandableNotes": "The harbourfront restaurants grill the day's fresh fish."
       },
       {
         "id": "cp-mfm-5",
@@ -5453,11 +5441,9 @@
     "included": [
       "Round-trip A/C vehicle from selected departure city",
       "English/French driver-guide or group escort",
-      "Nabeul pottery studio visit and Kerkouane entry (Standard)"
+      "Nabeul pottery studio visit"
     ],
     "excluded": [
-      "Seafood lunch near Kelibia harbour",
-      "Monument passes with the VIP Option, unless confirmed by the operator",
       "Optional Cap Bon vineyard tasting"
     ],
     "goodToKnow": [
@@ -6668,7 +6654,7 @@
       "Round-trip A/C transport + 4x4 mountain oasis transfer",
       "Licensed multilingual Sahara guide",
       "1 night accommodation in Saharan tented camp or 4* oasis hotel",
-      "Day 1 lunch & dinner, Day 2 breakfast & lunch"
+      "Day 1 dinner and Day 2 breakfast"
     ],
     "excluded": [
       "Drinks and bottled water with meals",
@@ -6807,7 +6793,7 @@
         "durationMinutes": 90,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Descend into subterranean Berber courtyard homes and visit Hotel Sidi Driss.",
-        "expandableNotes": "Enjoy mint tea, olive oil, and honey with local hosts before Berber lunch.",
+        "expandableNotes": "Enjoy mint tea, olive oil, and honey with local hosts before the lunch break.",
         "attractionId": "matmata"
       },
       {
@@ -7484,7 +7470,7 @@
       "private"
     ],
     "summary": "Venture deeper into the Grand Erg Oriental to bathe in Ksar Ghilane's warm desert spring, cross red dunes to Roman Fort Tisavar, and climb the Berber ksour of Tataouine.",
-    "editorialDescription": "Whereas standard desert coaches stop at the northern fringe of Douz, this two-day route pushes southward into the rust-orange dunes surrounding Ksar Ghilane. After a morning stop in Matmata's subterranean courtyards, spend the late afternoon soaking in Ksar Ghilane's natural thermal oasis pool before riding across the dunes toward the 2nd-century Roman frontier outpost of Castellum Tisavar.\n\nFollowing dinner by campfire and a night in a Berber tented camp, Day Two winds through the Dahar mountains to explore the multi-story vaulted ghorfa granaries of Ksar Ouled Soltane and the cliffside Amazigh village of Chenini.",
+    "editorialDescription": "Whereas most desert coaches stop at the northern fringe of Douz, this two-day route pushes southward into the rust-orange dunes surrounding Ksar Ghilane. After a morning stop in Matmata's subterranean courtyards, spend the late afternoon soaking in Ksar Ghilane's natural thermal oasis pool before riding across the dunes toward the 2nd-century Roman frontier outpost of Castellum Tisavar.\n\nFollowing dinner by campfire and a night in a Berber tented camp, Day Two winds through the Dahar mountains to explore the multi-story vaulted ghorfa granaries of Ksar Ouled Soltane and the cliffside Amazigh village of Chenini.",
     "highlights": [
       "Swim in the palm-shaded natural thermal spring at Ksar Ghilane oasis",
       "Excursion across orange dunes to the Roman desert fort of Castellum Tisavar",
@@ -7494,7 +7480,6 @@
     "included": [
       "A/C overland transport and 4x4 desert transfer to camp",
       "1 night Berber desert camp with dinner and breakfast",
-      "Day 1 Matmata lunch and Day 2 Tataouine lunch",
       "Licensed multilingual desert guide"
     ],
     "excluded": [
@@ -7595,7 +7580,7 @@
         "order": 2,
         "day": 1,
         "type": "attraction",
-        "title": "Matmata Caves & Lunch",
+        "title": "Matmata Caves & Lunch Stop",
         "locationName": "Matmata",
         "coordinates": [
           33.5446,
@@ -7604,7 +7589,7 @@
         "illustrativeTime": "~12:00",
         "durationMinutes": 85,
         "imageId": "matmata-berber-interior",
-        "summary": "Visit a traditional troglodyte home and enjoy subterranean Berber lunch.",
+        "summary": "Visit a traditional troglodyte home, then take a lunch break in the village.",
         "expandableNotes": "Includes time inside the vaulted courtyard of Hotel Sidi Driss.",
         "attractionId": "matmata"
       },
@@ -7658,7 +7643,7 @@
         "durationMinutes": 150,
         "imageId": "tataouine-ksar-ouled-soltane",
         "summary": "Explore Tataouine's stacked adobe granaries and the ridge-top Berber village of Chenini.",
-        "expandableNotes": "Lunch served near Tataouine before the afternoon motorway return."
+        "expandableNotes": "Lunch stop near Tataouine before the afternoon motorway return."
       },
       {
         "id": "cp-kgm-6",
@@ -8184,7 +8169,7 @@
       "Licensed multilingual guide"
     ],
     "excluded": [
-      "Lunches and beverages",
+      "Drinks",
       "Optional Tozeur oasis horse-drawn calèche ride",
       "Site tips and personal purchases"
     ],
@@ -13474,10 +13459,9 @@
     "included": [
       "Round-trip A/C transport from your departure city",
       "Licensed mountain & cultural guide",
-      "Mountain tea/coffee pause and village entry"
+      "Mountain tea/coffee pause"
     ],
     "excluded": [
-      "Full organic farm lunch (paid on site)",
       "Gratuities and personal snacks"
     ],
     "goodToKnow": [
@@ -14050,7 +14034,6 @@
       "Tabouna bread, olive oil, and mint tea tasting"
     ],
     "excluded": [
-      "Full lunch (a seafood lunch in Hergla is paid on site)",
       "Single-quad upgrade, dust scarf, and gratuities"
     ],
     "goodToKnow": [
@@ -14801,13 +14784,12 @@
     ],
     "included": [
       "Round-trip A/C hotel transport",
-      "Friguia Park entrance ticket & show access (Standard)",
+      "Friguia Park entrance ticket & show access",
       "Escort assistance and chilled bottled water"
     ],
     "excluded": [
       "Optional giraffe/lemur feeding tokens",
-      "Zulu-style restaurant meal and show (paid on site)",
-      "Park entrance (~30 TND adult) on VIP transfer-only option"
+      "Zulu-style restaurant meal and show (paid on site)"
     ],
     "goodToKnow": [
       "Fully accessible wooden boardwalks accommodate strollers and wheelchairs.",
@@ -15933,7 +15915,7 @@
       "Proposed stop at Zaghouan Water Temple and old town (confirmed on inquiry)"
     ],
     "excluded": [
-      "Final price, farm meal menu, optional culinary workshops, and beverages (confirmed upon request)",
+      "Final price, optional culinary workshops, and beverages (confirmed upon request)",
       "Personal purchases and gratuities"
     ],
     "goodToKnow": [
@@ -17191,7 +17173,7 @@
       "Proposed guided coastal heritage and wetland viewpoint route (exact stops confirmed by operator)"
     ],
     "excluded": [
-      "Monument admission fees, artisan purchases, refreshments, and final pricing (confirmed upon request)",
+      "Artisan purchases, refreshments, and final pricing (confirmed upon request)",
       "Gratuities"
     ],
     "goodToKnow": [
@@ -17765,8 +17747,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -18633,8 +18614,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -18813,7 +18793,7 @@
         ],
         "illustrativeTime": "~12:00",
         "durationMinutes": 60,
-        "summary": "Time to eat before the next stop. Lunch is not included unless the operator confirms it.",
+        "summary": "Time to eat before the next stop.",
         "imageId": "activity-tunisian-mint-tea"
       },
       {
@@ -19561,8 +19541,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -20592,8 +20571,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -20726,7 +20704,7 @@
         ],
         "illustrativeTime": "~10:35",
         "durationMinutes": 60,
-        "summary": "Time to eat before the next stop. Lunch is not included unless the operator confirms it.",
+        "summary": "Time to eat before the next stop.",
         "imageId": "activity-tunisian-mint-tea"
       },
       {
@@ -21463,8 +21441,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -22295,8 +22272,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -23140,8 +23116,7 @@
       "Time at every stop on the route"
     ],
     "excluded": [
-      "Entry tickets, unless the operator confirms they are included",
-      "Meals and drinks",
+      "Drinks",
       "Tips"
     ],
     "goodToKnow": [
@@ -23972,14 +23947,14 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Lunches and drinks",
+      "Drinks",
       "Local hotel tourist tax, paid at reception",
       "Optional camel ride",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Pack a warm layer from November to March, as desert nights are cold.",
       "The 4x4 sections are bumpy and are not recommended during pregnancy or with back problems.",
       "Child rates are confirmed with your quote.",
@@ -24120,7 +24095,6 @@
         "durationMinutes": 75,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Homes dug into the hillside, with a lunch stop.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "matmata"
       },
       {
@@ -24188,7 +24162,6 @@
         "durationMinutes": 60,
         "imageId": "tamerza-canyon",
         "summary": "Canyon views and a lunch break.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "tamerza"
       },
       {
@@ -24922,13 +24895,13 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Lunches and drinks",
+      "Drinks",
       "Local hotel tourist tax, paid at reception",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Village visits include steep, uneven paths.",
       "Bring swimwear for the spring and a warm layer for winter nights.",
       "Child rates are confirmed with your quote.",
@@ -25052,7 +25025,6 @@
         "durationMinutes": 60,
         "imageId": "el-jem-exterior",
         "summary": "The great Roman arena, before the crowds.",
-        "expandableNotes": "Entry is confirmed with your booking.",
         "attractionId": "el-jem-amphitheatre"
       },
       {
@@ -25069,7 +25041,6 @@
         "durationMinutes": 75,
         "imageId": "toujane-village",
         "summary": "A stone village on the mountain road, with a lunch stop.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "toujane"
       },
       {
@@ -25187,7 +25158,6 @@
         "durationMinutes": 75,
         "imageId": "matmata-berber-interior",
         "summary": "Underground homes and a lunch stop.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "matmata"
       },
       {
@@ -25826,13 +25796,13 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Lunches and drinks",
+      "Drinks",
       "Local hotel tourist tax, paid at reception",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Roman sites have little shade, so bring a hat and water.",
       "Mountain roads around Aïn Draham are winding.",
       "Child rates are confirmed with your quote.",
@@ -25973,7 +25943,6 @@
         "durationMinutes": 90,
         "imageId": "sidi-bou-said-rooftops",
         "summary": "Blue doors, white lanes and lunch with a view.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "sidi-bou-said"
       },
       {
@@ -26075,7 +26044,6 @@
         "durationMinutes": 105,
         "imageId": "el-kef-kasbah",
         "summary": "The kasbah and the old town, with a lunch stop.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "el-kef"
       },
       {
@@ -26808,13 +26776,13 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Lunches and drinks",
+      "Drinks",
       "Local hotel tourist tax, paid at reception",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Some driving days are long, with regular stops.",
       "Film sets stand in the open and change with wind and sand.",
       "Child rates are confirmed with your quote.",
@@ -27023,7 +26991,7 @@
         "durationMinutes": 75,
         "imageId": "matmata-berber-interior",
         "summary": "The underground hotel that played the Lars home.",
-        "expandableNotes": "Meal arrangements and lunch stops will be discussed with your guide.",
+        "expandableNotes": "Your guide will tell you where each lunch stop is.",
         "attractionId": "matmata"
       },
       {
@@ -27141,7 +27109,6 @@
         "durationMinutes": 75,
         "imageId": "sidi-bou-said-streets",
         "summary": "Lunch and a walk in the blue-and-white village.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "sidi-bou-said"
       },
       {
@@ -27824,13 +27791,13 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Lunches and drinks",
+      "Drinks",
       "Local hotel tourist tax, paid at reception",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Pack for both coast and desert. Nights in the south are cold in winter.",
       "A small bag is easier for the 4x4 sections.",
       "Child rates are confirmed with your quote.",
@@ -27982,7 +27949,6 @@
         "durationMinutes": 90,
         "imageId": "sidi-bou-said-rooftops",
         "summary": "Lunch and the view over the gulf.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "sidi-bou-said"
       },
       {
@@ -28084,7 +28050,7 @@
         "durationMinutes": 75,
         "imageId": "sbeitla-capitol",
         "summary": "Three Roman temples side by side.",
-        "expandableNotes": "Meal arrangements and lunch stops will be discussed with your guide.",
+        "expandableNotes": "Your guide will tell you where each lunch stop is.",
         "attractionId": "sbeitla"
       },
       {
@@ -28135,7 +28101,6 @@
         "durationMinutes": 75,
         "imageId": "tamerza-canyon",
         "summary": "Canyon views and lunch.",
-        "expandableNotes": "Lunch is paid on the spot.",
         "attractionId": "tamerza"
       },
       {
@@ -28271,7 +28236,7 @@
         "durationMinutes": 60,
         "imageId": "el-jem-exterior",
         "summary": "The last great Roman site of the week.",
-        "expandableNotes": "Meal arrangements and lunch stops will be discussed with your guide.",
+        "expandableNotes": "Your guide will tell you where each lunch stop is.",
         "attractionId": "el-jem-amphitheatre"
       },
       {
@@ -28391,7 +28356,7 @@
             "id": "mon-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28485,7 +28450,7 @@
             "id": "sou-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28579,7 +28544,7 @@
             "id": "pek-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28673,7 +28638,7 @@
             "id": "mah-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28767,7 +28732,7 @@
             "id": "ham-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28862,7 +28827,7 @@
             "id": "tun-cb3-grp",
             "tourType": "group",
             "title": "Standard trek with dune camps",
-            "description": "Small shared group with cameleers, meals and tents.",
+            "description": "Small shared group with cameleers and tents.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -28921,7 +28886,7 @@
       "private"
     ],
     "summary": "Three days with a camel caravan south of Douz. Four to five hours of easy walking or riding a day, bread baked in the sand and two nights in dune camps.",
-    "editorialDescription": "This is the quiet way to see the desert. From Douz you leave the road behind and walk with the cameleers, riding when you feel like it. Camp goes up wherever the dunes give shelter.\n\nDays are simple: tea, a few hours on the move, a long lunch, then more sand until the light turns. The route runs only from November to April, when temperatures suit both people and animals.",
+    "editorialDescription": "This is the quiet way to see the desert. From Douz you leave the road behind and walk with the cameleers, riding when you feel like it. Camp goes up wherever the dunes give shelter.\n\nDays are simple: tea, a few hours on the move, a long midday rest, then more sand until the light turns. The route runs only from November to April, when temperatures suit both people and animals.",
     "highlights": [
       "Two nights in simple camps among the dunes",
       "Bread baked in hot sand and tea on the fire",
@@ -28931,17 +28896,16 @@
     "included": [
       "Return transport to Douz",
       "Cameleers, camels and camping equipment",
-      "All meals from dinner on day 1 to lunch on day 3",
+      "Dinners and breakfasts on the trek",
       "Guide"
     ],
     "excluded": [
-      "Lunch on day 1",
       "Sleeping bag hire, if needed",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "There are no showers or toilets at the dune camps.",
       "You should be comfortable walking four to five hours on sand.",
       "Suggested for ages 10 and up.",
@@ -29076,7 +29040,7 @@
         ],
         "durationMinutes": 180,
         "imageId": "activity-camel-caravan",
-        "summary": "A full day on foot or by camel, with a long lunch in the shade.",
+        "summary": "A full day on foot or by camel, with a long midday rest in the shade.",
         "expandableNotes": "Four to five hours on the move in total."
       },
       {
@@ -29108,7 +29072,7 @@
         ],
         "durationMinutes": 60,
         "imageId": "douz-desert-dunes",
-        "summary": "A morning walk out and lunch before the road north.",
+        "summary": "A morning walk out of the dunes before the road north.",
         "expandableNotes": "Change of clothes recommended."
       },
       {
@@ -29238,8 +29202,8 @@
           {
             "id": "mon-chs-grp",
             "tourType": "group",
-            "title": "Without lunch",
-            "description": "Visits and transport, lunch not included.",
+            "title": "Small-group half-day tour",
+            "description": "Shared visits and transport with a guide.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -29258,67 +29222,12 @@
               "maxParticipants": 20,
               "depositPercentage": 30,
               "priceStatus": "client-confirmed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "mon-chs-grp-with-meal",
-            "tourType": "group",
-            "title": "With lunch",
-            "description": "Visits and transport, with a lunch included.",
-            "vehicleLabel": "Air-conditioned minibus or coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-chs-mon-grp",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 55,
-              "childPrice": 27.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 20,
-              "depositPercentage": 30,
-              "priceStatus": "client-confirmed"
-            },
-            "option": "with-meal"
+            }
           },
           {
             "id": "mon-chs-pvt",
             "tourType": "private",
-            "title": "Without lunch",
-            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
-            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
-            "languages": [
-              "English",
-              "French",
-              "Italian",
-              "German",
-              "Arabic"
-            ],
-            "priceRule": {
-              "id": "r-chs-mon-pvt",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 65,
-              "childPrice": 32.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 6,
-              "depositPercentage": 30,
-              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "proposed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "mon-chs-pvt-with-meal",
-            "tourType": "private",
-            "title": "With lunch",
+            "title": "VIP Experience",
             "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
@@ -29340,8 +29249,7 @@
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
               "priceStatus": "proposed"
-            },
-            "option": "with-meal"
+            }
           }
         ],
         "checkpointTimes": {
@@ -29406,8 +29314,8 @@
           {
             "id": "sou-chs-grp",
             "tourType": "group",
-            "title": "Without lunch",
-            "description": "Visits and transport, lunch not included.",
+            "title": "Small-group half-day tour",
+            "description": "Shared visits and transport with a guide.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -29426,67 +29334,12 @@
               "maxParticipants": 20,
               "depositPercentage": 30,
               "priceStatus": "client-confirmed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "sou-chs-grp-with-meal",
-            "tourType": "group",
-            "title": "With lunch",
-            "description": "Visits and transport, with a lunch included.",
-            "vehicleLabel": "Air-conditioned minibus or coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-chs-sou-grp",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 53,
-              "childPrice": 26.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 20,
-              "depositPercentage": 30,
-              "priceStatus": "client-confirmed"
-            },
-            "option": "with-meal"
+            }
           },
           {
             "id": "sou-chs-pvt",
             "tourType": "private",
-            "title": "Without lunch",
-            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
-            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
-            "languages": [
-              "English",
-              "French",
-              "Italian",
-              "German",
-              "Arabic"
-            ],
-            "priceRule": {
-              "id": "r-chs-sou-pvt",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 59,
-              "childPrice": 29.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 6,
-              "depositPercentage": 30,
-              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "proposed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "sou-chs-pvt-with-meal",
-            "tourType": "private",
-            "title": "With lunch",
+            "title": "VIP Experience",
             "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
@@ -29508,8 +29361,7 @@
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
               "priceStatus": "proposed"
-            },
-            "option": "with-meal"
+            }
           }
         ],
         "checkpointTimes": {
@@ -29574,8 +29426,8 @@
           {
             "id": "pek-chs-grp",
             "tourType": "group",
-            "title": "Without lunch",
-            "description": "Visits and transport, lunch not included.",
+            "title": "Small-group half-day tour",
+            "description": "Shared visits and transport with a guide.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -29594,67 +29446,12 @@
               "maxParticipants": 20,
               "depositPercentage": 30,
               "priceStatus": "client-confirmed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "pek-chs-grp-with-meal",
-            "tourType": "group",
-            "title": "With lunch",
-            "description": "Visits and transport, with a lunch included.",
-            "vehicleLabel": "Air-conditioned minibus or coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-chs-pek-grp",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 53,
-              "childPrice": 26.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 20,
-              "depositPercentage": 30,
-              "priceStatus": "client-confirmed"
-            },
-            "option": "with-meal"
+            }
           },
           {
             "id": "pek-chs-pvt",
             "tourType": "private",
-            "title": "Without lunch",
-            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
-            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
-            "languages": [
-              "English",
-              "French",
-              "Italian",
-              "German",
-              "Arabic"
-            ],
-            "priceRule": {
-              "id": "r-chs-pek-pvt",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 59,
-              "childPrice": 29.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 6,
-              "depositPercentage": 30,
-              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "proposed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "pek-chs-pvt-with-meal",
-            "tourType": "private",
-            "title": "With lunch",
+            "title": "VIP Experience",
             "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
@@ -29676,8 +29473,7 @@
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
               "priceStatus": "proposed"
-            },
-            "option": "with-meal"
+            }
           }
         ],
         "checkpointTimes": {
@@ -29742,8 +29538,8 @@
           {
             "id": "ham-chs-grp",
             "tourType": "group",
-            "title": "Without lunch",
-            "description": "Visits and transport, lunch not included.",
+            "title": "Small-group half-day tour",
+            "description": "Shared visits and transport with a guide.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -29762,67 +29558,12 @@
               "maxParticipants": 20,
               "depositPercentage": 30,
               "priceStatus": "client-confirmed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "ham-chs-grp-with-meal",
-            "tourType": "group",
-            "title": "With lunch",
-            "description": "Visits and transport, with a lunch included.",
-            "vehicleLabel": "Air-conditioned minibus or coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-chs-ham-grp",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 50,
-              "childPrice": 25,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 20,
-              "depositPercentage": 30,
-              "priceStatus": "client-confirmed"
-            },
-            "option": "with-meal"
+            }
           },
           {
             "id": "ham-chs-pvt",
             "tourType": "private",
-            "title": "Without lunch",
-            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
-            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
-            "languages": [
-              "English",
-              "French",
-              "Italian",
-              "German",
-              "Arabic"
-            ],
-            "priceRule": {
-              "id": "r-chs-ham-pvt",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 55,
-              "childPrice": 27.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 6,
-              "depositPercentage": 30,
-              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "proposed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "ham-chs-pvt-with-meal",
-            "tourType": "private",
-            "title": "With lunch",
+            "title": "VIP Experience",
             "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
@@ -29844,8 +29585,7 @@
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
               "priceStatus": "proposed"
-            },
-            "option": "with-meal"
+            }
           }
         ],
         "checkpointTimes": {
@@ -29911,8 +29651,8 @@
           {
             "id": "tun-chs-grp",
             "tourType": "group",
-            "title": "Without lunch",
-            "description": "Visits and transport, lunch not included.",
+            "title": "Small-group half-day tour",
+            "description": "Shared visits and transport with a guide.",
             "vehicleLabel": "Air-conditioned minibus or coach",
             "languages": [
               "English",
@@ -29931,67 +29671,12 @@
               "maxParticipants": 20,
               "depositPercentage": 30,
               "priceStatus": "client-confirmed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "tun-chs-grp-with-meal",
-            "tourType": "group",
-            "title": "With lunch",
-            "description": "Visits and transport, with a lunch included.",
-            "vehicleLabel": "Air-conditioned minibus or coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-chs-tun-grp",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 45,
-              "childPrice": 22.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 20,
-              "depositPercentage": 30,
-              "priceStatus": "client-confirmed"
-            },
-            "option": "with-meal"
+            }
           },
           {
             "id": "tun-chs-pvt",
             "tourType": "private",
-            "title": "Without lunch",
-            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
-            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
-            "languages": [
-              "English",
-              "French",
-              "Italian",
-              "German",
-              "Arabic"
-            ],
-            "priceRule": {
-              "id": "r-chs-tun-pvt",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 49,
-              "childPrice": 24.5,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 6,
-              "depositPercentage": 30,
-              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "proposed"
-            },
-            "option": "without-meal"
-          },
-          {
-            "id": "tun-chs-pvt-with-meal",
-            "tourType": "private",
-            "title": "With lunch",
+            "title": "VIP Experience",
             "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
@@ -30013,8 +29698,7 @@
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
               "priceStatus": "proposed"
-            },
-            "option": "with-meal"
+            }
           }
         ],
         "checkpointTimes": {
@@ -30046,8 +29730,7 @@
       "Guide"
     ],
     "excluded": [
-      "Carthage entry ticket",
-      "Food and drinks",
+      "Drinks",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
@@ -30510,8 +30193,7 @@
       "Guide"
     ],
     "excluded": [
-      "Site entry tickets",
-      "Lunch and drinks",
+      "Drinks",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
@@ -34483,15 +34165,14 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Meals not listed in the operator's offer",
-      "Site entrance fees, unless the offer includes them",
+      "Other meals not listed in the operator's offer",
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Several nights are in simple places: a cave hotel and desert camps.",
       "Roads in the south are long but paved; the longest day is the drive back from Tozeur.",
       "Children are welcome; the operator confirms child prices with the quote.",
@@ -34626,7 +34307,7 @@
         "durationMinutes": 60,
         "imageId": "el-jem-exterior",
         "summary": "The Roman arena on the way south.",
-        "expandableNotes": "Lunch on the road, paid locally.",
+        "expandableNotes": "Lunch on the road.",
         "attractionId": "el-jem-amphitheatre"
       },
       {
@@ -35641,15 +35322,14 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Meals not listed in the operator's offer",
-      "Site and museum entrance fees, unless the offer includes them",
+      "Other meals not listed in the operator's offer",
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Most days have two to three hours on the road.",
       "Archaeological sites have little shade; bring a hat in spring and autumn.",
       "Children are welcome; the operator confirms child prices with the quote.",
@@ -36815,15 +36495,14 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Meals not listed in the operator's offer",
-      "Site and museum entrance fees, unless the offer includes them",
+      "Other meals not listed in the operator's offer",
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Pack for both the coast and the desert; southern nights are cold in winter.",
       "Two nights are in desert camps with simple facilities.",
       "Children are welcome; the operator confirms child prices with the quote.",
@@ -38088,15 +37767,14 @@
       "Licensed guide"
     ],
     "excluded": [
-      "Meals not listed in the operator's offer",
-      "Site and museum entrance fees, unless the offer includes them",
+      "Other meals not listed in the operator's offer",
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "The north-west is green and cooler; bring a light jacket outside summer.",
       "The longest drive is from Kairouan to Tozeur, with a stop at Sbeitla.",
       "Children are welcome; the operator confirms child prices with the quote.",
@@ -39380,12 +39058,11 @@
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Optional experiences",
-      "Local hotel tourist tax, paid at reception",
-      "Site entrance fees, unless the offer includes them"
+      "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "No day has more than about three and a half hours on the road; day 4 along the Cap Bon coast is the longest.",
       "The path up to Zriba El Oulia is rough and steep in places; good shoes help.",
       "Guests already staying in Hammamet can keep their own hotel for nights 1 and 4.",
@@ -39643,7 +39320,7 @@
         "durationMinutes": 90,
         "imageId": "tunis-medina-souks",
         "summary": "The covered souks around the Zitouna Mosque.",
-        "expandableNotes": "Meal arrangements and lunch stops will be discussed with your guide.",
+        "expandableNotes": "Your guide will tell you where each lunch stop is.",
         "attractionId": "tunis-medina"
       },
       {
@@ -40739,7 +40416,7 @@
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "The desert days are long: about six hours on the road on days 2 and 4, with stops between.",
       "You keep your room at your hotel during the two nights in the south; tell your hotel, or ask us to arrange it.",
       "The two day trips can swap days to suit hotel events or the weather.",
@@ -42254,12 +41931,11 @@
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Optional experiences",
-      "Local hotel tourist tax, paid at reception",
-      "Site and museum entrance fees, unless the offer includes them"
+      "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Day 6, Zaghouan to Tozeur by Kairouan, is the longest: about six hours on the road.",
       "Guests staying in Hammamet or Sousse can keep their own hotel for those nights.",
       "Children are welcome; the operator confirms child prices with the quote.",
@@ -44026,12 +43702,11 @@
       "International flights and travel insurance",
       "Drinks, tips and personal purchases",
       "Optional experiences",
-      "Local hotel tourist tax, paid at reception",
-      "Site entrance fees, unless the offer includes them"
+      "Local hotel tourist tax, paid at reception"
     ],
     "goodToKnow": [
       "Pickup arrangements and daily timings will be coordinated directly with your guide.",
-      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Your guide will tell you where each lunch stop is.",
       "Day 2 is the longest drive, about five hours on the road from the Sahel towns, less from Hammamet or Tunis.",
       "Hotels in El Kef and Sbeitla are simpler than on the coast; the operator names them with the offer.",
       "The north-west is green and can be cold and wet in winter; bring a warm layer.",
@@ -45312,7 +44987,6 @@
       "Visit to a pottery workshop"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
       "Food and drinks",
       "Purchases from artisans and in the markets"
     ],
@@ -45623,7 +45297,6 @@
       "Pottery visit with a local artisan"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
       "Food and drinks",
       "Purchases from artisans",
       "The crocodile park (a separate excursion)"
@@ -45989,12 +45662,10 @@
       "4x4 vehicle with driver-guide"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
       "Personal expenses"
     ],
     "goodToKnow": [
       "This is a full day with early pickup and long drives. Your pickup time depends on your hotel.",
-      "Lunch arrangements are confirmed by the operator when your request is accepted.",
       "The route can change with the weather and the state of the tracks.",
       "Guide languages are confirmed by the operator when your request is accepted.",
       "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
@@ -46285,8 +45956,7 @@
       "One night's accommodation with dinner and breakfast"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
-      "Lunches and drinks",
+      "Drinks",
       "Personal expenses"
     ],
     "goodToKnow": [
@@ -46639,8 +46309,7 @@
       "One night in a hotel in Tozeur with breakfast"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
-      "Lunches, dinner and drinks",
+      "Dinner and drinks",
       "Personal expenses"
     ],
     "goodToKnow": [
@@ -47007,8 +46676,7 @@
       "Guide and transport for the day"
     ],
     "excluded": [
-      "Entry fees, unless the operator confirms them as included",
-      "Lunch and drinks, unless the operator confirms them as included",
+      "Drinks",
       "Personal expenses"
     ],
     "goodToKnow": [
@@ -47174,7 +46842,7 @@
       },
       {
         "question": "Is lunch included?",
-        "answer": "The operator confirms the lunch arrangements when your request is accepted."
+        "answer": "Lunch is included with VIP. With Standard there is time to eat and you pay for your own lunch."
       }
     ],
     "recommendedSeasons": [
@@ -47335,7 +47003,7 @@
       "Guided visits in Matmata, Tamazret and Toujane"
     ],
     "excluded": [
-      "Lunch and drinks, unless confirmed in your booking option",
+      "Drinks",
       "Optional desert activities in Douz",
       "Personal expenses and tips"
     ],
@@ -47663,8 +47331,7 @@
       "Guided stops in Matmata and Toujane"
     ],
     "excluded": [
-      "Lunch and drinks, unless confirmed as included",
-      "Optional museum entries",
+      "Drinks",
       "Personal expenses and tips"
     ],
     "goodToKnow": [
@@ -48289,7 +47956,6 @@
       "Visit to the Guellala Museum and sunset stop"
     ],
     "excluded": [
-      "Museum entry ticket if not bundled in your option",
       "Drinks and personal expenses",
       "Tips"
     ],
@@ -48603,8 +48269,7 @@
       "Multilingual guide and scenic photo stops"
     ],
     "excluded": [
-      "Lunch and drinks, unless confirmed in your option",
-      "Optional local site entries",
+      "Drinks",
       "Personal expenses and tips"
     ],
     "goodToKnow": [
@@ -48754,7 +48419,7 @@
       },
       {
         "question": "Is lunch included?",
-        "answer": "The operator confirms lunch arrangements when your request is accepted."
+        "answer": "No. There is time to eat on the way and you pay for your own lunch."
       }
     ],
     "recommendedSeasons": [
@@ -48940,14 +48605,14 @@
       "One night in a Sahara desert tent camp with dinner and breakfast as confirmed"
     ],
     "excluded": [
-      "Drinks and midday lunches unless confirmed as included",
+      "Drinks",
       "Optional dune activities at Ksar Ghilane",
       "Personal expenses and tips"
     ],
     "goodToKnow": [
       "Pack a warm layer for desert evenings and early mornings, especially between November and March.",
       "Bring swimwear and a towel for the Ksar Ghilane hot spring.",
-      "Camp tent category and meal inclusions are confirmed by the operator when your request is accepted.",
+      "The camp tent category is confirmed by the operator when your request is accepted.",
       "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
     ],
     "languages": [
@@ -49252,7 +48917,7 @@
       "Guided visits to Ksar Hadada, Matmata and the sunset dunes"
     ],
     "excluded": [
-      "Lunch, dinner and drinks unless confirmed in your option",
+      "Dinner and drinks",
       "Optional dune activities",
       "Personal expenses and tips"
     ],
@@ -49874,7 +49539,7 @@
     "included": [
       "Hotel pickup and return on Djerba",
       "Air-conditioned vehicle and tour guide",
-      "Ksar Hadada admission and traditional dinner under the stars"
+      "Traditional dinner under the stars"
     ],
     "excluded": [
       "Drinks and beverages",
@@ -50146,7 +49811,7 @@
             "id": "djb-3deserts-grp",
             "tourType": "group",
             "title": "Three-desert day",
-            "description": "A ten-hour guided journey through salt, rock and sand deserts with traditional lunch included.",
+            "description": "A ten-hour guided journey through salt, rock and sand deserts.",
             "vehicleLabel": "Air-conditioned vehicle",
             "languages": [
               "English",
@@ -50176,17 +49841,17 @@
       "group"
     ],
     "summary": "Experience three completely different desert landscapes in one ten-hour loop from Djerba: shimmering salt flats, the stark Guermassa rock desert and the golden dunes of Chahbania, paired with Ksar Haddada, Douiret, Chenini and Ksar Ouled Soltane.",
-    "editorialDescription": "Southern Tunisia is not one uniform expanse of sand. This ten-hour route from Djerba is built around the contrast between three distinct desert worlds: the mineral-crusted salt basin, the lunar rocky ridges around Guermassa and the wind-sculpted sand dunes of Chahbania.\n\nAlong the circuit you explore Ksar Haddada, walk the perched Berber villages of Guermassa, Douiret and Chenini, enjoy a traditional Dahar lunch and admire the multi-tiered vaulted granaries of Ksar Ouled Soltane before catching late-afternoon light on the Chahbania dunes.",
+    "editorialDescription": "Southern Tunisia is not one uniform expanse of sand. This ten-hour route from Djerba is built around the contrast between three distinct desert worlds: the mineral-crusted salt basin, the lunar rocky ridges around Guermassa and the wind-sculpted sand dunes of Chahbania.\n\nAlong the circuit you explore Ksar Haddada, walk the perched Berber villages of Guermassa, Douiret and Chenini, stop for lunch in the Dahar hills and admire the multi-tiered vaulted granaries of Ksar Ouled Soltane before catching late-afternoon light on the Chahbania dunes.",
     "highlights": [
       "Three contrasting landscapes: salt flat, Guermassa rock desert and Chahbania sand dunes",
       "Iconic fortified granaries: Ksar Haddada and multi-level Ksar Ouled Soltane",
       "Berber hilltop villages of Guermassa, Douiret and Chenini",
-      "Traditional Dahar lunch included in a local restaurant"
+      "Lunch stop in the Dahar hills"
     ],
     "included": [
       "Hotel pickup and return on Djerba",
       "Air-conditioned vehicle with licensed driver and guide",
-      "Traditional lunch and guided visits across all three desert stops"
+      "Guided visits across all three desert stops"
     ],
     "excluded": [
       "Drinks and personal expenses",
@@ -50288,7 +49953,7 @@
         "order": 3,
         "day": 1,
         "type": "attraction",
-        "title": "Chenini & Douiret with lunch",
+        "title": "Chenini & Douiret with a lunch stop",
         "locationName": "Chenini",
         "coordinates": [
           32.9113,
@@ -50297,7 +49962,7 @@
         "illustrativeTime": "~12:00",
         "durationMinutes": 120,
         "imageId": "douiret-village",
-        "summary": "Berber ridge villages and traditional Dahar lunch."
+        "summary": "Berber ridge villages and time for lunch."
       },
       {
         "id": "cp-djb-3d-4",
@@ -50350,12 +50015,12 @@
     ],
     "faqs": [
       {
-        "question": "How is this different from the standard Tataouine & Chenini day?",
+        "question": "How is this different from the usual Tataouine & Chenini day?",
         "answer": "It specifically links all three southern desert landscapes—salt flat, Guermassa rock desert and Chahbania sand dunes—adding Guermassa, Douiret and Ksar Ouled Soltane."
       },
       {
         "question": "Is lunch included?",
-        "answer": "Yes, a traditional lunch at a local restaurant is included (drinks extra)."
+        "answer": "No. There is a lunch stop in the Dahar hills and you pay for your own meal."
       }
     ],
     "recommendedSeasons": [

@@ -22,6 +22,8 @@ import { formatClock, parseClock } from "@/lib/dayline";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { fill } from "@/lib/i18n/pages";
+import { tx } from "@/lib/i18n/catalog";
+import { inclusionLabel, inclusionsFor } from "@/lib/inclusions";
 import {
   getChildUnitPrice,
   getEffectiveChildMaxAge,
@@ -235,6 +237,31 @@ export function CompareView({ tours }: { tours: Tour[] }) {
         </>
       ),
     },
+    ...(["lunch", "tickets"] as const).map((what) => ({
+      key: what,
+      label:
+        what === "lunch"
+          ? tx(locale, "Lunch", "Obiad")
+          : tx(locale, "Entrance tickets", "Bilety wstępu"),
+      long: true,
+      value: ({ tour, standard, vip }: Column) => (
+        <>
+          {(
+            [
+              [copy.standard, "standard", Boolean(standard.offered)],
+              [copy.vip, "vip", Boolean(vip.offered)],
+            ] as const
+          )
+            .filter(([, , offered]) => offered)
+            .map(([name, tier]) => (
+              <span key={tier} className="block">
+                <span className="text-slate">{name}: </span>
+                {inclusionLabel(what, inclusionsFor(tour.slug, tier)[what], locale)}
+              </span>
+            ))}
+        </>
+      ),
+    })),
     {
       key: "duration",
       label: copy.rows.duration,

@@ -31,6 +31,8 @@ import {
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
+import { tx } from "@/lib/i18n/catalog";
+import { inclusionLabel, inclusionsFor } from "@/lib/inclusions";
 import { getTourPath } from "@/lib/publicCatalogue";
 import {
   getChildUnitPrice,
@@ -225,6 +227,31 @@ export function CircuitCompareView({ circuits }: { circuits: Tour[] }) {
         </>
       ),
     },
+    ...(["lunch", "tickets"] as const).map((what) => ({
+      key: what,
+      label:
+        what === "lunch"
+          ? tx(locale, "Lunch", "Obiad")
+          : tx(locale, "Entrance tickets", "Bilety wstępu"),
+      long: true,
+      value: ({ tour, standard, vip }: Column) => (
+        <>
+          {(
+            [
+              [shared.standard, "standard", Boolean(standard.variant)],
+              [shared.vip, "vip", Boolean(vip.variant)],
+            ] as const
+          )
+            .filter(([, , offered]) => offered)
+            .map(([name, tier]) => (
+              <span key={tier} className="block">
+                <span className="text-slate">{name}: </span>
+                {inclusionLabel(what, inclusionsFor(tour.slug, tier)[what], locale)}
+              </span>
+            ))}
+        </>
+      ),
+    })),
     {
       key: "length",
       label: text.rows.length,

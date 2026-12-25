@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 40" fill="none">
   <path
     d="M18 4.5V8.5"
-    stroke="#073D45"
+    stroke="#202521"
     stroke-width="1.4"
     stroke-linecap="round"
   />
@@ -11,7 +11,7 @@
     stroke-width="1.65"
     stroke-linecap="round"
   />
-  <circle cx="18" cy="18" r="2.8" fill="#E16B42" />
+  <circle cx="18" cy="18" r="2.8" fill="#202521" />
   <path
     d="M4.5 23.5H31.5"
     stroke="#202521"
@@ -20,7 +20,7 @@
   />
   <path
     d="M11 27.75H25"
-    stroke="#073D45"
+    stroke="#202521"
     stroke-width="1.25"
     stroke-linecap="round"
   />
@@ -33,6 +33,6 @@
     font-weight="400"
     letter-spacing="-0.5"
   >
-    adaymore
+    Discover Your Trip
   </text>
 </svg>

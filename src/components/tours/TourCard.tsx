@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { DayLine } from "@/components/ui/DayLine";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
@@ -22,6 +23,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
+import { getVipPath, tierOf, vipExtraLabel } from "@/lib/inclusions";
 import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -57,6 +59,8 @@ export interface TourCardProps {
   note?: string;
   /** Off where the page puts its own booking button under the card. */
   action?: boolean;
+  /** In the VIP section: opens the VIP page and leaves out the comparison. */
+  vip?: boolean;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -93,6 +97,7 @@ export function TourCard({
   pinCity = false,
   note,
   action = true,
+  vip = false,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -111,7 +116,7 @@ export function TourCard({
   }
 
   const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-  const href = `/tours/${tour.slug}${params.size ? `?${params}` : ""}`;
+  const href = `${vip ? getVipPath(tour.slug) : `/tours/${tour.slug}`}${params.size ? `?${params}` : ""}`;
   const season = seasonNote(tour, locale);
   const selectedTier = params.get("tier");
   const formats = option?.variants.map(({ tourType }) => tourType) ?? tour.tourTypes;
@@ -126,7 +131,8 @@ export function TourCard({
   const compact = variant === "compact";
   const hasPrice = !price.isOnRequest && price.amount !== null;
 
-  const selectedRule = option?.variants.find((variant) => variant.id === price.variantId)?.priceRule;
+  const pricedVariant = option?.variants.find((variant) => variant.id === price.variantId);
+  const selectedRule = pricedVariant?.priceRule;
   const quote = selectedRule && party
     ? calculateBookingPrice({ priceRule: selectedRule, ...party, locale })
     : null;
@@ -146,6 +152,23 @@ export function TourCard({
       {season && <span> · {season}</span>}
       {formatLabel && <span> · {formatLabel}</span>}
     </p>
+  );
+
+  // Lunch and tickets of the package whose price the card shows.
+  const shownTier = tierOf(pricedVariant?.tourType ?? formats[0]);
+  const vipExtra =
+    shownTier === "standard" && selectedTier !== "standard" && formats.includes("private")
+      ? vipExtraLabel(tour.slug, locale)
+      : null;
+  const inclusions = (
+    <div className="mt-2">
+      <InclusionList slug={tour.slug} tier={shownTier} locale={locale} size="sm" />
+      {vipExtra && (
+        <p data-testid="tour-card-vip-extra" className="mt-1 text-[13px] font-semibold leading-snug text-petrol">
+          {vipExtra}
+        </p>
+      )}
+    </div>
   );
 
   const reason = note && (
@@ -278,6 +301,7 @@ export function TourCard({
             </LocaleLink>
           </h3>
           <div className="mt-1.5">{meta}</div>
+          {inclusions}
           {badge}
           {seasonFit}
           {reason}
@@ -285,7 +309,9 @@ export function TourCard({
         <div className="lg:order-1 lg:text-right">{priceBlock}</div>
         <div className="self-start pt-2 lg:self-center lg:pt-0">{dayLine}</div>
         <div className="flex gap-1 self-start lg:order-2 lg:self-center">
-          <CompareButton slug={tour.slug} title={tour.title} icon className="[&_button]:shadow-none" />
+          {!vip && (
+            <CompareButton slug={tour.slug} title={tour.title} icon className="[&_button]:shadow-none" />
+          )}
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -308,7 +334,7 @@ export function TourCard({
       >
         {photo}
         <div className="absolute right-3 top-3 z-10 flex items-start gap-2">
-          <CompareButton slug={tour.slug} title={tour.title} icon />
+          {!vip && <CompareButton slug={tour.slug} title={tour.title} icon />}
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -340,6 +366,7 @@ export function TourCard({
           {meta}
           {childPrice}
         </div>
+        {inclusions}
         {badge}
         {seasonFit}
         {reason}

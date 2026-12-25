@@ -198,7 +198,7 @@ const en = {
     childRates: "Prices are per adult. Child rates are confirmed with your quote.",
     onRequest: "price on request",
     know: "Good to know",
-    made: "Made on {date} with adaymore",
+    made: "Made on {date} with Discover Your Trip",
     page: "Page {page} of {pages}",
   },
   assist: {
@@ -455,7 +455,7 @@ const pl: typeof en = {
     childRates: "Ceny dotyczą osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie.",
     onRequest: "cena na zapytanie",
     know: "Warto wiedzieć",
-    made: "Utworzono {date} w adaymore",
+    made: "Utworzono {date} w Discover Your Trip",
     page: "Strona {page} z {pages}",
   },
   assist: {

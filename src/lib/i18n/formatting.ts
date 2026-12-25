@@ -335,8 +335,8 @@ export function guidePickupText(locale: ActiveLocale = "en"): string {
 export function guideMealsText(locale: ActiveLocale = "en"): string {
   return tx(
     locale,
-    "Meal arrangements and lunch stops will be discussed with your guide.",
-    "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+    "Your guide will tell you where each lunch stop is.",
+    "Przewodnik powie, gdzie wypada każda przerwa na obiad.",
   );
 }
 

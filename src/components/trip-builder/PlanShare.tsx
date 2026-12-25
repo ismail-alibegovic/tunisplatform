@@ -71,7 +71,7 @@ export function PlanShare({
     try {
       const { createPlanPdf } = await import("@/lib/planPdf");
       const pdf = await createPlanPdf(buildDocument());
-      pdf.save(`adaymore-${slugify(planName) || "plan"}.pdf`);
+      pdf.save(`discover-your-trip-${slugify(planName) || "plan"}.pdf`);
       setStatus("");
     } catch {
       setStatus(copy.pdfFailed);

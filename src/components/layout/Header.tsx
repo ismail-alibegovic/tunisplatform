@@ -239,7 +239,7 @@ export function Header() {
             href="/"
             className="inline-flex min-h-11 shrink-0 items-center"
           >
-            <BrandLogo className="text-[1.4rem] min-[25rem]:text-[1.65rem] xl:text-[1.85rem]" />
+            <BrandLogo stacked className="text-[1.2rem] min-[25rem]:text-[1.3rem] lg:text-[1.45rem]" />
           </LocaleLink>
 
           <nav

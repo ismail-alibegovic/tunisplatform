@@ -151,8 +151,8 @@
   "en": "How are Standard and VIP priced?",
   "pl": true
  },
- "22usxiaha4g": {
-  "en": "Both are priced per adult, and VIP costs more than the matching Standard Experience. Child rates are confirmed with your quote. Experiences marked 'Price on request' are quoted by the local operator.",
+ "1yv3ts2vxs": {
+  "en": "Both are priced per adult. Standard leaves lunch and entrance tickets to pay on site; VIP costs more and includes both. A few excursions include one of them in Standard too, and their page says so. Child rates are confirmed with your quote. Experiences marked 'Price on request' are quoted by the local operator.",
   "pl": true
  },
  "1mmuczjmfrs": {
@@ -175,8 +175,8 @@
   "en": "Are real payments charged on this preview platform?",
   "pl": true
  },
- "1eqc7p55ziq": {
-  "en": "No. adaymore is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
+ "1z5ynt9o03t": {
+  "en": "No. Discover Your Trip is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
   "pl": true
  },
  "2cvv57xywdn": {
@@ -287,8 +287,8 @@
   "en": "What makes a VIP Experience different from Standard?",
   "pl": true
  },
- "yvq98t95ct": {
-  "en": "A VIP Experience is a more personal version of the excursion, with arrangements tailored around your party. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
+ "13peozw34l6": {
+  "en": "VIP includes lunch and the entrance tickets of the programme, and is arranged around your party. With Standard you normally pay both on site. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
   "pl": true
  },
  "1rjnzsuobap": {
@@ -481,6 +481,18 @@
   "en": "Travellers",
   "pl": true
  },
+ "26srw1jygw5": {
+  "en": "What this package includes",
+  "pl": true
+ },
+ "1lgi9rgmp2y": {
+  "en": "Included",
+  "pl": true
+ },
+ "1pf3bgufgdq": {
+  "en": "Not included",
+  "pl": true
+ },
  "qbl7asz5xj": {
   "en": "rate with your quote",
   "pl": true
@@ -635,6 +647,10 @@
   "en": "Load into Checkout",
   "pl": true
  },
+ "1pq7okl2zz": {
+  "en": "Lunch and entrance tickets",
+  "pl": true
+ },
  "1zrbl6jkhg8": {
   "en": "Free child allowance (under {0} yrs)",
   "pl": true
@@ -655,8 +671,8 @@
   "en": "Demo confirmation request",
   "pl": true
  },
- "2dmsdjw18gi": {
-  "en": "Printable adaymore demo voucher included.",
+ "wjlav5qp7k": {
+  "en": "Printable Discover Your Trip demo voucher included.",
   "pl": true
  },
  "2anr4wu4idp": {
@@ -671,8 +687,16 @@
   "en": "Your excursion",
   "pl": true
  },
+ "8kps2lt1c2": {
+  "en": "Adjust departure city, travel date and traveller count.",
+  "pl": true
+ },
  "lwq1feaqi2": {
   "en": "Adjust departure city, travel date, Standard vs VIP variant and traveller count.",
+  "pl": true
+ },
+ "vhvrrzzsrs": {
+  "en": "Your VIP package",
   "pl": true
  },
  "228tw9d2w94": {
@@ -1015,6 +1039,14 @@
   "en": "Country / nationality is required.",
   "pl": true
  },
+ "db72uft3mh": {
+  "en": "Lunch",
+  "pl": true
+ },
+ "217u12bp3gf": {
+  "en": "Entrance tickets",
+  "pl": true
+ },
  "1p2cuhjngzl": {
   "en": "Please enter your full name.",
   "pl": true
@@ -1149,6 +1181,10 @@
  },
  "1b2mo7i4zvy": {
   "en": "Pickup location",
+  "pl": true
+ },
+ "186xf9a7i3v": {
+  "en": "All VIP packages",
   "pl": true
  },
  "2fp2r4eera4": {
@@ -1590,8 +1626,12 @@
   "en": "Lunch included",
   "pl": true
  },
- "sgyurs2ct5": {
-  "en": "Light refreshments included",
+ "jghqj2ya61": {
+  "en": "Dinner included, lunch not included",
+  "pl": true
+ },
+ "mm9v1vv2qc": {
+  "en": "Light refreshments included, lunch not included",
   "pl": true
  },
  "m15jlqkg7b": {
@@ -2350,8 +2390,8 @@
   "en": "Make more of every day.",
   "pl": true
  },
- "bkppwycuf": {
-  "en": "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
+ "5c2svdgfbv": {
+  "en": "Discover Your Trip is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
   "pl": true
  },
  "1v7wwg5lch0": {
@@ -2364,6 +2404,10 @@
  },
  "879izv3fsy": {
   "en": "Tunisia",
+  "pl": true
+ },
+ "1iy2xa3owr2": {
+  "en": "[PLACEHOLDER: agency phone, email and address]",
   "pl": true
  },
  "j3toelx0az": {
@@ -2558,6 +2602,10 @@
   "en": "Your selected date ({0}) is in {1}, while your season filter is set to {2}. Availability is checked for your exact date without changing it.",
   "pl": true
  },
+ "1u5g1hglevy": {
+  "en": "Lunch included on the touring days",
+  "pl": true
+ },
  "1enxufosd2s": {
   "en": "Planned pickup {0}",
   "pl": true
@@ -2629,8 +2677,8 @@
   "en": "Pickup arrangements and daily timings will be coordinated directly with your guide.",
   "pl": true
  },
- "4qhojjsp2p": {
-  "en": "Meal arrangements and lunch stops will be discussed with your guide.",
+ "38rsxdbfr1": {
+  "en": "Your guide will tell you where each lunch stop is.",
   "pl": true
  },
  "7ga2rxnd0d": {
@@ -2643,6 +2691,54 @@
  },
  "lf5p86ob20": {
   "en": "Indicative price, pending operator approval.",
+  "pl": true
+ },
+ "2cw67p5wslc": {
+  "en": "Lunch not included",
+  "pl": true
+ },
+ "18lexf9wjo7": {
+  "en": "No entrance tickets needed",
+  "pl": true
+ },
+ "2ciwtl7kijv": {
+  "en": "Entrance tickets included",
+  "pl": true
+ },
+ "12zprkvu55s": {
+  "en": "Entrance tickets not included",
+  "pl": true
+ },
+ "1khfqy0xd2b": {
+  "en": "Lunch on the touring days",
+  "pl": true
+ },
+ "1egxwy53j21": {
+  "en": "Lunches (paid on site)",
+  "pl": true
+ },
+ "egkqb3nx28": {
+  "en": "Lunch (paid on site)",
+  "pl": true
+ },
+ "1xgo2k7qorx": {
+  "en": "Entrance tickets to the sites in the programme",
+  "pl": true
+ },
+ "1nnb9du5oei": {
+  "en": "Entrance tickets (paid on site)",
+  "pl": true
+ },
+ "1qt37ruhj1i": {
+  "en": "VIP: lunch and entrance tickets included",
+  "pl": true
+ },
+ "1xabn3m808u": {
+  "en": "VIP: lunch included",
+  "pl": true
+ },
+ "28bxkwk6jmj": {
+  "en": "VIP: entrance tickets included",
   "pl": true
  },
  "16izzxi9j91": {
@@ -2722,16 +2818,16 @@
   "en": "Illustrative trip subtotal",
   "pl": true
  },
- "12cthc7v2c": {
-  "en": "adaymore",
+ "214rbhe9xm2": {
+  "en": "Discover Your Trip",
   "pl": true
  },
- "20fhxulzcv6": {
-  "en": "adaymore — Make more of every day.",
+ "zgebv5slv0": {
+  "en": "Discover Your Trip — Make more of every day.",
   "pl": true
  },
- "7w9ibcmrog": {
-  "en": "%s | adaymore",
+ "tffpq8ol59": {
+  "en": "%s | Discover Your Trip",
   "pl": true
  },
  "2ama21t8xdb": {
@@ -2990,8 +3086,8 @@
   "en": "Frequently Asked Questions",
   "pl": true
  },
- "iab1xaja0f": {
-  "en": "adaymore Tunisia · Curated Local Excursions",
+ "bijwz13wga": {
+  "en": "Discover Your Trip Tunisia · Curated Local Excursions",
   "pl": true
  },
  "2007z40uuqg": {
@@ -3058,8 +3154,8 @@
   "en": "Unhurried days between coastline and heritage.",
   "pl": true
  },
- "1a38ttimmvi": {
-  "en": "A great holiday leaves space to breathe. Every adaymore itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a morning boat cruise, a half-day Roman arena walk, or a 2-day Sahara crossing.",
+ "15cofr6v83c": {
+  "en": "A great holiday leaves space to breathe. Every Discover Your Trip itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a morning boat cruise, a half-day Roman arena walk, or a 2-day Sahara crossing.",
   "pl": true
  },
  "twbk0niig6": {
@@ -3616,10 +3712,6 @@
  },
  "1p4pk6k3r3c": {
   "en": "What's included",
-  "pl": true
- },
- "1pf3bgufgdq": {
-  "en": "Not included",
   "pl": true
  },
  "ja65d8iq52": {
@@ -4654,8 +4746,8 @@
   "en": "Dedicated driver-guide or optional specialist historian on request",
   "pl": true
  },
- "10e4dona5hr": {
-  "en": "What Makes an adaymore VIP Experience",
+ "so5vd3fu0k": {
+  "en": "What Makes a Discover Your Trip VIP Experience",
   "pl": true
  },
  "29e5pp6wf7b": {
@@ -4978,16 +5070,16 @@
   "en": "Direct Operator Channels",
   "pl": true
  },
- "1ezit25h4m1": {
-  "en": "About adaymore",
+ "61ut9aowzz": {
+  "en": "About Discover Your Trip",
   "pl": true
  },
  "th8y41k5yo": {
   "en": "Grounded in the Tunisian Sahel. Built for Clear Discovery.",
   "pl": true
  },
- "20qqayyih3j": {
-  "en": "adaymore brings together short excursions, cultural days, coastal trips, family outings and two-day Sahara adventures from Monastir and five more departure cities.",
+ "1tslac44qpc": {
+  "en": "Discover Your Trip brings together short excursions, cultural days, coastal trips, family outings and two-day Sahara adventures from Monastir and five more departure cities.",
   "pl": true
  },
  "1obikttyhuc": {
@@ -5038,8 +5130,8 @@
   "en": "Terms & Cancellation Information",
   "pl": true
  },
- "dcn27l8duo": {
-  "en": "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for adaymore.",
+ "bko6urbsru": {
+  "en": "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for Discover Your Trip.",
   "pl": true
  },
  "1qio3fi5w77": {
@@ -5742,8 +5834,8 @@
   "en": "Your way.",
   "pl": true
  },
- "1ym67e4z5l2": {
-  "en": "The same places, arranged around you. Standard and VIP are both priced per person, so you always know what the difference is.",
+ "hmxdm7mmss": {
+  "en": "The same places, arranged around you, with lunch and entrance tickets included. Both prices are per person, so you see the difference at once.",
   "pl": true
  },
  "p037fx9ds": {
@@ -6462,10 +6554,6 @@
   "en": "The operator confirms where you stay.",
   "pl": true
  },
- "1lgi9rgmp2y": {
-  "en": "Included",
-  "pl": true
- },
  "119mf2e8z2n": {
   "en": "What the price",
   "pl": true
@@ -6684,10 +6772,6 @@
  },
  "1l8verg8w2b": {
   "en": "Nights",
-  "pl": true
- },
- "1et2m59efo2": {
-  "en": "Included, meals too",
   "pl": true
  },
  "1zzxckwpsg": {
@@ -7514,8 +7598,8 @@
   "en": "price on request",
   "pl": true
  },
- "d3trzmy714": {
-  "en": "Made on {date} with adaymore",
+ "1f0xzyjkeol": {
+  "en": "Made on {date} with Discover Your Trip",
   "pl": true
  },
  "u3ah0ei90q": {
@@ -8645,10 +8729,6 @@
   "en": "Breakfast",
   "pl": true
  },
- "db72uft3mh": {
-  "en": "Lunch",
-  "pl": true
- },
  "15kd3o63xsv": {
   "en": "Dinner",
   "pl": true
@@ -8665,8 +8745,8 @@
   "en": "D",
   "pl": true
  },
- "rkmt5mprfw": {
-  "en": "Drinks are not included unless stated. The operator confirms every meal in the offer.",
+ "1gsuf8gbcdi": {
+  "en": "Drinks are not included unless stated. Your offer lists every meal.",
   "pl": true
  },
  "2a6yb4crv7r": {
@@ -8753,8 +8833,8 @@
   "en": "Add up to {max} nights at a beach hotel in one of our six towns after the circuit. Quoted on request.",
   "pl": true
  },
- "2ck1zm22dtd": {
-  "en": "Route researched against published Tunisia circuits; text and programme are Adaymore's own.",
+ "z5ta27aiph": {
+  "en": "Route researched against published Tunisia circuits; text and programme are Discover Your Trip's own.",
   "pl": true
  },
  "1bng52foucc": {
@@ -9001,8 +9081,8 @@
   "en": "Swimwear and a towel for boat days.",
   "pl": true
  },
- "217he79f6u1": {
-  "en": "Entrance tickets are not always part of the price. Look under “Not included” on the excursion page.",
+ "28fc1uddrxc": {
+  "en": "Money for lunch and entrance tickets on Standard excursions. VIP packages include both.",
   "pl": true
  },
  "xphqdadh30": {
@@ -9193,8 +9273,8 @@
   "en": "later.",
   "pl": true
  },
- "2f0o6ufe9zm": {
-  "en": "Tunisia is the first country on adaymore. Other countries appear here when there is a local team behind them.",
+ "pk2bffdeu3": {
+  "en": "Tunisia is the first country on Discover Your Trip. Other countries appear here when there is a local team behind them.",
   "pl": true
  },
  "1ja5sypxjem": {
@@ -9521,72 +9601,56 @@
   "en": "Ask for a VIP quote",
   "pl": true
  },
- "10gd48a6rvk": {
-  "en": "Same places,",
+ "1sa0xz9mgsm": {
+  "en": "What every VIP",
   "pl": true
  },
- "bfepefzxow": {
-  "en": "different day.",
+ "295grlsiexf": {
+  "en": "package includes.",
   "pl": true
  },
- "1lbxr253f22": {
-  "en": "Both options are priced per person. VIP costs more because the day is arranged around your party.",
+ "1t444ktnblv": {
+  "en": "Lunch and entrance tickets are already in the price, and the day is arranged around your party.",
+  "pl": true
+ },
+ "1rl1idt4b95": {
+  "en": "Included wherever the programme has them",
   "pl": true
  },
  "117r9h6yajv": {
   "en": "Who travels",
   "pl": true
  },
- "1he0pmnlxml": {
-  "en": "With other guests from hotels nearby",
-  "pl": true
- },
  "12k5s3ackl9": {
   "en": "Arranged for your party",
-  "pl": true
- },
- "1uwutuloivu": {
-  "en": "A fixed programme with set stops",
   "pl": true
  },
  "1cnoxrn7a6v": {
   "en": "Stops and pace agreed with you in advance",
   "pl": true
  },
- "ojzkvvw48d": {
-  "en": "A shared pickup round",
-  "pl": true
- },
  "20eigd8t9f0": {
   "en": "A pickup time arranged with you",
-  "pl": true
- },
- "v4jyve35ee": {
-  "en": "Shared coach, minibus or boat",
   "pl": true
  },
  "1akqu0ity53": {
   "en": "Confirmed by the operator for your party",
   "pl": true
  },
- "1x8zvxvuje4": {
-  "en": "Per person",
-  "pl": true
- },
  "2776qq4f45b": {
   "en": "Per person, or a quote for a tailor-made route",
   "pl": true
  },
- "h5u47uv46u": {
-  "en": "Excursions with",
+ "1hnvproy2qx": {
+  "en": "excursions.",
   "pl": true
  },
- "gzpg0k93ik": {
-  "en": "a VIP option.",
+ "zfn6qq70q3": {
+  "en": "Every price here is the VIP price per person, with lunch and entrance tickets included.",
   "pl": true
  },
- "1ckzj4ybx38": {
-  "en": "The price on the card is the lowest one. Choose VIP in the booking panel to see its own price.",
+ "1qj9a06ouc2": {
+  "en": "circuits.",
   "pl": true
  },
  "4w4d4c4djj": {
@@ -9721,8 +9785,8 @@
   "en": "Make it more.",
   "pl": true
  },
- "1b5olgidfe1": {
-  "en": "adaymore finds you a day out near your hotel and shows you exactly when you leave, what you see and when you are back.",
+ "19nlw1d2x2i": {
+  "en": "Discover Your Trip finds you a day out near your hotel and shows you exactly when you leave, what you see and when you are back.",
   "pl": true
  },
  "1h32qjhtg3l": {
@@ -9849,12 +9913,12 @@
   "en": "Service tier (per person)",
   "pl": true
  },
- "wi8pvk79xd": {
-  "en": "Shared group · lower per-person rate",
+ "2d6v0zv7yz6": {
+  "en": "Shared group · lunch and entrance tickets mostly paid on site",
   "pl": true
  },
- "10qe1fl9x1s": {
-  "en": "Arranged for your party · higher per-person rate",
+ "20yesfewb3k": {
+  "en": "Arranged for your party · lunch and entrance tickets included",
   "pl": true
  },
  "r0ryxlu3ft": {

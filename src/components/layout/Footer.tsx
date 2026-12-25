@@ -201,7 +201,7 @@ export function Footer() {
       <div aria-hidden="true" className="mt-12 select-none sm:mt-16">
         <BrandLogo
           tone="light"
-          className="-mb-[0.06em] ml-[-0.01em] max-lg:mb-0 max-lg:pb-[0.2em] flex items-center text-[clamp(4.4rem,21.4vw,27rem)]"
+          className="-mb-[0.06em] ml-[-0.01em] max-lg:mb-0 max-lg:pb-[0.2em] flex items-center text-[clamp(1.9rem,10.6vw,13.4rem)]"
         />
       </div>
     </footer>

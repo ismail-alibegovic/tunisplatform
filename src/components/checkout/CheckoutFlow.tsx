@@ -49,6 +49,7 @@ import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { InclusionList } from "@/components/ui/InclusionList";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
@@ -71,6 +72,7 @@ import {
   formatPriceEur,
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
+import { getVipPath, tierOf } from "@/lib/inclusions";
 import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
 import { bookingService } from "@/lib/services/bookingService";
 import {
@@ -301,6 +303,7 @@ export function CheckoutFlow({
       checkoutDraft.tourSlug,
       checkoutDraft.departureCitySlug,
       checkoutDraft.variantId,
+      checkoutDraft.vipOnly,
     );
   }, [tours, checkoutDraft]);
 
@@ -1002,6 +1005,7 @@ export function CheckoutFlow({
           specialRequests: customer.specialRequests || undefined,
           guidingLanguage: checkoutDraft.guidingLanguage,
           locale,
+          vipOnly: checkoutDraft.vipOnly,
           experienceTierLabel: getExperienceTierLabel(
             resolved.variant.tourType,
             locale,
@@ -1109,6 +1113,7 @@ export function CheckoutFlow({
   }
 
   const { tour, departureOption, variant } = resolved;
+  const vipOnly = checkoutDraft.vipOnly === true;
   const coverImage =
     tour.images.find((img) => img.isPrimary) ?? tour.images[0] ?? null;
   const hubMeta =
@@ -1160,6 +1165,15 @@ export function CheckoutFlow({
             {pricing.isOnRequest
               ? messages.tourCard.onRequest
               : formatPriceEur(pricing.baseTotal, locale)}
+          </dd>
+        </div>
+
+        <div className="border-t border-ink/10 pt-2.5">
+          <dt className="sr-only">
+            {tx(locale, "Lunch and entrance tickets", "Obiad i bilety wstępu")}
+          </dt>
+          <dd>
+            <InclusionList slug={tour.slug} tier={tierOf(variant.tourType)} locale={locale} size="sm" />
           </dd>
         </div>
 
@@ -1320,7 +1334,7 @@ export function CheckoutFlow({
         </p>
         <p className="flex items-center gap-1.5 text-olive">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          {tx(locale, "Printable adaymore demo voucher included.", "W komplecie podgląd vouchera adaymore do wydruku i pobrania.")}
+          {tx(locale, "Printable Discover Your Trip demo voucher included.", "W komplecie podgląd vouchera Discover Your Trip do wydruku i pobrania.")}
         </p>
       </div>
     </>
@@ -1328,12 +1342,12 @@ export function CheckoutFlow({
 
   return (
     <div className="bg-ivory">
-      {/* Editorial adaymore Header */}
+      {/* Page header */}
       <header className="bg-ivory">
         <div className="page-shell pb-8 pt-6 sm:pb-10 sm:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <LocaleLink
-              href={`/tours/${tour.slug}`}
+              href={vipOnly ? getVipPath(tour.slug) : `/tours/${tour.slug}`}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-petrol hover:text-accent transition-colors"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -1520,7 +1534,9 @@ export function CheckoutFlow({
                       {tx(locale, "Your excursion", "Sprawdź i dostosuj szczegóły wycieczki")}
                     </h3>
                     <p className="mt-0.5 text-sm text-slate">
-                      {tx(locale, "Adjust departure city, travel date, Standard vs VIP variant and traveller count.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP) i liczbę uczestników.")}
+                      {vipOnly
+                        ? tx(locale, "Adjust departure city, travel date and traveller count.", "Dostosuj miasto wyjazdu, datę i liczbę uczestników.")
+                        : tx(locale, "Adjust departure city, travel date, Standard vs VIP variant and traveller count.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP) i liczbę uczestników.")}
                     </p>
                   </div>
 
@@ -1630,7 +1646,9 @@ export function CheckoutFlow({
                   {/* Tour Variant (Standard vs VIP) */}
                   <div>
                     <span className="block tabular-nums text-[13px] text-slate mb-2">
-                      {messages.tourDetail.bookingPanel.selectOption}
+                      {vipOnly
+                        ? tx(locale, "Your VIP package", "Twój pakiet VIP")
+                        : messages.tourDetail.bookingPanel.selectOption}
                     </span>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {departureOption.variants.map((v) => {
@@ -1666,6 +1684,13 @@ export function CheckoutFlow({
                             <p className="mt-1.5 text-sm font-semibold text-ink">
                               {v.title}
                             </p>
+                            <InclusionList
+                              slug={tour.slug}
+                              tier={tierOf(v.tourType)}
+                              locale={locale}
+                              size="sm"
+                              className="mt-2"
+                            />
                             {v.vehicleLabel && (
                               <p className="mt-0.5 text-sm text-slate">
                                 {v.vehicleLabel} ·{" "}
@@ -2589,6 +2614,12 @@ export function CheckoutFlow({
                           <dt>{messages.tourDetail.groupType}</dt>
                           <dd className="text-ink text-right">
                             {experienceTierLabel} · {variant.title}
+                          </dd>
+                        </div>
+                        <div className="flex justify-between gap-2" data-testid="review-inclusions">
+                          <dt>{tx(locale, "Lunch and entrance tickets", "Obiad i bilety wstępu")}</dt>
+                          <dd className="text-ink">
+                            <InclusionList slug={tour.slug} tier={tierOf(variant.tourType)} locale={locale} size="sm" />
                           </dd>
                         </div>
                         <div className="flex justify-between gap-2">
